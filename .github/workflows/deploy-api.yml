@@ -1,4 +1,5 @@
-name: Deploy QuantAI API to Google Cloud Run
+name: 🚢 Deploy QuantAI API to Google Cloud Run
+run-name: "🚢 Deploy QuantAI API [${{ github.ref_name == 'main' && 'PROD' || 'DEV' }}] — ${{ github.ref_name }}"
 
 on:
   push:
