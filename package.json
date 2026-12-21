@@ -26,7 +26,8 @@
     "check": "pnpm typecheck && pnpm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:generate": "pnpm --filter @quant-ai/database db:generate"
+    "db:generate": "pnpm --filter @quant-ai/database db:generate",
+    "postinstall": "pnpm db:generate"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
