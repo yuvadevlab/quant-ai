@@ -31,6 +31,11 @@ import {
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
+import {
+  getMarketSessionSnapshot,
+  MarketSessionStatus,
+  type MarketSessionSnapshot,
+} from "./market-session";
 
 const SIDEBAR_STORAGE_KEY = "quantai-sidebar-collapsed";
 
@@ -66,12 +71,30 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
   const { user } = useAuth();
   const live = useLiveStatus();
   const [collapsed, setCollapsed] = useState(false);
+  const [session, setSession] = useState<MarketSessionSnapshot | null>(null);
+  const [expiryIndex, setExpiryIndex] = useState(0);
+  const [pauseExpiry, setPauseExpiry] = useState(false);
 
   useEffect(() => {
     if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true") {
       setCollapsed(true);
     }
+    setSession(getMarketSessionSnapshot());
+    const clockTimer = window.setInterval(() => {
+      setSession(getMarketSessionSnapshot());
+    }, 30_000);
+    return () => {
+      window.clearInterval(clockTimer);
+    };
   }, []);
+
+  useEffect(() => {
+    if (pauseExpiry) return;
+    const rotateTimer = window.setInterval(() => {
+      setExpiryIndex((prev) => prev + 1);
+    }, 4_000);
+    return () => window.clearInterval(rotateTimer);
+  }, [pauseExpiry]);
 
   const handleToggleCollapse = () => {
     setCollapsed((prev) => {
@@ -138,11 +161,58 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
           ) : null}
         </Link>
       }
-      topbarStart={<QuantBadge>{UI_COPY.brand.researchBadge}</QuantBadge>}
+      topbarStart={
+        session ? (
+          <span className="qa-session-pill">
+            <span
+              className={`qa-session-dot ${
+                session.status === MarketSessionStatus.OPEN
+                  ? "qa-session-dot-open"
+                  : session.status === MarketSessionStatus.PRE_OPEN
+                    ? "qa-session-dot-pre"
+                    : "qa-session-dot-closed"
+              }`}
+              aria-hidden="true"
+            />
+            <span>
+              {session.status === MarketSessionStatus.OPEN
+                ? UI_COPY.topbar.sessionOpen
+                : session.status === MarketSessionStatus.PRE_OPEN
+                  ? UI_COPY.topbar.sessionPreOpen
+                  : UI_COPY.topbar.sessionClosed}
+            </span>
+            <span className="qa-session-clock">· {session.istClock}</span>
+          </span>
+        ) : null
+      }
       topbarEnd={
-        <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-          {UI_COPY.liveAnalysis.freshnessLabel}: {statusLabel}
-        </QuantBadge>
+        <div className="qa-topbar-strip">
+          {session && session.expiries.length > 0 ? (() => {
+            const activeExpiry =
+              session.expiries[expiryIndex % session.expiries.length];
+            if (!activeExpiry) return null;
+            return (
+              <span
+                className="qa-expiry-badge"
+                onMouseEnter={() => setPauseExpiry(true)}
+                onMouseLeave={() => setPauseExpiry(false)}
+              >
+                <QuantBadge>
+                  <span key={activeExpiry.symbol} className="qa-expiry-slide">
+                    {activeExpiry.symbol} {UI_COPY.topbar.expiryLabel}{" "}
+                    {activeExpiry.weekdayLabel} ·{" "}
+                    {activeExpiry.daysLeft === 0
+                      ? UI_COPY.topbar.expiryToday
+                      : `${activeExpiry.daysLeft}d`}
+                  </span>
+                </QuantBadge>
+              </span>
+            );
+          })() : null}
+          <QuantBadge variant={QuantBadgeVariant.ACCENT}>
+            {UI_COPY.liveAnalysis.freshnessLabel}: {statusLabel}
+          </QuantBadge>
+        </div>
       }
       footerText={UI_COPY.footer.disclaimer}
     >

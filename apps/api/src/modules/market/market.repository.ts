@@ -19,16 +19,27 @@ const UNAVAILABLE_SOURCE_ID = "unavailable";
 export class MarketRepository {
   constructor(private readonly yahooDelayedAdapter: YahooDelayedAdapter) {}
 
-  async fetchIndexHistory(symbol: string, days: number) {
+  async fetchIndexHistory(
+    symbol: string,
+    days: number,
+    range?: string,
+    interval?: string,
+  ) {
     const engineUrl = (
       process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
     ).replace(/\/+$/, "");
     const safeSymbol = encodeURIComponent(symbol.toUpperCase());
     const safeDays = Math.max(10, Math.min(180, Math.round(days)));
+    const rangeParam = range
+      ? `&range=${encodeURIComponent(range.toUpperCase())}`
+      : "";
+    const intervalParam = interval
+      ? `&interval=${encodeURIComponent(interval)}`
+      : "";
 
     try {
       const res = await fetch(
-        `${engineUrl}/market/index-history?symbol=${safeSymbol}&days=${safeDays}`,
+        `${engineUrl}/market/index-history?symbol=${safeSymbol}&days=${safeDays}${rangeParam}${intervalParam}`,
         { signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.MARKET_DATA_MS) },
       );
       if (res.ok) {
@@ -40,6 +51,8 @@ export class MarketRepository {
 
     return {
       symbol: symbol.toUpperCase(),
+      range: (range ?? "3M").toUpperCase(),
+      interval: interval ?? null,
       freshness: DataFreshness.UNAVAILABLE,
       points: [],
     };

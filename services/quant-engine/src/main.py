@@ -14,7 +14,7 @@ from delayed_quotes import fetch_delayed_indices
 from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import OptionSide, black76_greeks, solve_implied_volatility
-from scanner import get_index_history, get_latest_prices, scan_market_setups
+from scanner import get_index_history, get_index_summary, get_latest_prices, scan_market_setups
 from structure import OhlcBar, detect_fvgs, detect_structure_events
 
 APP_ID = os.getenv("DEVLAB_APP_ID", "quantai")
@@ -134,13 +134,24 @@ def latest_prices(symbols: str | None = Query(default=None)) -> dict[str, object
 def index_history(
     symbol: str = Query(default="NIFTY"),
     days: int = Query(default=60, ge=10, le=180),
+    range_key: str | None = Query(default=None, alias="range"),
+    interval: str | None = Query(default=None),
 ) -> dict[str, object]:
-    """Returns cached delayed daily OHLCV bars for an index."""
-    points = get_index_history(symbol=symbol, days=days)
+    """Returns cached delayed OHLCV bars for an index across selectable chart ranges and intervals."""
+    points = get_index_history(
+        symbol=symbol,
+        days=days,
+        range_key=range_key,
+        interval_key=interval,
+    )
+    summary = get_index_summary(symbol=symbol)
     return {
         "symbol": symbol.upper(),
+        "range": (range_key or "3M").upper(),
+        "interval": interval,
         "freshness": "DELAYED" if points else "UNAVAILABLE",
         "points": points,
+        "summary": summary,
     }
 
 

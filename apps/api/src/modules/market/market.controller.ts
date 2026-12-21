@@ -25,7 +25,9 @@ export class MarketController {
   getHistory(
     @Query("symbol") symbol = "NIFTY",
     @Query("days") days = "60",
+    @Query("range") range?: string,
+    @Query("interval") interval?: string,
   ) {
-    return this.marketService.getHistory(symbol, Number(days) || 60);
+    return this.marketService.getHistory(symbol, Number(days) || 60, range, interval);
   }
 }

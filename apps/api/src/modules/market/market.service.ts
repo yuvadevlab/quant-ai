@@ -37,8 +37,8 @@ export class MarketService {
     };
   }
 
-  getHistory(symbol: string, days: number) {
-    return this.repository.fetchIndexHistory(symbol, days);
+  getHistory(symbol: string, days: number, range?: string, interval?: string) {
+    return this.repository.fetchIndexHistory(symbol, days, range, interval);
   }
 
   private resolveSession(): MarketSession {
