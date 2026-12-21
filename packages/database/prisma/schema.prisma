@@ -1,0 +1,343 @@
+// QuantAI Greenfield Prisma Schema (PostgreSQL / Neon)
+// Zero LlmProvider/LlmModel tables — AI routing lives exclusively in devlab-ai-studio.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ConfigStatus {
+  DRAFT
+  ACTIVE
+  SUPERSEDED
+  ROLLED_BACK
+}
+
+enum DataFreshness {
+  LIVE
+  DELAYED
+  STALE
+  UNAVAILABLE
+}
+
+enum TradeDirection {
+  LONG
+  SHORT
+  NEUTRAL
+}
+
+enum CallHorizon {
+  INTRADAY
+  SWING
+  POSITIONAL
+  LONG_TERM
+}
+
+enum PredictionStatus {
+  PUBLISHED
+  TRIGGERED
+  TARGET_HIT
+  STOP_HIT
+  EXPIRED
+  INVALIDATED
+}
+
+enum PredictionEventType {
+  PUBLISHED
+  TRIGGERED
+  TARGET_HIT
+  STOP_HIT
+  EXPIRED
+  INVALIDATED
+  NOTE_ADDED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  portalSub String   @unique
+  email     String   @unique
+  name      String?
+  role      String   @default("member")
+  tenantId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  threads AiResearchThread[]
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+}
+
+model ConfigVersion {
+  id              String       @id @default(uuid())
+  namespace       String
+  version         Int
+  status          ConfigStatus @default(DRAFT)
+  payloadJson     Json
+  effectiveFrom   DateTime     @default(now())
+  reason          String
+  createdBy       String
+  parentVersionId String?
+  createdAt       DateTime     @default(now())
+
+  predictions  Prediction[]
+  backtestRuns BacktestRun[]
+
+  @@unique([namespace, version])
+  @@index([namespace, status])
+}
+
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  note      String?
+  updatedBy String
+  updatedAt DateTime @updatedAt
+}
+
+model Instrument {
+  id       String  @id @default(uuid())
+  exchange String
+  symbol   String
+  name     String
+  segment  String
+  sector   String?
+  lotSize  Int     @default(1)
+  tickSize Decimal @default(0.05) @db.Decimal(12, 4)
+  isActive Boolean @default(true)
+
+  ohlcvBars      OhlcvBar[]
+  optionChain    OptionChainSnapshot[]
+  predictions    Prediction[]
+  dataSnapshots  DataSnapshot[]
+
+  @@unique([exchange, symbol])
+}
+
+model DataSnapshot {
+  id           String        @id @default(uuid())
+  instrumentId String?
+  providerId   String
+  freshness    DataFreshness
+  sourceTs     DateTime?
+  providerTs   DateTime?
+  ingestedAt   DateTime      @default(now())
+  payloadJson  Json?
+  storageUri   String?
+  checksum     String
+
+  instrument  Instrument?          @relation(fields: [instrumentId], references: [id])
+  predictions Prediction[]
+  events      PredictionEvent[]
+  options     OptionChainSnapshot[]
+
+  @@index([providerId, ingestedAt])
+}
+
+model ProviderHealth {
+  providerId     String        @id
+  freshness      DataFreshness @default(UNAVAILABLE)
+  lastSuccessAt  DateTime?
+  lastErrorAt    DateTime?
+  lastErrorMsg   String?
+  consecutiveErr Int           @default(0)
+  updatedAt      DateTime      @updatedAt
+}
+
+model OhlcvBar {
+  id           String   @id @default(uuid())
+  instrumentId String
+  timeframe    String
+  ts           DateTime
+  open         Decimal  @db.Decimal(18, 4)
+  high         Decimal  @db.Decimal(18, 4)
+  low          Decimal  @db.Decimal(18, 4)
+  close        Decimal  @db.Decimal(18, 4)
+  volume       Decimal  @db.Decimal(20, 2)
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([instrumentId, timeframe, ts])
+  @@index([timeframe, ts])
+}
+
+model OptionChainSnapshot {
+  id              String        @id @default(uuid())
+  instrumentId    String
+  dataSnapshotId  String
+  expiry          DateTime
+  underlyingPrice Decimal       @db.Decimal(18, 4)
+  pcrOi           Decimal?      @db.Decimal(10, 4)
+  pcrVol          Decimal?      @db.Decimal(10, 4)
+  maxPain         Decimal?      @db.Decimal(18, 4)
+  atmStraddle     Decimal?      @db.Decimal(18, 4)
+  expectedMovePct Decimal?      @db.Decimal(10, 4)
+  freshness       DataFreshness
+  createdAt       DateTime      @default(now())
+
+  instrument   Instrument   @relation(fields: [instrumentId], references: [id])
+  dataSnapshot DataSnapshot @relation(fields: [dataSnapshotId], references: [id])
+
+  @@index([instrumentId, expiry, createdAt])
+}
+
+model NewsItem {
+  id              String   @id @default(uuid())
+  canonicalUrl    String   @unique
+  contentHash     String   @unique
+  title           String
+  source          String
+  category        String
+  publishedAt     DateTime
+  ingestedAt      DateTime @default(now())
+  aiSummary       String?
+  relevanceScore  Float?
+  impactDirection String?
+  symbols         String[]
+
+  @@index([category, publishedAt])
+}
+
+model StrategyDefinition {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  name        String
+  horizon     CallHorizon
+  description String
+  createdAt   DateTime @default(now())
+
+  versions StrategyVersion[]
+}
+
+model StrategyVersion {
+  id               String   @id @default(uuid())
+  strategyId       String
+  version          String
+  paramsJson       Json
+  codeHash         String
+  validationStatus String   @default("EXPERIMENTAL")
+  createdAt        DateTime @default(now())
+
+  strategy     StrategyDefinition @relation(fields: [strategyId], references: [id])
+  predictions  Prediction[]
+  backtestRuns BacktestRun[]
+
+  @@unique([strategyId, version])
+}
+
+model Prediction {
+  id                     String           @id @default(uuid())
+  instrumentId           String
+  direction              TradeDirection
+  horizon                CallHorizon
+  status                 PredictionStatus @default(PUBLISHED)
+  strategyVersionId      String
+  configVersionId        String
+  dataSnapshotId         String
+  aiProfileRef           String?
+  entryCondition         String
+  suggestedEntry         Decimal          @db.Decimal(18, 4)
+  stopLoss               Decimal          @db.Decimal(18, 4)
+  targetsJson            Json
+  riskReward             Decimal          @db.Decimal(10, 4)
+  invalidationConditions String
+  reasoning              String
+  evidenceJson           Json?
+  confidenceMethodology  String
+  publishedAt            DateTime         @default(now())
+
+  instrument      Instrument       @relation(fields: [instrumentId], references: [id])
+  strategyVersion StrategyVersion  @relation(fields: [strategyVersionId], references: [id])
+  configVersion   ConfigVersion    @relation(fields: [configVersionId], references: [id])
+  dataSnapshot    DataSnapshot     @relation(fields: [dataSnapshotId], references: [id])
+  events          PredictionEvent[]
+  simulatedTrade  SimulatedTrade?
+
+  @@index([status, horizon, publishedAt])
+}
+
+model PredictionEvent {
+  id             String              @id @default(uuid())
+  predictionId   String
+  eventType      PredictionEventType
+  eventAt        DateTime            @default(now())
+  price          Decimal?            @db.Decimal(18, 4)
+  payloadJson    Json?
+  dataSnapshotId String?
+
+  prediction   Prediction    @relation(fields: [predictionId], references: [id])
+  dataSnapshot DataSnapshot? @relation(fields: [dataSnapshotId], references: [id])
+
+  @@index([predictionId, eventAt])
+}
+
+model SimulatedTrade {
+  id             String   @id @default(uuid())
+  predictionId   String   @unique
+  entryPrice     Decimal  @db.Decimal(18, 4)
+  exitPrice      Decimal? @db.Decimal(18, 4)
+  outcome        String
+  grossPnlPct    Decimal? @db.Decimal(10, 4)
+  netPnlPct      Decimal? @db.Decimal(10, 4)
+  netR           Decimal? @db.Decimal(10, 4)
+  holdingMinutes Int?
+  costJson       Json?
+  updatedAt      DateTime @updatedAt
+
+  prediction Prediction @relation(fields: [predictionId], references: [id])
+}
+
+model BacktestRun {
+  id                  String   @id @default(uuid())
+  strategyVersionId   String
+  configVersionId     String
+  universeMode        String
+  costScheduleVersion String
+  trainRange          String
+  oosRange            String
+  metricsJson         Json?
+  status              String   @default("QUEUED")
+  createdAt           DateTime @default(now())
+
+  strategyVersion StrategyVersion @relation(fields: [strategyVersionId], references: [id])
+  configVersion   ConfigVersion   @relation(fields: [configVersionId], references: [id])
+}
+
+model AiResearchThread {
+  id                   String   @id @default(uuid())
+  userId               String
+  title                String
+  studioConversationId String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user     User                @relation(fields: [userId], references: [id])
+  messages AiResearchMessage[]
+}
+
+model AiResearchMessage {
+  id               String   @id @default(uuid())
+  threadId         String
+  role             String
+  content          String
+  studioRunId      String?
+  citedSnapshotIds String[]
+  citedNewsIds     String[]
+  createdAt        DateTime @default(now())
+
+  thread AiResearchThread @relation(fields: [threadId], references: [id])
+}
