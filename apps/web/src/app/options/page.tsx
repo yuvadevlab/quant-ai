@@ -3,9 +3,8 @@
  * @description Options Intelligence route entry.
  */
 
-import { ModuleUnavailablePage } from "@/features/shared/ModuleUnavailablePage";
-import { UI_COPY } from "@/lib/ui-copy";
+import { OptionsPage } from "@/features/options";
 
-export default function OptionsPage() {
-  return <ModuleUnavailablePage {...UI_COPY.modules.options} />;
+export default function OptionsRoutePage() {
+  return <OptionsPage />;
 }

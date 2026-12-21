@@ -27,6 +27,7 @@ export enum ApiRoute {
   FRESHNESS_PROVIDERS = "/api/v1/freshness/providers",
   INTELLIGENCE_OPPORTUNITIES = "/api/v1/intelligence/opportunities",
   OPTIONS = "/api/v1/options",
+  OPTIONS_GREEKS = "/api/v1/options/greeks",
   NEWS = "/api/v1/news",
   RESEARCH = "/api/v1/research",
   PREDICTIONS = "/api/v1/predictions",

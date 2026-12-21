@@ -13,6 +13,7 @@
 @import "./styles/cards.css";
 @import "./styles/badges.css";
 @import "./styles/panels.css";
+@import "./styles/forms.css";
 
 @layer dl-utilities {
   .qa-sr-only {
