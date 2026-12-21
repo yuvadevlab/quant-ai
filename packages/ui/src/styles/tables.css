@@ -1,0 +1,52 @@
+@layer dl-components {
+  .qa-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+
+  .qa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .qa-table th {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    border-bottom: 1px solid var(--border);
+    background: var(--muted);
+  }
+
+  .qa-table td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    color: var(--foreground);
+  }
+
+  .qa-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .qa-textarea {
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: calc(var(--radius) - 0.125rem);
+    border: 1px solid var(--input, var(--border));
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+}

@@ -10,3 +10,4 @@ export * from "./components/QuantNotice";
 export * from "./components/QuantPageHeader";
 export * from "./components/QuantPanels";
 export * from "./components/QuantShell";
+export * from "./components/QuantTable";

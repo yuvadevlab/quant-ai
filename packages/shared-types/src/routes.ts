@@ -48,6 +48,7 @@ export enum QuantEngineRoute {
   STRUCTURE = "/compute/structure",
   OPTIONS_GREEKS = "/compute/options/greeks",
   OPTIONS_CHAIN_SUMMARY = "/compute/options/chain-summary",
+  BACKTEST = "/compute/backtest",
 }
 
 /** Centralized URL query parameter keys. */

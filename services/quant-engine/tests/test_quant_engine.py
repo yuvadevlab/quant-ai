@@ -1,5 +1,6 @@
 """Numerical verification tests for QuantAI compute engine."""
 
+from backtest import BacktestBar, SignalSide, TradeMode, TradeSignal, run_backtest
 from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import (
@@ -86,3 +87,41 @@ def test_option_chain_summary():
     assert summary["atm_strike"] == 24000.0
     assert summary["atm_straddle"] == 290.0
     assert summary["expected_move_pct"] is not None
+
+
+def test_backtest_stop_first_on_ambiguous_bar():
+    bars = [
+        BacktestBar("t0", 100, 101, 99, 100),
+        BacktestBar("t1", 100, 110, 90, 105),
+    ]
+    signals = [TradeSignal(0, SignalSide.LONG, stop_loss=95, target=108)]
+    res = run_backtest(bars, signals, mode=TradeMode.INTRADAY)
+    assert res["metrics"]["closed_trades"] == 1
+    assert res["trades"][0]["outcome"] == "STOP_HIT"
+    assert res["trades"][0]["exit_price"] == 95.0
+    assert res["trades"][0]["net_r"] < -1.0
+
+
+def test_backtest_gap_through_stop_fills_at_open():
+    bars = [
+        BacktestBar("t0", 100, 101, 99, 100),
+        BacktestBar("t1", 100, 102, 99, 101),
+        BacktestBar("t2", 88, 92, 87, 90),
+    ]
+    signals = [TradeSignal(0, SignalSide.LONG, stop_loss=95, target=110)]
+    res = run_backtest(bars, signals, mode=TradeMode.DELIVERY)
+    assert res["trades"][0]["outcome"] == "GAP_STOP_HIT"
+    assert res["trades"][0]["exit_price"] == 88.0
+
+
+def test_backtest_gap_through_target_fills_conservatively_at_target():
+    bars = [
+        BacktestBar("t0", 100, 101, 99, 100),
+        BacktestBar("t1", 100, 103, 99, 102),
+        BacktestBar("t2", 120, 125, 119, 124),
+    ]
+    signals = [TradeSignal(0, SignalSide.LONG, stop_loss=95, target=110)]
+    res = run_backtest(bars, signals, mode=TradeMode.INTRADAY)
+    assert res["trades"][0]["outcome"] == "TARGET_HIT"
+    assert res["trades"][0]["exit_price"] == 110.0
+    assert res["metrics"]["max_drawdown_r"] == 0.0

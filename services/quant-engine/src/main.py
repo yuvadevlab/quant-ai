@@ -8,6 +8,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from backtest import BacktestBar, TradeMode, TradeSignal, SignalSide, run_backtest
 from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import OptionSide, black76_greeks, solve_implied_volatility
@@ -72,6 +73,21 @@ class StrikePayload(BaseModel):
 class OptionChainSummaryRequest(BaseModel):
     spot: float = Field(gt=0)
     rows: list[StrikePayload] = Field(min_length=1)
+
+
+class TradeSignalPayload(BaseModel):
+    signal_index: int = Field(ge=0)
+    side: SignalSide
+    stop_loss: float = Field(gt=0)
+    target: float = Field(gt=0)
+    max_hold_bars: int = Field(default=20, ge=1, le=500)
+
+
+class BacktestRequest(BaseModel):
+    bars: list[BarPayload] = Field(min_length=2)
+    signals: list[TradeSignalPayload] = Field(min_length=1)
+    mode: TradeMode = TradeMode.INTRADAY
+    notional_inr: float = Field(default=100_000.0, gt=0)
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -146,3 +162,20 @@ def compute_option_chain_summary(
 ) -> dict[str, float | None]:
     rows = [StrikeRow(**r.model_dump()) for r in payload.rows]
     return summarize_option_chain(payload.spot, rows)
+
+
+@app.post("/compute/backtest")
+def compute_backtest(payload: BacktestRequest) -> dict:
+    bars = [
+        BacktestBar(
+            ts=b.ts, open=b.open, high=b.high, low=b.low, close=b.close
+        )
+        for b in payload.bars
+    ]
+    signals = [TradeSignal(**s.model_dump()) for s in payload.signals]
+    return run_backtest(
+        bars=bars,
+        signals=signals,
+        mode=payload.mode,
+        notional_inr=payload.notional_inr,
+    )

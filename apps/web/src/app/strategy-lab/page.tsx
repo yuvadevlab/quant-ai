@@ -3,9 +3,8 @@
  * @description Strategy Lab route entry.
  */
 
-import { ModuleUnavailablePage } from "@/features/shared/ModuleUnavailablePage";
-import { UI_COPY } from "@/lib/ui-copy";
+import { StrategyLabPage } from "@/features/strategy-lab";
 
-export default function StrategyLabPage() {
-  return <ModuleUnavailablePage {...UI_COPY.modules.strategyLab} />;
+export default function StrategyLabRoutePage() {
+  return <StrategyLabPage />;
 }

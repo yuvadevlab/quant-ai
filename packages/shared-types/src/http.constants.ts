@@ -16,4 +16,24 @@ export const DEFAULT_HTTP_TIMEOUTS = {
   MARKET_DATA_MS: 8_000,
   QUANT_ENGINE_MS: 5_000,
   HEALTH_PROBE_MS: 3_000,
+  AI_GATEWAY_MS: 30_000,
 } as const;
+
+/** DevLab AI Studio Gateway integration defaults and env keys. */
+export const AI_STUDIO_CONFIG = {
+  STREAM_PATH: "/api/v1/gateway/runs/stream",
+  APP_SLUG_ENV: "AI_STUDIO_APP_SLUG",
+  APP_KEY_ENV: "AI_STUDIO_APP_KEY",
+  GATEWAY_URL_ENV: "AI_STUDIO_GATEWAY_URL",
+  PROFILE_SLUG_ENV: "AI_STUDIO_PROFILE_SLUG",
+  DEFAULT_APP_SLUG: "quant-ai",
+  DEFAULT_PROFILE_SLUG: "quant-research-assistant",
+} as const;
+
+/** Read-only MCP tool names exposed to DevLab AI Studio Gateway. */
+export enum QuantMcpToolName {
+  GET_MARKET_OVERVIEW = "get_market_overview",
+  GET_PROVIDER_FRESHNESS = "get_provider_freshness",
+  GET_PREDICTION_HISTORY = "get_prediction_history",
+  GET_PERFORMANCE_METRICS = "get_performance_metrics",
+}

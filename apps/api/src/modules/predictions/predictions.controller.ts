@@ -1,37 +1,22 @@
 /**
  * @file apps/api/src/modules/predictions/predictions.controller.ts
- * @description Immutable prediction ledger & separated performance summary endpoints.
+ * @description HTTP controller exposing immutable prediction history and performance metrics.
  */
 
 import { Controller, Get } from "@nestjs/common";
-import type {
-  PerformanceSummaryResponse,
-  PredictionSummary,
-} from "@quant-ai/shared-types";
+import { PredictionsService } from "./predictions.service";
 
-/** Serves immutable published calls and honest performance metrics (never fabricated). */
 @Controller()
 export class PredictionsController {
+  constructor(private readonly predictionsService: PredictionsService) {}
+
   @Get("predictions")
-  listPredictions(): readonly PredictionSummary[] {
-    return [];
+  listPredictions() {
+    return this.predictionsService.listPredictions();
   }
 
   @Get("performance/summary")
-  getPerformanceSummary(): PerformanceSummaryResponse {
-    return {
-      opportunityMetrics: {
-        totalPublished: 0,
-        triggered: 0,
-        missedEntryRate: null,
-      },
-      tradeMetrics: {
-        closedTrades: 0,
-        winRate: null,
-        avgR: null,
-        profitFactor: null,
-        maxDrawdownR: null,
-      },
-    };
+  getPerformanceSummary() {
+    return this.predictionsService.getPerformanceSummary();
   }
 }

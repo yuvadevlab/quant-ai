@@ -23,6 +23,16 @@ import { ConfigConsoleController } from "./modules/config/config-console.control
 import { ConfigConsoleService } from "./modules/config/config-console.service";
 import { ConfigConsoleRepository } from "./modules/config/config-console.repository";
 import { PredictionsController } from "./modules/predictions/predictions.controller";
+import { PredictionsService } from "./modules/predictions/predictions.service";
+import { PredictionsRepository } from "./modules/predictions/predictions.repository";
+import { StrategyLabController } from "./modules/strategy-lab/strategy-lab.controller";
+import { StrategyLabService } from "./modules/strategy-lab/strategy-lab.service";
+import { StrategyLabRepository } from "./modules/strategy-lab/strategy-lab.repository";
+import { NewsController } from "./modules/news/news.controller";
+import { NewsService } from "./modules/news/news.service";
+import { NewsRepository } from "./modules/news/news.repository";
+import { AssistantController } from "./modules/assistant/assistant.controller";
+import { AssistantService } from "./modules/assistant/assistant.service";
 import { McpController } from "./modules/mcp/mcp.controller";
 
 @Module({
@@ -40,6 +50,9 @@ import { McpController } from "./modules/mcp/mcp.controller";
     OptionsController,
     ConfigConsoleController,
     PredictionsController,
+    StrategyLabController,
+    NewsController,
+    AssistantController,
     McpController,
   ],
   providers: [
@@ -54,6 +67,13 @@ import { McpController } from "./modules/mcp/mcp.controller";
     OptionsService,
     ConfigConsoleRepository,
     ConfigConsoleService,
+    PredictionsRepository,
+    PredictionsService,
+    StrategyLabRepository,
+    StrategyLabService,
+    NewsRepository,
+    NewsService,
+    AssistantService,
   ],
 })
 export class AppModule {}

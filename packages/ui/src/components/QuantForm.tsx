@@ -1,6 +1,6 @@
 /**
  * @file packages/ui/src/components/QuantForm.tsx
- * @description Semantic form primitives (field wrapper, input, select, and action button).
+ * @description Semantic form primitives (field wrapper, input, select, textarea, and action button).
  */
 
 import type {
@@ -8,6 +8,7 @@ import type {
   InputHTMLAttributes,
   ReactNode,
   SelectHTMLAttributes,
+  TextareaHTMLAttributes,
 } from "react";
 
 export interface QuantFieldProps {
@@ -33,6 +34,12 @@ export function QuantInput(props: InputHTMLAttributes<HTMLInputElement>) {
 
 export function QuantSelect(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return <select className="qa-select" {...props} />;
+}
+
+export function QuantTextarea(
+  props: TextareaHTMLAttributes<HTMLTextAreaElement>,
+) {
+  return <textarea className="qa-textarea" {...props} />;
 }
 
 export function QuantButton(props: ButtonHTMLAttributes<HTMLButtonElement>) {

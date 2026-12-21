@@ -59,9 +59,41 @@ export const optionGreeksRequestSchema = z.object({
   side: z.enum(["CE", "PE"]),
 });
 
+export const backtestBarSchema = z.object({
+  ts: z.string().min(1),
+  open: z.number().positive(),
+  high: z.number().positive(),
+  low: z.number().positive(),
+  close: z.number().positive(),
+});
+
+export const backtestSignalSchema = z.object({
+  signalIndex: z.number().int().min(0),
+  side: z.enum(["LONG", "SHORT"]),
+  stopLoss: z.number().positive(),
+  target: z.number().positive(),
+  maxHoldBars: z.number().int().min(1).max(500).default(20),
+});
+
+export const backtestRequestSchema = z.object({
+  bars: z.array(backtestBarSchema).min(2),
+  signals: z.array(backtestSignalSchema).min(1),
+  mode: z.enum(["INTRADAY", "DELIVERY"]).default("INTRADAY"),
+  notionalInr: z.number().positive().default(100_000),
+});
+
+export const mcpJsonRpcRequestSchema = z.object({
+  jsonrpc: z.literal("2.0"),
+  id: z.union([z.string(), z.number(), z.null()]).optional(),
+  method: z.string().min(1),
+  params: z.record(z.unknown()).optional(),
+});
+
 export type CreateConfigVersionInput = z.infer<typeof createConfigVersionSchema>;
 export type RollbackConfigInput = z.infer<typeof rollbackConfigSchema>;
 export type PublishPredictionInput = z.infer<typeof publishPredictionSchema>;
 export type UpdateFeatureFlagInput = z.infer<typeof updateFeatureFlagSchema>;
 export type AssistantStreamRequestInput = z.infer<typeof assistantStreamRequestSchema>;
 export type OptionGreeksRequestInput = z.infer<typeof optionGreeksRequestSchema>;
+export type BacktestRequestInput = z.infer<typeof backtestRequestSchema>;
+export type McpJsonRpcRequestInput = z.infer<typeof mcpJsonRpcRequestSchema>;
