@@ -5,7 +5,8 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
+from devlab_auth import DevLabAuth, require_app_access, set_devlab_auth
 from pydantic import BaseModel, Field
 
 from backtest import BacktestBar, TradeMode, TradeSignal, SignalSide, run_backtest
@@ -13,6 +14,12 @@ from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import OptionSide, black76_greeks, solve_implied_volatility
 from structure import OhlcBar, detect_fvgs, detect_structure_events
+
+APP_ID = os.getenv("DEVLAB_APP_ID", "quantai")
+PORTAL_API_URL = os.getenv("DEVLAB_PORTAL_API_URL", "http://localhost:4000")
+
+set_devlab_auth(DevLabAuth(portal_url=PORTAL_API_URL, required_app_id=APP_ID))
+_auth_guard = [Depends(require_app_access(APP_ID))]
 
 app = FastAPI(title="QuantAI Compute Engine", version="2.0.0")
 
@@ -101,12 +108,12 @@ def health(deep: bool = Query(default=False)) -> HealthResponse:
     )
 
 
-@app.post("/compute/ema")
+@app.post("/compute/ema", dependencies=_auth_guard)
 def compute_ema(payload: EmaRequest) -> dict[str, list[float]]:
     return {"ema": [round(v, 6) for v in ema(payload.values, payload.period)]}
 
 
-@app.post("/compute/atr")
+@app.post("/compute/atr", dependencies=_auth_guard)
 def compute_atr(payload: AtrRequest) -> dict[str, list[float]]:
     try:
         return {
@@ -116,7 +123,7 @@ def compute_atr(payload: AtrRequest) -> dict[str, list[float]]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@app.post("/compute/structure")
+@app.post("/compute/structure", dependencies=_auth_guard)
 def compute_structure(payload: StructureRequest) -> dict:
     bars = [OhlcBar(**b.model_dump()) for b in payload.bars]
     result = detect_structure_events(bars, width=payload.pivot_width)
@@ -124,7 +131,7 @@ def compute_structure(payload: StructureRequest) -> dict:
     return result
 
 
-@app.post("/compute/options/greeks")
+@app.post("/compute/options/greeks", dependencies=_auth_guard)
 def compute_options_greeks(payload: OptionGreeksRequest) -> dict[str, float | None]:
     sigma = payload.sigma
     if sigma is None:
@@ -156,7 +163,7 @@ def compute_options_greeks(payload: OptionGreeksRequest) -> dict[str, float | No
     return {"iv": sigma, **greeks}
 
 
-@app.post("/compute/options/chain-summary")
+@app.post("/compute/options/chain-summary", dependencies=_auth_guard)
 def compute_option_chain_summary(
     payload: OptionChainSummaryRequest,
 ) -> dict[str, float | None]:
@@ -164,7 +171,7 @@ def compute_option_chain_summary(
     return summarize_option_chain(payload.spot, rows)
 
 
-@app.post("/compute/backtest")
+@app.post("/compute/backtest", dependencies=_auth_guard)
 def compute_backtest(payload: BacktestRequest) -> dict:
     bars = [
         BacktestBar(

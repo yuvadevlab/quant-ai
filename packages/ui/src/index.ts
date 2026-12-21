@@ -17,6 +17,8 @@ export * from "./components/QuantTable";
 
 export {
   Alert,
+  Avatar,
+  AvatarFallback,
   Badge,
   Button,
   Card,
@@ -61,3 +63,6 @@ export {
   TooltipProvider,
   TooltipTrigger,
 } from "@yuva-devlab/ui";
+
+export { AgentChat, AgentChatLayout } from "@yuva-devlab/agent-ui";
+export type { AgentChatTransportConfig } from "@yuva-devlab/agent-ui";

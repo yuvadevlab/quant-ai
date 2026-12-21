@@ -33,7 +33,7 @@ export const LIVE_ANALYSIS_GUIDE: PageGuideContent = {
       term: "News & Evidence Resources",
       tag: "Context",
       explanation:
-        "Verified HTTPS announcements (earnings, big orders, RBI/SEBI policy) displayed right alongside market prices with SSRF safety.",
+        "Verified announcements (earnings, big orders, RBI/SEBI updates) displayed right alongside market prices.",
     },
   ],
 };

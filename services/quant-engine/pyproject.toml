@@ -5,6 +5,7 @@ description = "QuantAI quantitative computation engine (indicators, market struc
 requires-python = ">=3.11"
 authors = [{ name = "Yuva DevLab", email = "yuva.devlab@gmail.com" }]
 dependencies = [
+  "devlab-auth[fastapi]>=0.4.0",
   "fastapi>=0.115.0",
   "uvicorn[standard]>=0.32.0",
   "pydantic>=2.9.0",

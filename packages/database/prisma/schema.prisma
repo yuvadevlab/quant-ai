@@ -14,6 +14,22 @@ datasource db {
 
 // ── Enums ────────────────────────────────────────────────────────────────────
 
+enum ThemePreference {
+  LIGHT
+  DARK
+}
+
+enum CurrencyCode {
+  INR
+  USD
+}
+
+enum InstrumentFocus {
+  EQUITY
+  FUTURES
+  OPTIONS_CHAIN
+}
+
 enum Exchange {
   NSE
   BSE
@@ -123,9 +139,26 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  threads AiResearchThread[]
+  threads     AiResearchThread[]
+  preferences UserPreference?
 
   @@map("users")
+}
+
+model UserPreference {
+  id              String          @id @default(uuid())
+  userId          String          @unique @map("user_id")
+  theme           ThemePreference @default(LIGHT)
+  currency        CurrencyCode    @default(INR)
+  defaultExchange   Exchange        @default(NSE) @map("default_exchange")
+  defaultHorizon    CallHorizon     @default(SWING) @map("default_horizon")
+  defaultInstrument InstrumentFocus @default(EQUITY) @map("default_instrument")
+  timezone          String          @default("Asia/Kolkata")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
 }
 
 model AuditLog {

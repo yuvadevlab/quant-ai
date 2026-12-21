@@ -34,6 +34,8 @@ import { NewsRepository } from "./modules/news/news.repository";
 import { AssistantController } from "./modules/assistant/assistant.controller";
 import { AssistantService } from "./modules/assistant/assistant.service";
 import { McpController } from "./modules/mcp/mcp.controller";
+import { AuthController } from "./modules/auth/auth.controller";
+import { AuthService } from "./modules/auth/auth.service";
 
 @Module({
   imports: [
@@ -53,6 +55,7 @@ import { McpController } from "./modules/mcp/mcp.controller";
     StrategyLabController,
     NewsController,
     AssistantController,
+    AuthController,
     McpController,
   ],
   providers: [
@@ -74,6 +77,7 @@ import { McpController } from "./modules/mcp/mcp.controller";
     NewsRepository,
     NewsService,
     AssistantService,
+    AuthService,
   ],
 })
 export class AppModule {}

@@ -139,3 +139,22 @@ export enum QuantBadgeVariant {
   DEFAULT = "default",
   ACCENT = "accent",
 }
+
+/** User display currency preference. */
+export enum CurrencyCode {
+  INR = "INR",
+  USD = "USD",
+}
+
+/** User appearance theme preference. */
+export enum ThemePreference {
+  LIGHT = "LIGHT",
+  DARK = "DARK",
+}
+
+/** User default market instrument / focus preference. */
+export enum InstrumentFocus {
+  EQUITY = "EQUITY",
+  FUTURES = "FUTURES",
+  OPTIONS_CHAIN = "OPTIONS_CHAIN",
+}

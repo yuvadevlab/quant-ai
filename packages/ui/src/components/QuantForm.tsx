@@ -79,6 +79,14 @@ export function QuantTextarea(props: ComponentProps<typeof Textarea>) {
   return <Textarea className="qa-textarea" {...props} />;
 }
 
-export function QuantButton(props: ComponentProps<typeof Button>) {
-  return <Button className="qa-btn" {...props} />;
+export function QuantButton({
+  className,
+  ...props
+}: ComponentProps<typeof Button>) {
+  return (
+    <Button
+      className={className ? `qa-btn ${className}` : "qa-btn"}
+      {...props}
+    />
+  );
 }

@@ -12,12 +12,15 @@ export enum AppRoute {
   CONFIG = "/config",
   OPTIONS = "/options",
   STRATEGY_LAB = "/strategy-lab",
+  PROFILE = "/profile",
 }
 
 /** Canonical backend API route prefixes (under /api/v1). */
 export enum ApiRoute {
   PREFIX = "/api/v1",
   HEALTH = "/api/v1/health",
+  AUTH_ME = "/api/v1/auth/me",
+  AUTH_SSO_URL = "/api/v1/auth/sso-url",
   MARKET_OVERVIEW = "/api/v1/market/overview",
   MARKET_STATUS = "/api/v1/market/status",
   FRESHNESS_PROVIDERS = "/api/v1/freshness/providers",
@@ -32,7 +35,9 @@ export enum ApiRoute {
   BACKTESTS = "/api/v1/backtests",
   CONFIG = "/api/v1/config",
   FLAGS = "/api/v1/flags",
+  ASSISTANT_STATUS = "/api/v1/assistant/status",
   ASSISTANT_THREADS = "/api/v1/assistant/threads",
+  ASSISTANT_CHAT = "/api/v1/assistant/chat",
   MCP = "/api/v1/mcp",
 }
 
@@ -70,6 +75,7 @@ export enum HttpHeaderKey {
 export enum StorageKey {
   THEME = "quantai-theme",
   AUTH_TOKEN = "devlab_access_token",
+  PREFERENCES = "quantai-preferences",
 }
 
 /** Canonical TanStack Query cache key prefixes. */

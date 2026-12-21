@@ -42,7 +42,7 @@ export const CONFIG_GUIDE: PageGuideContent = {
       term: "How to Use This Page",
       tag: "Step by Step",
       explanation:
-        "Review the active v1 baseline JSON for each namespace below. This console is currently read-only until DATABASE_URL is connected; once live, edits create a new immutable version (v2, v3, …) with instant rollback instead of overwriting history.",
+        "Review the active baseline settings for each group below. This view is currently read-only; once connected to storage, edits create a new version (v2, v3, …) with instant rollback instead of overwriting history.",
     },
     {
       term: "Market Data, Refresh & News Sources",
@@ -57,10 +57,30 @@ export const CONFIG_GUIDE: PageGuideContent = {
         "Tune INDICATOR_PERIODS, STRATEGY_PARAMETERS, OPTIONS_THRESHOLDS, and RISK_AND_COSTS only when testing a new methodology. Past predictions stay permanently linked to the exact snapshot version used when they were published.",
     },
     {
-      term: "No Secrets or Code Execution",
-      tag: "Security Rule",
+      term: "Protected Credentials",
+      tag: "Security",
       explanation:
-        "API keys stay in environment/secret storage (never here), and no arbitrary JavaScript or Python can be executed from this console.",
+        "Sensitive credentials are never displayed or edited here, and custom scripts cannot be run from this console.",
+    },
+  ],
+};
+
+export const PROFILE_GUIDE: PageGuideContent = {
+  title: "Profile & Preferences Guide",
+  description:
+    "Manage your DevLab Portal single sign-on session and appearance settings in one place.",
+  items: [
+    {
+      term: "DevLab Portal SSO",
+      tag: "Account",
+      explanation:
+        "QuantAI delegates authentication to DevLab Portal RS256 SSO instead of storing separate passwords. Sign in once at Portal to unlock all DevLab apps.",
+    },
+    {
+      term: "Light & Dark Theme",
+      tag: "Appearance",
+      explanation:
+        "Your theme choice is stored locally in this browser and applies immediately across every page, table, code block, and dialog.",
     },
   ],
 };

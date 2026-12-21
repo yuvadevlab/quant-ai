@@ -4,6 +4,63 @@
     grid-template-columns: 240px 1fr;
     min-height: 100vh;
     background: var(--background);
+    transition: grid-template-columns 160ms ease;
+  }
+
+  .qa-shell-collapsed {
+    grid-template-columns: 68px 1fr;
+  }
+
+  .qa-shell-collapsed .qa-sidebar {
+    padding: 1.25rem 0.6rem;
+    align-items: center;
+  }
+
+  .qa-shell-collapsed .qa-brand {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .qa-shell-collapsed .qa-nav {
+    width: 100%;
+    align-items: center;
+  }
+
+  .qa-shell-collapsed .qa-nav-link {
+    justify-content: center;
+    padding: 0.55rem;
+  }
+
+  .qa-shell-collapsed .qa-sidebar-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .qa-shell-collapsed .qa-profile-link {
+    justify-content: center;
+    padding: 0.35rem;
+  }
+
+  .qa-brand-copy {
+    min-width: 0;
+  }
+
+  .qa-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .qa-collapse-btn {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  .qa-collapse-btn:hover {
+    color: var(--foreground);
   }
 
   .qa-sidebar {
@@ -29,6 +86,7 @@
   .qa-brand-mark {
     width: 1.9rem;
     height: 1.9rem;
+    flex-shrink: 0;
     border-radius: 0.5rem;
     background: var(--primary);
     color: var(--primary-foreground);
@@ -83,6 +141,120 @@
     margin-top: auto;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
+  }
+
+  .qa-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: calc(var(--radius) - 0.125rem);
+    color: var(--foreground);
+    transition: background-color 140ms ease;
+  }
+
+  .qa-profile-link:hover {
+    background: var(--muted);
+  }
+
+  .qa-profile-link-active {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .qa-profile-avatar {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  .qa-profile-link-active .qa-profile-avatar {
+    border-color: color-mix(in oklch, var(--primary) 30%, transparent);
+    background: var(--card);
+    color: var(--primary);
+  }
+
+  .qa-account-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-account-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .qa-account-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in oklch, var(--primary) 26%, var(--border));
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-weight: 600;
+  }
+
+  .qa-account-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .qa-account-name {
+    font-size: 1rem;
+    font-weight: 620;
+    color: var(--foreground);
+    line-height: 1.25;
+  }
+
+  .qa-profile-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .qa-profile-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qa-profile-sub {
+    font-size: 0.72rem;
+    color: var(--muted-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qa-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .qa-chat-frame {
+    min-height: 36rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
   }
 
   .qa-main {

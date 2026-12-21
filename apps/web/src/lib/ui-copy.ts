@@ -89,7 +89,7 @@ export const UI_COPY = {
   config: {
     title: "Configuration Console",
     subtitle:
-      "Read-only view of versioned runtime configuration baselines. Changes create immutable snapshots once DATABASE_URL is connected.",
+      "View active data, strategy, and risk defaults. Updates are versioned so changes can be reviewed or rolled back.",
     versionBadge: "v1 Active",
     namespaceLabels: {
       [ConfigNamespace.MARKET_DATA_PROVIDERS]: "Market Data Providers",
@@ -182,10 +182,69 @@ export const UI_COPY = {
       title: "AI Research Assistant",
       subtitle:
         "Evidence synthesis and market explanations routed through DevLab AI Studio Gateway.",
-      emptyTitle: "Connect AI Studio Gateway",
-      emptyDescription:
-        "Configure AI_STUDIO_APP_KEY to stream conversations using deterministic read-only MCP tools.",
+      gatewayReadyBadge: "Gateway Connected",
+      gatewayUnconfiguredBadge: "Setup Needed",
+      gatewayOfflineBadge: "API Offline",
+      gatewayUnconfiguredNotice:
+        "The AI assistant is not connected yet. You can explore example prompts below in the meantime.",
+      gatewayOfflineNotice:
+        "QuantAI API is not reachable right now. Start the API to stream responses from DevLab AI Studio Gateway.",
+      starterPrompts: [
+        "Summarize today's NIFTY 50 trend and key support/resistance levels.",
+        "Explain Delta, Gamma, Theta, and Vega for an ATM NIFTY weekly call.",
+        "How does STOP_FIRST affect backtest win rate and drawdown?",
+        "What does current data freshness tell me before acting on a setup?",
+      ],
     },
+  },
+  profile: {
+    title: "Profile & Preferences",
+    subtitle:
+      "Manage your account, appearance theme, and default market research preferences.",
+    accountHeading: "Account",
+    signedInBadge: "Signed In",
+    signOutLabel: "Sign out",
+    appearanceHeading: "Appearance",
+    appearanceLabel: "Theme",
+    appearanceDescription:
+      "Choose how QuantAI looks on this device. Your preference is saved automatically.",
+    lightModeLabel: "Light",
+    darkModeLabel: "Dark",
+    preferencesHeading: "Preferences",
+    currencyLabel: "Currency",
+    currencyOptions: {
+      INR: "INR (₹)",
+      USD: "USD ($)",
+    },
+    exchangeLabel: "Default Exchange",
+    exchangeOptions: {
+      NSE: "NSE",
+      BSE: "BSE",
+    },
+    horizonLabel: "Default Call Horizon",
+    horizonOptions: {
+      INTRADAY: "Intraday",
+      SWING: "Swing",
+      POSITIONAL: "Positional",
+      LONG_TERM: "Long-Term",
+    },
+    instrumentLabel: "Default Instrument",
+    instrumentOptions: {
+      EQUITY: "Equity",
+      FUTURES: "Futures",
+      OPTIONS_CHAIN: "Options Chain",
+    },
+    timezoneLabel: "Timezone",
+    timezoneValue: "IST (Asia/Kolkata)",
+    saveLabel: "Save Preferences",
+    savedMessage: "Preferences saved on this device.",
+    sidebarLabel: "Account",
+    sidebarSub: "Profile & Theme",
+  },
+  liveStatus: {
+    apiOffline: "API Offline",
+    providerNotConnected: "No Feed Connected",
+    connected: "Connected",
   },
   footer: {
     disclaimer:

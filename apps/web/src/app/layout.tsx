@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import "@quant-ai/ui/styles.css";
 import { QuantAppShell } from "@/features/shell/QuantAppShell";
 import { UI_COPY } from "@/lib/ui-copy";
+import { AuthProvider, ThemeProvider } from "@/providers";
 
 export const metadata: Metadata = {
   title: UI_COPY.brand.name,
@@ -18,7 +19,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-brand="quantai" data-theme="quantai-light">
       <body>
-        <QuantAppShell>{children}</QuantAppShell>
+        <ThemeProvider>
+          <AuthProvider>
+            <QuantAppShell>{children}</QuantAppShell>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

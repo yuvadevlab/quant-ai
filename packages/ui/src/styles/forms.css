@@ -42,19 +42,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0.52rem 1rem;
-    border-radius: calc(var(--radius) - 0.125rem);
-    border: 1px solid transparent;
-    background: var(--primary);
-    color: var(--primary-foreground);
     font-size: 0.84rem;
     font-weight: 550;
-    cursor: pointer;
-    transition: opacity 140ms ease;
-  }
-
-  .qa-btn:hover:not(:disabled) {
-    opacity: 0.92;
   }
 
   .qa-btn:disabled {

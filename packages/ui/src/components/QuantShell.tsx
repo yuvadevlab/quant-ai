@@ -6,12 +6,13 @@
  */
 
 import type { ReactNode } from "react";
-import { Moon, Sun } from "lucide-react";
+import { PanelLeft } from "lucide-react";
 import { Button } from "@yuva-devlab/ui";
 
 export interface QuantNavItem {
   readonly href: string;
   readonly label: string;
+  readonly icon?: ReactNode;
 }
 
 export interface QuantShellProps {
@@ -20,11 +21,11 @@ export interface QuantShellProps {
   brandMark: string;
   navItems: readonly QuantNavItem[];
   activePath: string;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
+  collapseAriaLabel?: string;
   renderNavLink: (item: QuantNavItem, className: string) => ReactNode;
-  themeMode: "light" | "dark";
-  themeLabel: string;
-  themeAriaLabel: string;
-  onToggleTheme: () => void;
+  sidebarFooter?: ReactNode;
   topbarStart: ReactNode;
   topbarEnd: ReactNode;
   footerText: string;
@@ -37,25 +38,29 @@ export function QuantShell({
   brandMark,
   navItems,
   activePath,
+  collapsed = false,
+  onToggleCollapse,
+  collapseAriaLabel = "Toggle sidebar",
   renderNavLink,
-  themeMode,
-  themeLabel,
-  themeAriaLabel,
-  onToggleTheme,
+  sidebarFooter,
   topbarStart,
   topbarEnd,
   footerText,
   children,
 }: QuantShellProps) {
   return (
-    <div className="qa-shell">
+    <div
+      className={collapsed ? "qa-shell qa-shell-collapsed" : "qa-shell"}
+    >
       <aside className="qa-sidebar">
         <div className="qa-brand">
           <div className="qa-brand-mark">{brandMark}</div>
-          <div>
-            <div className="qa-brand-title">{brandName}</div>
-            <div className="qa-brand-sub">{brandTagline}</div>
-          </div>
+          {!collapsed ? (
+            <div className="qa-brand-copy">
+              <div className="qa-brand-title">{brandName}</div>
+              <div className="qa-brand-sub">{brandTagline}</div>
+            </div>
+          ) : null}
         </div>
 
         <nav className="qa-nav" aria-label={brandName}>
@@ -70,23 +75,29 @@ export function QuantShell({
           })}
         </nav>
 
-        <div className="qa-sidebar-footer">
-          <Button
-            type="button"
-            variant="outline"
-            className="qa-theme-btn"
-            onClick={onToggleTheme}
-            aria-label={themeAriaLabel}
-          >
-            {themeMode === "light" ? <Moon size={14} /> : <Sun size={14} />}
-            <span>{themeLabel}</span>
-          </Button>
-        </div>
+        {sidebarFooter ? (
+          <div className="qa-sidebar-footer">{sidebarFooter}</div>
+        ) : null}
       </aside>
 
       <div className="qa-main">
         <header className="qa-topbar">
-          {topbarStart}
+          <div className="qa-topbar-start">
+            {onToggleCollapse ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="qa-collapse-btn"
+                onClick={onToggleCollapse}
+                aria-label={collapseAriaLabel}
+                aria-expanded={!collapsed}
+              >
+                <PanelLeft size={16} aria-hidden="true" />
+              </Button>
+            ) : null}
+            {topbarStart}
+          </div>
           {topbarEnd}
         </header>
 
