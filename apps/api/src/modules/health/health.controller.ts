@@ -6,7 +6,10 @@
  */
 
 import { Controller, Get, HttpCode, HttpStatus, Query } from "@nestjs/common";
-import { DEFAULT_SERVICE_URLS } from "@quant-ai/config-defaults";
+import {
+  DEFAULT_HTTP_TIMEOUTS,
+  DEFAULT_SERVICE_URLS,
+} from "@quant-ai/config-defaults";
 import { HttpHeaderKey, QuantEngineRoute } from "@quant-ai/shared-types";
 
 @Controller()
@@ -27,7 +30,7 @@ export class HealthController {
             [HttpHeaderKey.INTERNAL_ENGINE_KEY]:
               process.env.QUANT_ENGINE_INTERNAL_KEY ?? "",
           },
-          signal: AbortSignal.timeout(3_000),
+          signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.HEALTH_PROBE_MS),
         });
         engineStatus = res.ok ? "connected" : "unreachable";
       } catch {

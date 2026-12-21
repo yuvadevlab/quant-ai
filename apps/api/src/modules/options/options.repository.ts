@@ -4,7 +4,10 @@
  */
 
 import { BadGatewayException, Injectable } from "@nestjs/common";
-import { DEFAULT_SERVICE_URLS } from "@quant-ai/config-defaults";
+import {
+  DEFAULT_HTTP_TIMEOUTS,
+  DEFAULT_SERVICE_URLS,
+} from "@quant-ai/config-defaults";
 import { HttpHeaderKey, QuantEngineRoute } from "@quant-ai/shared-types";
 
 export interface EngineGreeksPayload {
@@ -34,7 +37,7 @@ export class OptionsRepository {
             process.env.QUANT_ENGINE_INTERNAL_KEY ?? "",
         },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(5_000),
+        signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.QUANT_ENGINE_MS),
       });
     } catch {
       throw new BadGatewayException("Quant compute engine is unreachable");

@@ -8,6 +8,9 @@ import { ConfigModule } from "@nestjs/config";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { HealthController } from "./modules/health/health.controller.js";
 import { MarketController } from "./modules/market/market.controller.js";
+import { MarketService } from "./modules/market/market.service.js";
+import { MarketRepository } from "./modules/market/market.repository.js";
+import { UpstoxAdapter } from "./modules/market-data/upstox.adapter.js";
 import { FreshnessController } from "./modules/freshness/freshness.controller.js";
 import { FreshnessService } from "./modules/freshness/freshness.service.js";
 import { FreshnessRepository } from "./modules/freshness/freshness.repository.js";
@@ -38,6 +41,9 @@ import { McpController } from "./modules/mcp/mcp.controller.js";
     McpController,
   ],
   providers: [
+    UpstoxAdapter,
+    MarketRepository,
+    MarketService,
     FreshnessRepository,
     FreshnessService,
     OptionsRepository,

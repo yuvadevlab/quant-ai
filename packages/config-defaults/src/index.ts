@@ -16,6 +16,44 @@ export const MARKET_DATA_PROVIDER_TOKEN_ENV: Record<MarketDataProviderId, string
   [MarketDataProviderId.DHAN]: "DHAN_ACCESS_TOKEN",
 };
 
+/** Official REST base URLs for supported personal-use market-data providers. */
+export const MARKET_DATA_PROVIDER_BASE_URLS: Record<MarketDataProviderId, string> = {
+  [MarketDataProviderId.UPSTOX]: "https://api.upstox.com/v2",
+  [MarketDataProviderId.FYERS]: "https://api-t1.fyers.in/data",
+  [MarketDataProviderId.DHAN]: "https://api.dhan.co/v2",
+};
+
+/** Human-readable display labels for supported market-data providers. */
+export const MARKET_DATA_PROVIDER_LABELS: Record<MarketDataProviderId, string> = {
+  [MarketDataProviderId.UPSTOX]: "Upstox",
+  [MarketDataProviderId.FYERS]: "FYERS",
+  [MarketDataProviderId.DHAN]: "DhanHQ",
+};
+
+/** Default outbound HTTP timeouts (milliseconds). */
+export const DEFAULT_HTTP_TIMEOUTS = {
+  MARKET_DATA_MS: 8_000,
+  QUANT_ENGINE_MS: 5_000,
+  HEALTH_PROBE_MS: 3_000,
+} as const;
+
+/** Indian equity session boundaries (minutes from midnight IST). */
+export const MARKET_SESSION_CONFIG = {
+  timezone: "Asia/Kolkata",
+  preOpenStartMin: 540,
+  marketOpenMin: 555,
+  marketCloseMin: 930,
+  postCloseEndMin: 960,
+} as const;
+
+/** Provider-specific instrument keys for benchmark indices. */
+export const UPSTOX_INDEX_KEYS: Record<string, string> = {
+  NIFTY: "NSE_INDEX|Nifty 50",
+  BANKNIFTY: "NSE_INDEX|Nifty Bank",
+  SENSEX: "BSE_INDEX|SENSEX",
+  INDIAVIX: "NSE_INDEX|India VIX",
+};
+
 /** Default local service base URLs used when environment overrides are unset. */
 export const DEFAULT_SERVICE_URLS = {
   WEB: "http://localhost:3003",
