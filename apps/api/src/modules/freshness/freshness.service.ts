@@ -5,7 +5,7 @@
 
 import { Injectable } from "@nestjs/common";
 import { DataFreshness } from "@quant-ai/shared-types";
-import { FreshnessRepository } from "./freshness.repository.js";
+import { FreshnessRepository } from "./freshness.repository";
 
 @Injectable()
 export class FreshnessService {

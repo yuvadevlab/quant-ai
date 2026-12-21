@@ -9,7 +9,7 @@ import { Controller, Get, HttpCode, HttpStatus, Query } from "@nestjs/common";
 import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
-} from "@quant-ai/config-defaults";
+} from "@quant-ai/shared-types";
 import { HttpHeaderKey, QuantEngineRoute } from "@quant-ai/shared-types";
 
 @Controller()

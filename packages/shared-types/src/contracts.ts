@@ -9,7 +9,7 @@ import type {
   MarketSession,
   PredictionStatus,
   TradeDirection,
-} from "./enums.js";
+} from "./enums";
 
 /** Mandatory freshness and provenance envelope on every market-data response. */
 export interface ProvenanceEnvelope {

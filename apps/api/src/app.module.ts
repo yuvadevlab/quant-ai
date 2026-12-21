@@ -6,22 +6,24 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { ThrottlerModule } from "@nestjs/throttler";
-import { HealthController } from "./modules/health/health.controller.js";
-import { MarketController } from "./modules/market/market.controller.js";
-import { MarketService } from "./modules/market/market.service.js";
-import { MarketRepository } from "./modules/market/market.repository.js";
-import { UpstoxAdapter } from "./modules/market-data/upstox.adapter.js";
-import { FreshnessController } from "./modules/freshness/freshness.controller.js";
-import { FreshnessService } from "./modules/freshness/freshness.service.js";
-import { FreshnessRepository } from "./modules/freshness/freshness.repository.js";
-import { OptionsController } from "./modules/options/options.controller.js";
-import { OptionsService } from "./modules/options/options.service.js";
-import { OptionsRepository } from "./modules/options/options.repository.js";
-import { ConfigConsoleController } from "./modules/config/config-console.controller.js";
-import { ConfigConsoleService } from "./modules/config/config-console.service.js";
-import { ConfigConsoleRepository } from "./modules/config/config-console.repository.js";
-import { PredictionsController } from "./modules/predictions/predictions.controller.js";
-import { McpController } from "./modules/mcp/mcp.controller.js";
+import { HealthController } from "./modules/health/health.controller";
+import { MarketController } from "./modules/market/market.controller";
+import { MarketService } from "./modules/market/market.service";
+import { MarketRepository } from "./modules/market/market.repository";
+import { UpstoxAdapter } from "./modules/market-data/upstox.adapter";
+import { FyersAdapter } from "./modules/market-data/fyers.adapter";
+import { DhanAdapter } from "./modules/market-data/dhan.adapter";
+import { FreshnessController } from "./modules/freshness/freshness.controller";
+import { FreshnessService } from "./modules/freshness/freshness.service";
+import { FreshnessRepository } from "./modules/freshness/freshness.repository";
+import { OptionsController } from "./modules/options/options.controller";
+import { OptionsService } from "./modules/options/options.service";
+import { OptionsRepository } from "./modules/options/options.repository";
+import { ConfigConsoleController } from "./modules/config/config-console.controller";
+import { ConfigConsoleService } from "./modules/config/config-console.service";
+import { ConfigConsoleRepository } from "./modules/config/config-console.repository";
+import { PredictionsController } from "./modules/predictions/predictions.controller";
+import { McpController } from "./modules/mcp/mcp.controller";
 
 @Module({
   imports: [
@@ -42,6 +44,8 @@ import { McpController } from "./modules/mcp/mcp.controller.js";
   ],
   providers: [
     UpstoxAdapter,
+    FyersAdapter,
+    DhanAdapter,
     MarketRepository,
     MarketService,
     FreshnessRepository,

@@ -3,7 +3,7 @@
  * @description Market Overview view displaying benchmark indices and system readiness.
  */
 
-import { CORE_INDICES } from "@quant-ai/config-defaults";
+import { CORE_INDICES } from "@quant-ai/shared-types";
 import { DataFreshness } from "@quant-ai/shared-types";
 import {
   QuantBadge,

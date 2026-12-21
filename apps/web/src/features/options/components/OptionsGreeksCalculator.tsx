@@ -6,7 +6,7 @@
  */
 
 import { useState, type FormEvent } from "react";
-import { DEFAULT_SERVICE_URLS } from "@quant-ai/config-defaults";
+import { DEFAULT_SERVICE_URLS } from "@quant-ai/shared-types";
 import { ApiRoute } from "@quant-ai/shared-types";
 import {
   QuantButton,

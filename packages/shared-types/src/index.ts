@@ -3,6 +3,10 @@
  * @description Public barrel export for @quant-ai/shared-types.
  */
 
-export * from "./enums.js";
-export * from "./routes.js";
-export * from "./contracts.js";
+export * from "./enums";
+export * from "./routes";
+export * from "./contracts";
+export * from "./http.constants";
+export * from "./market.constants";
+export * from "./providers.constants";
+export * from "./config.constants";

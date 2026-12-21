@@ -8,18 +8,17 @@ import {
   CORE_INDICES,
   DEFAULT_HTTP_TIMEOUTS,
   MARKET_DATA_PROVIDER_BASE_URLS,
+  MARKET_DATA_PROVIDER_PATHS,
   MARKET_DATA_PROVIDER_TOKEN_ENV,
   UPSTOX_INDEX_KEYS,
-} from "@quant-ai/config-defaults";
+} from "@quant-ai/shared-types";
 import {
   DataFreshness,
   MarketDataProviderId,
   type IndexSnapshot,
 } from "@quant-ai/shared-types";
-import { classifyFreshness } from "./freshness.util.js";
-import type { MarketDataProviderAdapter } from "./market-data.types.js";
-
-const UPSTOX_QUOTE_PATH = "/market-quote/quotes";
+import { classifyFreshness } from "./freshness.util";
+import type { MarketDataProviderAdapter } from "./market-data.types";
 
 interface UpstoxQuoteEntry {
   last_price?: number;
@@ -56,7 +55,8 @@ export class UpstoxAdapter implements MarketDataProviderAdapter {
 
     const params = new URLSearchParams({ instrument_key: keys.join(",") });
     const baseUrl = MARKET_DATA_PROVIDER_BASE_URLS[this.providerId];
-    const response = await fetch(`${baseUrl}${UPSTOX_QUOTE_PATH}?${params}`, {
+    const path = MARKET_DATA_PROVIDER_PATHS[this.providerId];
+    const response = await fetch(`${baseUrl}${path}?${params}`, {
       headers: {
         accept: "application/json",
         authorization: `Bearer ${token}`,

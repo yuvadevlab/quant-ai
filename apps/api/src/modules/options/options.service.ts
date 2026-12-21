@@ -5,7 +5,7 @@
 
 import { Injectable } from "@nestjs/common";
 import type { OptionGreeksRequestInput } from "@quant-ai/validation";
-import { OptionsRepository } from "./options.repository.js";
+import { OptionsRepository } from "./options.repository";
 
 @Injectable()
 export class OptionsService {

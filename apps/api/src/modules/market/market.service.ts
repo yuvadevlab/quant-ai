@@ -7,14 +7,14 @@ import { Injectable } from "@nestjs/common";
 import {
   MARKET_DATA_PROVIDER_LABELS,
   MARKET_SESSION_CONFIG,
-} from "@quant-ai/config-defaults";
+} from "@quant-ai/shared-types";
 import {
   DataFreshness,
   MarketDataProviderId,
   MarketSession,
   type MarketOverviewResponse,
 } from "@quant-ai/shared-types";
-import { MarketRepository } from "./market.repository.js";
+import { MarketRepository } from "./market.repository";
 
 @Injectable()
 export class MarketService {

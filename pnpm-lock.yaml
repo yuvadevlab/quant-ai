@@ -202,9 +202,6 @@ importers:
       '@nestjs/throttler':
         specifier: ^6.4.0
         version: 6.8.0(@nestjs/common@11.2.14(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.14)(reflect-metadata@0.2.2)
-      '@quant-ai/config-defaults':
-        specifier: workspace:*
-        version: link:../../packages/config-defaults
       '@quant-ai/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
@@ -233,9 +230,6 @@ importers:
 
   apps/web:
     dependencies:
-      '@quant-ai/config-defaults':
-        specifier: workspace:*
-        version: link:../../packages/config-defaults
       '@quant-ai/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
@@ -261,16 +255,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.0.0
         version: 19.3.0(@types/react@19.3.4)
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/config-defaults:
-    dependencies:
-      '@quant-ai/shared-types':
-        specifier: workspace:*
-        version: link:../shared-types
-    devDependencies:
       typescript:
         specifier: ^5.9.2
         version: 5.9.3

@@ -4,7 +4,7 @@
  */
 
 import { Injectable } from "@nestjs/common";
-import { MARKET_DATA_PROVIDER_TOKEN_ENV } from "@quant-ai/config-defaults";
+import { MARKET_DATA_PROVIDER_TOKEN_ENV } from "@quant-ai/shared-types";
 import { MarketDataProviderId } from "@quant-ai/shared-types";
 
 export interface ProviderConfigRecord {

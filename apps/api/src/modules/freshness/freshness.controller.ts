@@ -4,7 +4,7 @@
  */
 
 import { Controller, Get } from "@nestjs/common";
-import { FreshnessService } from "./freshness.service.js";
+import { FreshnessService } from "./freshness.service";
 
 @Controller("freshness")
 export class FreshnessController {

@@ -3,7 +3,7 @@
  * @description Read-only Configuration Console displaying versioned namespace baselines.
  */
 
-import { DEFAULT_CONFIG_BASELINES } from "@quant-ai/config-defaults";
+import { DEFAULT_CONFIG_BASELINES } from "@quant-ai/shared-types";
 import { ConfigNamespace } from "@quant-ai/shared-types";
 import {
   QuantBadge,

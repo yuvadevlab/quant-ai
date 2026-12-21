@@ -3,7 +3,7 @@
  * @description Deterministic DataFreshness classifier using configured age thresholds.
  */
 
-import { DEFAULT_FRESHNESS_CONFIG } from "@quant-ai/config-defaults";
+import { DEFAULT_FRESHNESS_CONFIG } from "@quant-ai/shared-types";
 import { DataFreshness } from "@quant-ai/shared-types";
 
 export function classifyFreshness(

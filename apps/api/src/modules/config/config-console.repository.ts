@@ -4,7 +4,7 @@
  */
 
 import { Injectable } from "@nestjs/common";
-import { DEFAULT_CONFIG_BASELINES } from "@quant-ai/config-defaults";
+import { DEFAULT_CONFIG_BASELINES } from "@quant-ai/shared-types";
 import { ConfigNamespace, ConfigStatus } from "@quant-ai/shared-types";
 
 export interface ConfigNamespaceRecord {

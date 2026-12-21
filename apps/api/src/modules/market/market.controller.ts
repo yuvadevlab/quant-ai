@@ -5,7 +5,7 @@
 
 import { Controller, Get } from "@nestjs/common";
 import type { MarketOverviewResponse } from "@quant-ai/shared-types";
-import { MarketService } from "./market.service.js";
+import { MarketService } from "./market.service";
 
 @Controller("market")
 export class MarketController {

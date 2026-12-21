@@ -6,8 +6,8 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { ApiRoute } from "@quant-ai/shared-types";
-import { AppModule } from "./app.module.js";
-import { HttpExceptionFilter } from "./common/http-exception.filter.js";
+import { AppModule } from "./app.module";
+import { HttpExceptionFilter } from "./common/http-exception.filter";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);

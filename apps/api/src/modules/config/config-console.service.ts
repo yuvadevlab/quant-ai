@@ -6,7 +6,7 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigNamespace, ConfigStatus } from "@quant-ai/shared-types";
 import type { CreateConfigVersionInput } from "@quant-ai/validation";
-import { ConfigConsoleRepository } from "./config-console.repository.js";
+import { ConfigConsoleRepository } from "./config-console.repository";
 
 @Injectable()
 export class ConfigConsoleService {

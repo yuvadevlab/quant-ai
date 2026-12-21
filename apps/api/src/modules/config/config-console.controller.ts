@@ -9,8 +9,8 @@ import {
   createConfigVersionSchema,
   type CreateConfigVersionInput,
 } from "@quant-ai/validation";
-import { ZodValidationPipe } from "../../common/zod-validation.pipe.js";
-import { ConfigConsoleService } from "./config-console.service.js";
+import { ZodValidationPipe } from "../../common/zod-validation.pipe";
+import { ConfigConsoleService } from "./config-console.service";
 
 @Controller("config")
 export class ConfigConsoleController {

@@ -8,8 +8,8 @@ import {
   optionGreeksRequestSchema,
   type OptionGreeksRequestInput,
 } from "@quant-ai/validation";
-import { ZodValidationPipe } from "../../common/zod-validation.pipe.js";
-import { OptionsService } from "./options.service.js";
+import { ZodValidationPipe } from "../../common/zod-validation.pipe";
+import { OptionsService } from "./options.service";
 
 @Controller("options")
 export class OptionsController {
