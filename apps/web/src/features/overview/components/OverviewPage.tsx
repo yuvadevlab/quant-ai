@@ -19,7 +19,6 @@ import {
 } from "@quant-ai/shared-types";
 import {
   QuantBadge,
-  QuantButton,
   QuantCard,
   QuantCardGrid,
   QuantNotice,
@@ -61,7 +60,6 @@ export function OverviewPage() {
   const live = useLiveStatus();
   const [calls, setCalls] = useState<readonly ActivePredictionCard[]>([]);
   const [summary, setSummary] = useState<PerformanceSummaryResponse | null>(null);
-  const [scanning, setScanning] = useState(false);
 
   const loadDashboardData = useCallback(async () => {
     const apiBase = getApiBase();
@@ -83,25 +81,6 @@ export function OverviewPage() {
   }, [loadDashboardData]);
 
   useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadDashboardData);
-
-  const handleScan = async () => {
-    setScanning(true);
-    try {
-      await fetch(`${getApiBase()}${ApiRoute.PREDICTIONS_SCAN}`, {
-        method: "POST",
-      });
-      await loadDashboardData();
-    } finally {
-      setScanning(false);
-    }
-  };
-
-  const handleRefreshPrices = async () => {
-    await fetch(`${getApiBase()}${ApiRoute.PREDICTIONS_REFRESH}`, {
-      method: "POST",
-    });
-    await loadDashboardData();
-  };
 
   const statusBadge = !live.apiReachable
     ? UI_COPY.liveStatus.apiOffline
@@ -266,24 +245,6 @@ export function OverviewPage() {
             }
           />
         </QuantCardGrid>
-      </section>
-
-      <section className="qa-stack">
-        <h2 className="qa-section-title">{copy.quickActionsHeading}</h2>
-        <div className="qa-row-actions">
-          <QuantButton onClick={handleScan} disabled={scanning}>
-            {scanning ? copy.scanningButton : copy.scanButton}
-          </QuantButton>
-          <QuantButton variant="outline" onClick={handleRefreshPrices}>
-            {copy.refreshButton}
-          </QuantButton>
-          <QuantButton variant="outline" asChild>
-            <Link href={AppRoute.OPTIONS}>{copy.optionsLabLink}</Link>
-          </QuantButton>
-          <QuantButton variant="outline" asChild>
-            <Link href={AppRoute.STRATEGY_LAB}>{copy.strategyLabLink}</Link>
-          </QuantButton>
-        </div>
       </section>
     </>
   );
