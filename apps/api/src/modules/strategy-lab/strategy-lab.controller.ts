@@ -3,7 +3,7 @@
  * @description HTTP controller exposing strategy catalog and backtest execution routes.
  */
 
-import { Body, Controller, Get, Post, UsePipes } from "@nestjs/common";
+import { Body, Controller, Get, Headers, Post, UsePipes } from "@nestjs/common";
 import {
   backtestRequestSchema,
   type BacktestRequestInput,
@@ -22,7 +22,10 @@ export class StrategyLabController {
 
   @Post("backtests")
   @UsePipes(new ZodValidationPipe(backtestRequestSchema))
-  runBacktest(@Body() body: BacktestRequestInput) {
-    return this.strategyLabService.runBacktest(body);
+  runBacktest(
+    @Body() body: BacktestRequestInput,
+    @Headers("authorization") authorization?: string,
+  ) {
+    return this.strategyLabService.runBacktest(body, authorization);
   }
 }

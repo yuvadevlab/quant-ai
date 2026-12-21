@@ -8,5 +8,5 @@ export * from "./routes";
 export * from "./contracts";
 export * from "./http.constants";
 export * from "./market.constants";
-export * from "./providers.constants";
+export * from "./sources.constants";
 export * from "./config.constants";

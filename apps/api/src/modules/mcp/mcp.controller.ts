@@ -12,17 +12,23 @@ import {
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { FreshnessService } from "../freshness/freshness.service";
 import { MarketService } from "../market/market.service";
+import { NewsService } from "../news/news.service";
 import { PredictionsService } from "../predictions/predictions.service";
 
 const READ_ONLY_TOOLS = [
   {
     name: QuantMcpToolName.GET_MARKET_OVERVIEW,
-    description: "Returns benchmark index snapshots with explicit freshness provenance.",
+    description: "Returns benchmark index snapshots with explicit delayed/unavailable provenance.",
     inputSchema: { type: "object", properties: {} },
   },
   {
-    name: QuantMcpToolName.GET_PROVIDER_FRESHNESS,
-    description: "Returns market-data provider configuration and freshness state.",
+    name: QuantMcpToolName.GET_SOURCE_FRESHNESS,
+    description: "Returns configured public crawl source health, permissions, and freshness state.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: QuantMcpToolName.GET_RECENT_NEWS,
+    description: "Returns deduplicated crawled news and regulatory headlines with correlated symbols.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -42,6 +48,7 @@ export class McpController {
   constructor(
     private readonly marketService: MarketService,
     private readonly freshnessService: FreshnessService,
+    private readonly newsService: NewsService,
     private readonly predictionsService: PredictionsService,
   ) {}
 
@@ -69,8 +76,11 @@ export class McpController {
         case QuantMcpToolName.GET_MARKET_OVERVIEW:
           data = await this.marketService.getOverview();
           break;
-        case QuantMcpToolName.GET_PROVIDER_FRESHNESS:
-          data = this.freshnessService.listProviders();
+        case QuantMcpToolName.GET_SOURCE_FRESHNESS:
+          data = this.freshnessService.listSources();
+          break;
+        case QuantMcpToolName.GET_RECENT_NEWS:
+          data = await this.newsService.listNews();
           break;
         case QuantMcpToolName.GET_PREDICTION_HISTORY:
           data = this.predictionsService.listPredictions();

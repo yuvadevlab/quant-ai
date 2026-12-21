@@ -1,16 +1,12 @@
 /**
  * @file apps/api/src/modules/market/market.service.ts
- * @description Market session resolution and overview response assembly.
+ * @description Market session resolution and overview response assembly for crawl-based intelligence.
  */
 
 import { Injectable } from "@nestjs/common";
 import {
-  MARKET_DATA_PROVIDER_LABELS,
-  MARKET_SESSION_CONFIG,
-} from "@quant-ai/shared-types";
-import {
   DataFreshness,
-  MarketDataProviderId,
+  MARKET_SESSION_CONFIG,
   MarketSession,
   type MarketOverviewResponse,
 } from "@quant-ai/shared-types";
@@ -21,27 +17,28 @@ export class MarketService {
   constructor(private readonly repository: MarketRepository) {}
 
   async getOverview(): Promise<MarketOverviewResponse> {
-    const { indices, providerConfigured } =
+    const { indices, sourceAvailable } =
       await this.repository.fetchIndexSnapshots();
-    const providerList = Object.values(MarketDataProviderId)
-      .map((id) => MARKET_DATA_PROVIDER_LABELS[id])
-      .join(" / ");
 
     return {
       session: this.resolveSession(),
       indices,
-      note: providerConfigured
-        ? "Quotes returned directly from the active market-data provider adapter."
-        : `Connect a licensed market-data provider adapter (${providerList}) in environment settings to populate live quotes.`,
+      note: sourceAvailable
+        ? "Delayed public benchmark data shown with explicit freshness provenance."
+        : "Public market index source is temporarily unavailable. No synthetic values are substituted.",
     };
   }
 
   getStatus() {
     return {
       session: this.resolveSession(),
-      freshness: DataFreshness.UNAVAILABLE,
+      freshness: DataFreshness.DELAYED,
       checkedAt: new Date().toISOString(),
     };
+  }
+
+  getHistory(symbol: string, days: number) {
+    return this.repository.fetchIndexHistory(symbol, days);
   }
 
   private resolveSession(): MarketSession {

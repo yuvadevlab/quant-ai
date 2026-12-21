@@ -1,22 +1,19 @@
 /**
  * @file apps/api/src/modules/freshness/freshness.service.ts
- * @description Business logic for aggregating provider freshness and health states.
+ * @description Aggregates crawlable intelligence source freshness and health states.
  */
 
 import { Injectable } from "@nestjs/common";
-import { DataFreshness } from "@quant-ai/shared-types";
 import { FreshnessRepository } from "./freshness.repository";
 
 @Injectable()
 export class FreshnessService {
   constructor(private readonly repository: FreshnessRepository) {}
 
-  listProviders() {
+  listSources() {
     const checkedAt = new Date().toISOString();
-    return this.repository.findAllProviderConfigs().map((record) => ({
-      providerId: record.providerId,
-      configured: record.configured,
-      freshness: DataFreshness.UNAVAILABLE,
+    return this.repository.findAllSourceHealth().map((record) => ({
+      ...record,
       checkedAt,
     }));
   }

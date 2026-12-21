@@ -1,18 +1,17 @@
 /**
  * @file apps/api/src/modules/news/news.repository.ts
- * @description Data-access boundary for persisted news intelligence items.
+ * @description Delegates news reads to the unified crawl-based SourcesService.
  */
 
 import { Injectable } from "@nestjs/common";
-import { DataFreshness } from "@quant-ai/shared-types";
+import { SourcesService } from "../sources/sources.service";
 
 @Injectable()
 export class NewsRepository {
-  findLatest() {
-    return {
-      freshness: DataFreshness.UNAVAILABLE,
-      items: [],
-      checkedAt: new Date().toISOString(),
-    };
+  constructor(private readonly sourcesService: SourcesService) {}
+
+  async findLatest() {
+    await this.sourcesService.ensureInitialCrawl();
+    return this.sourcesService.getNewsSnapshot();
   }
 }

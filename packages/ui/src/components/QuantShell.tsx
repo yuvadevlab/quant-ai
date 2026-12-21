@@ -26,6 +26,7 @@ export interface QuantShellProps {
   collapseAriaLabel?: string;
   renderNavLink: (item: QuantNavItem, className: string) => ReactNode;
   sidebarFooter?: ReactNode;
+  fillViewport?: boolean;
   topbarStart: ReactNode;
   topbarEnd: ReactNode;
   footerText: string;
@@ -43,6 +44,7 @@ export function QuantShell({
   collapseAriaLabel = "Toggle sidebar",
   renderNavLink,
   sidebarFooter,
+  fillViewport = false,
   topbarStart,
   topbarEnd,
   footerText,
@@ -80,7 +82,7 @@ export function QuantShell({
         ) : null}
       </aside>
 
-      <div className="qa-main">
+      <div className={fillViewport ? "qa-main qa-main-fill" : "qa-main"}>
         <header className="qa-topbar">
           <div className="qa-topbar-start">
             {onToggleCollapse ? (
@@ -101,9 +103,17 @@ export function QuantShell({
           {topbarEnd}
         </header>
 
-        <main className="qa-content">{children}</main>
+        <main
+          className={
+            fillViewport ? "qa-content qa-content-fill" : "qa-content"
+          }
+        >
+          {children}
+        </main>
 
-        <footer className="qa-footer">{footerText}</footer>
+        {!fillViewport ? (
+          <footer className="qa-footer">{footerText}</footer>
+        ) : null}
       </div>
     </div>
   );

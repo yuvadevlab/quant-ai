@@ -10,9 +10,11 @@ from devlab_auth import DevLabAuth, require_app_access, set_devlab_auth
 from pydantic import BaseModel, Field
 
 from backtest import BacktestBar, TradeMode, TradeSignal, SignalSide, run_backtest
+from delayed_quotes import fetch_delayed_indices
 from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import OptionSide, black76_greeks, solve_implied_volatility
+from scanner import get_index_history, get_latest_prices, scan_market_setups
 from structure import OhlcBar, detect_fvgs, detect_structure_events
 
 APP_ID = os.getenv("DEVLAB_APP_ID", "quantai")
@@ -106,6 +108,54 @@ def health(deep: bool = Query(default=False)) -> HealthResponse:
         port=int(os.getenv("QUANT_ENGINE_PORT", "8003")),
         checks=checks,
     )
+
+
+class ScanRequest(BaseModel):
+    min_risk_reward: float = Field(default=1.5, ge=0.5, le=10.0)
+    max_calls: int = Field(default=6, ge=1, le=12)
+
+
+@app.get("/market/delayed-indices")
+def delayed_indices() -> dict[str, object]:
+    """Personal-research delayed benchmark index quotes (never disguised as live)."""
+    freshness, items = fetch_delayed_indices()
+    return {"freshness": freshness, "indices": items}
+
+
+@app.get("/market/latest-prices")
+def latest_prices(symbols: str | None = Query(default=None)) -> dict[str, object]:
+    """Returns latest cached close prices for watchlist symbols."""
+    parsed = [s.strip().upper() for s in symbols.split(",") if s.strip()] if symbols else None
+    prices = get_latest_prices(parsed)
+    return {"freshness": "DELAYED" if prices else "UNAVAILABLE", "prices": prices}
+
+
+@app.get("/market/index-history")
+def index_history(
+    symbol: str = Query(default="NIFTY"),
+    days: int = Query(default=60, ge=10, le=180),
+) -> dict[str, object]:
+    """Returns cached delayed daily OHLCV bars for an index."""
+    points = get_index_history(symbol=symbol, days=days)
+    return {
+        "symbol": symbol.upper(),
+        "freshness": "DELAYED" if points else "UNAVAILABLE",
+        "points": points,
+    }
+
+
+@app.post("/compute/scan")
+def compute_scan(payload: ScanRequest) -> dict[str, object]:
+    """Runs deterministic EMA/ATR/structure swing setup scan on delayed OHLCV bars."""
+    setups = scan_market_setups(
+        min_risk_reward=payload.min_risk_reward,
+        max_calls=payload.max_calls,
+    )
+    return {
+        "freshness": "DELAYED" if setups else "UNAVAILABLE",
+        "count": len(setups),
+        "setups": setups,
+    }
 
 
 @app.post("/compute/ema", dependencies=_auth_guard)

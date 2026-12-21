@@ -8,8 +8,10 @@
 import { useEffect, useState } from "react";
 import { LogOut, Moon, Sun } from "lucide-react";
 import {
+  ApiRoute,
   CallHorizon,
   CurrencyCode,
+  DEFAULT_SERVICE_URLS,
   InstrumentFocus,
   QuantBadgeVariant,
   StorageKey,
@@ -65,7 +67,7 @@ function getInitials(name: string): string {
 
 export function ProfilePage() {
   const copy = UI_COPY.profile;
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const { mode, setMode } = useTheme();
   const [prefs, setPrefs] = useState<StoredPreferences>(DEFAULT_PREFERENCES);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -89,8 +91,31 @@ export function ProfilePage() {
     }
   }, []);
 
-  const handleSavePreferences = () => {
+  const handleSavePreferences = async () => {
     window.localStorage.setItem(StorageKey.PREFERENCES, JSON.stringify(prefs));
+    if (token) {
+      const apiBase = (
+        process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
+      ).replace(/\/+$/, "");
+      try {
+        await fetch(`${apiBase}${ApiRoute.PROFILE_PREFERENCES}`, {
+          method: "PATCH",
+          headers: {
+            "content-type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            theme: mode.toUpperCase(),
+            currency: prefs.currency,
+            defaultExchange: prefs.defaultExchange,
+            defaultHorizon: prefs.defaultHorizon,
+            defaultInstrument: prefs.defaultInstrument,
+          }),
+        });
+      } catch {
+        // Keep localStorage preference if API is temporarily unavailable
+      }
+    }
     setSavedNotice(true);
     window.setTimeout(() => setSavedNotice(false), 2500);
   };

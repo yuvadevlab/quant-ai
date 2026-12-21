@@ -65,6 +65,32 @@ export const PREDICTIONS_GUIDE: PageGuideContent = {
   ],
 };
 
+export const PREDICTION_DETAIL_GUIDE: PageGuideContent = {
+  title: "Reading a Prediction Detail Report",
+  description:
+    "How to evaluate entry levels, risk boundaries, pricing basis, and linked evidence before taking action.",
+  items: [
+    {
+      term: "Estimated Black-76 Premium vs Live LTP",
+      tag: "Pricing Basis",
+      explanation:
+        "When marked ESTIMATED, the premium is calculated deterministically using index spot, expiry weekday, and India VIX — always confirm the exact order-book LTP before trading.",
+    },
+    {
+      term: "Risk / Reward & Invalidation",
+      tag: "Risk Control",
+      explanation:
+        "Every call defines a hard stop-loss and invalidation rule up front. If price closes beyond the invalidation level, the setup thesis is void.",
+    },
+    {
+      term: "Linked Evidence & Resources",
+      tag: "Context",
+      explanation:
+        "Crawled headlines and official regulatory updates matched to this index appear right alongside the quantitative setup so you can check event risk.",
+    },
+  ],
+};
+
 export const ANALYTICS_GUIDE: PageGuideContent = {
   title: "How to Read Accuracy & Analytics",
   description:

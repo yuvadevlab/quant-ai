@@ -6,8 +6,8 @@
 import {
   ConfigNamespace,
   IntrabarFillPolicy,
-  MarketDataProviderId,
 } from "./enums";
+import { CRAWL_DEFAULTS, DEFAULT_INTELLIGENCE_SOURCES } from "./sources.constants";
 import {
   DEFAULT_FRESHNESS_CONFIG,
   DEFAULT_INDICATOR_PERIODS,
@@ -45,9 +45,11 @@ export const DEFAULT_CONFIG_BASELINES: Record<
   ConfigNamespace,
   Record<string, unknown>
 > = {
-  [ConfigNamespace.MARKET_DATA_PROVIDERS]: {
-    priority: Object.values(MarketDataProviderId),
-    timeoutMs: 8_000,
+  [ConfigNamespace.INTELLIGENCE_SOURCES]: {
+    enabledSourceIds: DEFAULT_INTELLIGENCE_SOURCES.map((s) => s.id),
+    respectRobotsTxt: true,
+    maxItemsPerSource: CRAWL_DEFAULTS.MAX_ITEMS_PER_SOURCE,
+    minDomainIntervalMs: CRAWL_DEFAULTS.MIN_DOMAIN_INTERVAL_MS,
   },
   [ConfigNamespace.REFRESH_AND_FRESHNESS]: DEFAULT_FRESHNESS_CONFIG,
   [ConfigNamespace.INDICATOR_PERIODS]: DEFAULT_INDICATOR_PERIODS,

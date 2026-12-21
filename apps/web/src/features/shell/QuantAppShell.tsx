@@ -99,6 +99,7 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
       brandTagline={UI_COPY.brand.tagline}
       brandMark="Q"
       collapsed={collapsed}
+      fillViewport={pathname === AppRoute.ASSISTANT}
       onToggleCollapse={handleToggleCollapse}
       navItems={UI_COPY.nav.map((item) => ({
         href: item.route,

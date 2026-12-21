@@ -4,7 +4,14 @@
  */
 
 import { z } from "zod";
-import { CallHorizon, ConfigNamespace, TradeDirection } from "@quant-ai/shared-types";
+import {
+  CallHorizon,
+  ConfigNamespace,
+  ReliabilityTier,
+  SourcePermission,
+  SourceType,
+  TradeDirection,
+} from "@quant-ai/shared-types";
 
 /** Schema for creating a new immutable configuration version. */
 export const createConfigVersionSchema = z.object({
@@ -89,6 +96,29 @@ export const mcpJsonRpcRequestSchema = z.object({
   params: z.record(z.unknown()).optional(),
 });
 
+export const createSourceSchema = z.object({
+  name: z.string().min(2).max(120),
+  url: z.string().url().startsWith("https://"),
+  type: z.nativeEnum(SourceType),
+  permission: z.nativeEnum(SourcePermission).default(SourcePermission.ALLOWED),
+  reliability: z.nativeEnum(ReliabilityTier).default(ReliabilityTier.RESEARCH),
+  refreshMinutes: z.number().int().min(5).max(1440).default(30),
+  enabled: z.boolean().default(true),
+  notes: z.string().max(400).optional(),
+});
+
+export const updateSourceSchema = createSourceSchema.partial();
+
+export const triggerCrawlSchema = z.object({
+  sourceIds: z.array(z.string().min(1)).optional(),
+});
+
+/** Schema for recording an exact observed option-contract LTP on a prediction. */
+export const updatePredictionLtpSchema = z.object({
+  ltp: z.number().positive(),
+  setAsEntry: z.boolean().default(false),
+});
+
 export type CreateConfigVersionInput = z.infer<typeof createConfigVersionSchema>;
 export type RollbackConfigInput = z.infer<typeof rollbackConfigSchema>;
 export type PublishPredictionInput = z.infer<typeof publishPredictionSchema>;
@@ -97,3 +127,7 @@ export type AssistantStreamRequestInput = z.infer<typeof assistantStreamRequestS
 export type OptionGreeksRequestInput = z.infer<typeof optionGreeksRequestSchema>;
 export type BacktestRequestInput = z.infer<typeof backtestRequestSchema>;
 export type McpJsonRpcRequestInput = z.infer<typeof mcpJsonRpcRequestSchema>;
+export type CreateSourceInput = z.infer<typeof createSourceSchema>;
+export type UpdateSourceInput = z.infer<typeof updateSourceSchema>;
+export type TriggerCrawlInput = z.infer<typeof triggerCrawlSchema>;
+export type UpdatePredictionLtpInput = z.infer<typeof updatePredictionLtpSchema>;

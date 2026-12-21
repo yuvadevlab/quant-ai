@@ -15,6 +15,7 @@
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
     "@nestjs/throttler": "^6.4.0",
+    "@quant-ai/database": "workspace:*",
     "@quant-ai/shared-types": "workspace:*",
     "@quant-ai/validation": "workspace:*",
     "reflect-metadata": "^0.2.2",

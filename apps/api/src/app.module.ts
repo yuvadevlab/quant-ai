@@ -6,13 +6,18 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { ThrottlerModule } from "@nestjs/throttler";
+import { PrismaService } from "./common/prisma.service";
+import { RealtimeEventsService } from "./common/realtime-events.service";
+import { SchedulerService } from "./common/scheduler.service";
+import { EventsController } from "./modules/events/events.controller";
 import { HealthController } from "./modules/health/health.controller";
 import { MarketController } from "./modules/market/market.controller";
 import { MarketService } from "./modules/market/market.service";
 import { MarketRepository } from "./modules/market/market.repository";
-import { UpstoxAdapter } from "./modules/market-data/upstox.adapter";
-import { FyersAdapter } from "./modules/market-data/fyers.adapter";
-import { DhanAdapter } from "./modules/market-data/dhan.adapter";
+import { YahooDelayedAdapter } from "./modules/market-data/yahoo-delayed.adapter";
+import { SourcesController } from "./modules/sources/sources.controller";
+import { SourcesService } from "./modules/sources/sources.service";
+import { SourcesRepository } from "./modules/sources/sources.repository";
 import { FreshnessController } from "./modules/freshness/freshness.controller";
 import { FreshnessService } from "./modules/freshness/freshness.service";
 import { FreshnessRepository } from "./modules/freshness/freshness.repository";
@@ -36,6 +41,9 @@ import { AssistantService } from "./modules/assistant/assistant.service";
 import { McpController } from "./modules/mcp/mcp.controller";
 import { AuthController } from "./modules/auth/auth.controller";
 import { AuthService } from "./modules/auth/auth.service";
+import { ProfileController } from "./modules/profile/profile.controller";
+import { ProfileService } from "./modules/profile/profile.service";
+import { ProfileRepository } from "./modules/profile/profile.repository";
 
 @Module({
   imports: [
@@ -47,7 +55,9 @@ import { AuthService } from "./modules/auth/auth.service";
   ],
   controllers: [
     HealthController,
+    EventsController,
     MarketController,
+    SourcesController,
     FreshnessController,
     OptionsController,
     ConfigConsoleController,
@@ -56,12 +66,16 @@ import { AuthService } from "./modules/auth/auth.service";
     NewsController,
     AssistantController,
     AuthController,
+    ProfileController,
     McpController,
   ],
   providers: [
-    UpstoxAdapter,
-    FyersAdapter,
-    DhanAdapter,
+    PrismaService,
+    RealtimeEventsService,
+    SchedulerService,
+    YahooDelayedAdapter,
+    SourcesRepository,
+    SourcesService,
     MarketRepository,
     MarketService,
     FreshnessRepository,
@@ -78,6 +92,8 @@ import { AuthService } from "./modules/auth/auth.service";
     NewsService,
     AssistantService,
     AuthService,
+    ProfileRepository,
+    ProfileService,
   ],
 })
 export class AppModule {}

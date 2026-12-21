@@ -1,6 +1,6 @@
 /**
  * @file apps/api/src/modules/freshness/freshness.controller.ts
- * @description HTTP controller exposing market-data provider freshness endpoints.
+ * @description HTTP controller exposing intelligence source health and freshness status.
  */
 
 import { Controller, Get } from "@nestjs/common";
@@ -10,8 +10,8 @@ import { FreshnessService } from "./freshness.service";
 export class FreshnessController {
   constructor(private readonly freshnessService: FreshnessService) {}
 
-  @Get("providers")
-  listProviders() {
-    return this.freshnessService.listProviders();
+  @Get("sources")
+  listSources() {
+    return this.freshnessService.listSources();
   }
 }

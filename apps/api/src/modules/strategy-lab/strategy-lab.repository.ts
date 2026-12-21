@@ -7,9 +7,9 @@ import { BadGatewayException, Injectable } from "@nestjs/common";
 import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
-  HttpHeaderKey,
   QuantEngineRoute,
 } from "@quant-ai/shared-types";
+import { buildQuantEngineHeaders } from "../../common/engine-auth.util";
 
 export interface EngineBacktestPayload {
   readonly bars: readonly {
@@ -32,7 +32,10 @@ export interface EngineBacktestPayload {
 
 @Injectable()
 export class StrategyLabRepository {
-  async runBacktest(payload: EngineBacktestPayload): Promise<unknown> {
+  async runBacktest(
+    payload: EngineBacktestPayload,
+    authorization?: string,
+  ): Promise<unknown> {
     const engineUrl = (
       process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
     ).replace(/\/+$/, "");
@@ -41,11 +44,7 @@ export class StrategyLabRepository {
     try {
       res = await fetch(`${engineUrl}${QuantEngineRoute.BACKTEST}`, {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          [HttpHeaderKey.INTERNAL_ENGINE_KEY]:
-            process.env.QUANT_ENGINE_INTERNAL_KEY ?? "",
-        },
+        headers: buildQuantEngineHeaders(authorization),
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.QUANT_ENGINE_MS),
       });

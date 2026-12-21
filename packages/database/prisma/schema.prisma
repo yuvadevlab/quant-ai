@@ -45,8 +45,51 @@ enum ConfigStatus {
 enum DataFreshness {
   LIVE
   DELAYED
+  HISTORICAL
   STALE
+  ESTIMATED
   UNAVAILABLE
+}
+
+enum SourceType {
+  RSS_FEED
+  CORPORATE_ANNOUNCEMENT
+  REGULATORY_CIRCULAR
+  PUBLIC_RESEARCH
+  HISTORICAL_DATASET
+}
+
+enum SourcePermission {
+  ALLOWED
+  REVIEW_REQUIRED
+  RESTRICTED
+}
+
+enum ReliabilityTier {
+  OFFICIAL
+  TIER_1_MEDIA
+  RESEARCH
+  COMMUNITY
+}
+
+enum CrawlJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum CrawlStage {
+  DISCOVERED
+  FETCHING
+  EXTRACTING
+  VALIDATING
+  DEDUPLICATING
+  CORRELATING
+  INDEXED
+  SKIPPED
+  FAILED
 }
 
 enum TradeDirection {
@@ -217,8 +260,31 @@ model Instrument {
   @@map("instruments")
 }
 
-model ProviderHealth {
-  providerId     String        @id @map("provider_id")
+model IntelligenceSource {
+  id             String           @id
+  name           String
+  url            String           @unique
+  type           SourceType
+  permission     SourcePermission @default(ALLOWED)
+  reliability    ReliabilityTier  @default(RESEARCH)
+  refreshMinutes Int              @default(30) @map("refresh_minutes")
+  enabled        Boolean          @default(true)
+  etag           String?
+  lastModified   String?          @map("last_modified")
+  notes          String?
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  health    SourceHealth?
+  items     CrawlJobItem[]
+  newsItems NewsItem[]
+
+  @@index([type, enabled])
+  @@map("intelligence_sources")
+}
+
+model SourceHealth {
+  sourceId       String        @id @map("source_id")
   freshness      DataFreshness @default(UNAVAILABLE)
   lastSuccessAt  DateTime?     @map("last_success_at")
   lastErrorAt    DateTime?     @map("last_error_at")
@@ -226,13 +292,53 @@ model ProviderHealth {
   consecutiveErr Int           @default(0) @map("consecutive_err")
   updatedAt      DateTime      @updatedAt @map("updated_at")
 
-  @@map("provider_health")
+  source IntelligenceSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@map("source_health")
+}
+
+model CrawlJob {
+  id              String         @id @default(uuid())
+  status          CrawlJobStatus @default(QUEUED)
+  discoveredCount Int            @default(0) @map("discovered_count")
+  completedCount  Int            @default(0) @map("completed_count")
+  skippedCount    Int            @default(0) @map("skipped_count")
+  failedCount     Int            @default(0) @map("failed_count")
+  currentSource   String?        @map("current_source")
+  errorMessage    String?        @map("error_message")
+  startedAt       DateTime?      @map("started_at")
+  finishedAt      DateTime?      @map("finished_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+
+  items CrawlJobItem[]
+
+  @@index([status, createdAt])
+  @@map("crawl_jobs")
+}
+
+model CrawlJobItem {
+  id           String     @id @default(uuid())
+  jobId        String     @map("job_id")
+  sourceId     String     @map("source_id")
+  url          String
+  canonicalUrl String?    @map("canonical_url")
+  stage        CrawlStage @default(DISCOVERED)
+  itemPct      Int        @default(0) @map("item_pct")
+  httpStatus   Int?       @map("http_status")
+  errorMessage String?    @map("error_message")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  job    CrawlJob           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  source IntelligenceSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, stage])
+  @@map("crawl_job_items")
 }
 
 model DataSnapshot {
   id           String        @id @default(uuid())
   instrumentId String?       @map("instrument_id")
-  providerId   String        @map("provider_id")
+  sourceId     String        @map("source_id")
   freshness    DataFreshness
   sourceTs     DateTime?     @map("source_ts")
   providerTs   DateTime?     @map("provider_ts")
@@ -246,7 +352,7 @@ model DataSnapshot {
   predictions  Prediction[]
   events       PredictionEvent[]
 
-  @@index([providerId, ingestedAt])
+  @@index([sourceId, ingestedAt])
   @@index([instrumentId, ingestedAt])
   @@map("data_snapshots")
 }
@@ -273,20 +379,24 @@ model OptionChainSnapshot {
 }
 
 model NewsItem {
-  id              String       @id @default(uuid())
-  canonicalUrl    String       @unique @map("canonical_url")
-  contentHash     String       @unique @map("content_hash")
+  id              String          @id @default(uuid())
+  sourceId        String?         @map("source_id")
+  canonicalUrl    String          @unique @map("canonical_url")
+  contentHash     String          @unique @map("content_hash")
   title           String
   source          String
-  category        NewsCategory @default(GENERAL)
-  publishedAt     DateTime     @map("published_at")
-  ingestedAt      DateTime     @default(now()) @map("ingested_at")
-  aiSummary       String?      @map("ai_summary")
-  relevanceScore  Float?       @map("relevance_score")
-  impactDirection String?      @map("impact_direction")
+  reliabilityTier ReliabilityTier @default(TIER_1_MEDIA) @map("reliability_tier")
+  category        NewsCategory    @default(GENERAL)
+  publishedAt     DateTime        @map("published_at")
+  ingestedAt      DateTime        @default(now()) @map("ingested_at")
+  aiSummary       String?         @map("ai_summary")
+  relevanceScore  Float?          @map("relevance_score")
+  impactDirection String?         @map("impact_direction")
   symbols         String[]
+  sectors         String[]
 
-  predictionLinks PredictionResource[]
+  intelligenceSource IntelligenceSource?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  predictionLinks    PredictionResource[]
 
   @@index([category, publishedAt])
   @@index([ingestedAt])

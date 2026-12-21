@@ -1,51 +1,66 @@
 /**
  * @file apps/api/src/modules/market/market.repository.ts
- * @description Runs configured market-data provider adapters in priority order with honest fallback.
+ * @description Fetches delayed public benchmark index snapshots with honest unavailability fallback.
  */
 
 import { Injectable } from "@nestjs/common";
-import { CORE_INDICES } from "@quant-ai/shared-types";
-import { DataFreshness, type IndexSnapshot } from "@quant-ai/shared-types";
-import { DhanAdapter } from "../market-data/dhan.adapter";
-import { FyersAdapter } from "../market-data/fyers.adapter";
-import type { MarketDataProviderAdapter } from "../market-data/market-data.types";
-import { UpstoxAdapter } from "../market-data/upstox.adapter";
+import {
+  CORE_INDICES,
+  DEFAULT_HTTP_TIMEOUTS,
+  DEFAULT_SERVICE_URLS,
+  DataFreshness,
+  type IndexSnapshot,
+} from "@quant-ai/shared-types";
+import { YahooDelayedAdapter } from "../market-data/yahoo-delayed.adapter";
 
-const UNCONFIGURED_PROVIDER_ID = "unconfigured";
+const UNAVAILABLE_SOURCE_ID = "unavailable";
 
 @Injectable()
 export class MarketRepository {
-  private readonly adapters: readonly MarketDataProviderAdapter[];
+  constructor(private readonly yahooDelayedAdapter: YahooDelayedAdapter) {}
 
-  constructor(
-    upstoxAdapter: UpstoxAdapter,
-    fyersAdapter: FyersAdapter,
-    dhanAdapter: DhanAdapter,
-  ) {
-    this.adapters = [upstoxAdapter, fyersAdapter, dhanAdapter];
+  async fetchIndexHistory(symbol: string, days: number) {
+    const engineUrl = (
+      process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
+    ).replace(/\/+$/, "");
+    const safeSymbol = encodeURIComponent(symbol.toUpperCase());
+    const safeDays = Math.max(10, Math.min(180, Math.round(days)));
+
+    try {
+      const res = await fetch(
+        `${engineUrl}/market/index-history?symbol=${safeSymbol}&days=${safeDays}`,
+        { signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.MARKET_DATA_MS) },
+      );
+      if (res.ok) {
+        return res.json();
+      }
+    } catch {
+      // Fall through to honest empty payload
+    }
+
+    return {
+      symbol: symbol.toUpperCase(),
+      freshness: DataFreshness.UNAVAILABLE,
+      points: [],
+    };
   }
 
   async fetchIndexSnapshots(): Promise<{
     indices: readonly IndexSnapshot[];
-    providerConfigured: boolean;
+    sourceAvailable: boolean;
   }> {
-    const symbols = CORE_INDICES.map((item) => item.symbol);
-    const configuredAdapters = this.adapters.filter((a) => a.isConfigured());
-
-    for (const adapter of configuredAdapters) {
-      try {
-        const snapshots = await adapter.fetchIndexSnapshots(symbols);
-        if (snapshots.length > 0) {
-          return { indices: snapshots, providerConfigured: true };
-        }
-      } catch {
-        // Try next configured provider; if all fail, return explicit UNAVAILABLE below.
+    try {
+      const delayed = await this.yahooDelayedAdapter.fetchIndexSnapshots();
+      if (delayed.length > 0) {
+        return { indices: delayed, sourceAvailable: true };
       }
+    } catch {
+      // Fall through to explicit UNAVAILABLE below.
     }
 
     const now = new Date().toISOString();
     return {
-      providerConfigured: configuredAdapters.length > 0,
+      sourceAvailable: false,
       indices: CORE_INDICES.map((item) => ({
         symbol: item.symbol,
         name: item.name,
@@ -54,7 +69,7 @@ export class MarketRepository {
         changePct: null,
         previousClose: null,
         provenance: {
-          providerId: UNCONFIGURED_PROVIDER_ID,
+          providerId: UNAVAILABLE_SOURCE_ID,
           freshness: DataFreshness.UNAVAILABLE,
           sourceTs: null,
           providerTs: null,

@@ -7,8 +7,9 @@ import { BadGatewayException, Injectable } from "@nestjs/common";
 import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
+  QuantEngineRoute,
 } from "@quant-ai/shared-types";
-import { HttpHeaderKey, QuantEngineRoute } from "@quant-ai/shared-types";
+import { buildQuantEngineHeaders } from "../../common/engine-auth.util";
 
 export interface EngineGreeksPayload {
   readonly forward: number;
@@ -22,7 +23,10 @@ export interface EngineGreeksPayload {
 
 @Injectable()
 export class OptionsRepository {
-  async computeGreeks(payload: EngineGreeksPayload): Promise<unknown> {
+  async computeGreeks(
+    payload: EngineGreeksPayload,
+    authorization?: string,
+  ): Promise<unknown> {
     const engineUrl = (
       process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
     ).replace(/\/+$/, "");
@@ -31,11 +35,7 @@ export class OptionsRepository {
     try {
       res = await fetch(`${engineUrl}${QuantEngineRoute.OPTIONS_GREEKS}`, {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          [HttpHeaderKey.INTERNAL_ENGINE_KEY]:
-            process.env.QUANT_ENGINE_INTERNAL_KEY ?? "",
-        },
+        headers: buildQuantEngineHeaders(authorization),
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.QUANT_ENGINE_MS),
       });

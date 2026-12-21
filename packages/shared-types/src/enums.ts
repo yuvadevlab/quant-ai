@@ -12,11 +12,13 @@ export enum MarketSession {
   HOLIDAY = "HOLIDAY",
 }
 
-/** Explicit data-freshness contract returned with every market payload. */
+/** Explicit data-freshness contract returned with every market or intelligence payload. */
 export enum DataFreshness {
   LIVE = "LIVE",
   DELAYED = "DELAYED",
+  HISTORICAL = "HISTORICAL",
   STALE = "STALE",
+  ESTIMATED = "ESTIMATED",
   UNAVAILABLE = "UNAVAILABLE",
 }
 
@@ -76,7 +78,7 @@ export enum OptionBuildupType {
 
 /** Versioned configuration namespaces managed in the Configuration Console. */
 export enum ConfigNamespace {
-  MARKET_DATA_PROVIDERS = "MARKET_DATA_PROVIDERS",
+  INTELLIGENCE_SOURCES = "INTELLIGENCE_SOURCES",
   REFRESH_AND_FRESHNESS = "REFRESH_AND_FRESHNESS",
   INDICATOR_PERIODS = "INDICATOR_PERIODS",
   STRATEGY_PARAMETERS = "STRATEGY_PARAMETERS",
@@ -127,11 +129,58 @@ export enum UniverseMode {
   POINT_IN_TIME = "POINT_IN_TIME",
 }
 
-/** Supported market-data provider adapter identifiers. */
-export enum MarketDataProviderId {
-  UPSTOX = "upstox",
-  FYERS = "fyers",
-  DHAN = "dhan",
+/** Classification of public crawlable market intelligence sources. */
+export enum SourceType {
+  RSS_FEED = "RSS_FEED",
+  CORPORATE_ANNOUNCEMENT = "CORPORATE_ANNOUNCEMENT",
+  REGULATORY_CIRCULAR = "REGULATORY_CIRCULAR",
+  PUBLIC_RESEARCH = "PUBLIC_RESEARCH",
+  HISTORICAL_DATASET = "HISTORICAL_DATASET",
+}
+
+/** Explicit crawling permission posture for each configured source. */
+export enum SourcePermission {
+  ALLOWED = "ALLOWED",
+  REVIEW_REQUIRED = "REVIEW_REQUIRED",
+  RESTRICTED = "RESTRICTED",
+}
+
+/** Reliability ranking assigned to an intelligence source. */
+export enum ReliabilityTier {
+  OFFICIAL = "OFFICIAL",
+  TIER_1_MEDIA = "TIER_1_MEDIA",
+  RESEARCH = "RESEARCH",
+  COMMUNITY = "COMMUNITY",
+}
+
+/** Lifecycle status of an asynchronous crawl/ingestion job. */
+export enum CrawlJobStatus {
+  QUEUED = "QUEUED",
+  RUNNING = "RUNNING",
+  COMPLETED = "COMPLETED",
+  FAILED = "FAILED",
+  CANCELLED = "CANCELLED",
+}
+
+/** Pipeline stages executed per discovered item during ingestion. */
+export enum CrawlStage {
+  DISCOVERED = "DISCOVERED",
+  FETCHING = "FETCHING",
+  EXTRACTING = "EXTRACTING",
+  VALIDATING = "VALIDATING",
+  DEDUPLICATING = "DEDUPLICATING",
+  CORRELATING = "CORRELATING",
+  INDEXED = "INDEXED",
+  SKIPPED = "SKIPPED",
+  FAILED = "FAILED",
+}
+
+/** Server-Sent Event (SSE) names pushed to connected web clients. */
+export enum RealtimeEventType {
+  CRAWL_STARTED = "crawl.started",
+  CRAWL_PROGRESS = "crawl.progress",
+  CRAWL_COMPLETED = "crawl.completed",
+  PREDICTIONS_UPDATED = "predictions.updated",
 }
 
 /** Visual tone variants for pill status badges. */

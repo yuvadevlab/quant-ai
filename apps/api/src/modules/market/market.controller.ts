@@ -3,7 +3,7 @@
  * @description HTTP controller serving market overview and session status endpoints.
  */
 
-import { Controller, Get } from "@nestjs/common";
+import { Controller, Get, Query } from "@nestjs/common";
 import type { MarketOverviewResponse } from "@quant-ai/shared-types";
 import { MarketService } from "./market.service";
 
@@ -19,5 +19,13 @@ export class MarketController {
   @Get("status")
   getStatus() {
     return this.marketService.getStatus();
+  }
+
+  @Get("history")
+  getHistory(
+    @Query("symbol") symbol = "NIFTY",
+    @Query("days") days = "60",
+  ) {
+    return this.marketService.getHistory(symbol, Number(days) || 60);
   }
 }

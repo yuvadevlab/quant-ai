@@ -1,35 +1,35 @@
 /**
  * @file apps/api/src/modules/health/health.controller.ts
  * @description Dual liveness and readiness probe (/health & /api/v1/health).
- * Shallow by default (zero DB/downstream calls to keep idle/container cost minimal);
- * pass ?deep=true to actively probe downstream dependencies.
+ * Shallow by default; pass ?deep=true to actively probe PostgreSQL and quant-engine.
  */
 
 import { Controller, Get, HttpCode, HttpStatus, Query } from "@nestjs/common";
 import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
+  QuantEngineRoute,
 } from "@quant-ai/shared-types";
-import { HttpHeaderKey, QuantEngineRoute } from "@quant-ai/shared-types";
+import { PrismaService } from "../../common/prisma.service";
 
 @Controller()
 export class HealthController {
+  constructor(private readonly prisma: PrismaService) {}
+
   @Get(["health", "api/v1/health"])
   @HttpCode(HttpStatus.OK)
   async getHealth(@Query("deep") deep?: string) {
     let engineStatus = "skipped";
-    const dbStatus = deep === "true" ? "unconfigured" : "skipped";
+    let dbStatus = "skipped";
 
     if (deep === "true") {
+      dbStatus = (await this.prisma.isHealthy()) ? "connected" : "unreachable";
+
       const engineUrl = (
         process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
       ).replace(/\/+$/, "");
       try {
         const res = await fetch(`${engineUrl}${QuantEngineRoute.HEALTH}`, {
-          headers: {
-            [HttpHeaderKey.INTERNAL_ENGINE_KEY]:
-              process.env.QUANT_ENGINE_INTERNAL_KEY ?? "",
-          },
           signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.HEALTH_PROBE_MS),
         });
         engineStatus = res.ok ? "connected" : "unreachable";
@@ -38,7 +38,8 @@ export class HealthController {
       }
     }
 
-    const degraded = engineStatus === "unreachable";
+    const degraded =
+      engineStatus === "unreachable" || dbStatus === "unreachable";
     return {
       status: degraded ? "degraded" : "ok",
       service: "quant-ai-api",

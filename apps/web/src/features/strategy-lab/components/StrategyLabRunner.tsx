@@ -20,6 +20,7 @@ import {
   TableRow,
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
+import { useAuth } from "@/providers";
 
 interface BacktestTrade {
   readonly entry_ts: string;
@@ -68,6 +69,7 @@ type TradeModeValue = (typeof TRADE_MODES)[keyof typeof TRADE_MODES];
 
 export function StrategyLabRunner() {
   const copy = UI_COPY.modules.strategyLab.runner;
+  const { token } = useAuth();
   const [mode, setMode] = useState<TradeModeValue>(TRADE_MODES.INTRADAY);
   const [notional, setNotional] = useState("100000");
   const [payloadText, setPayloadText] = useState(DEFAULT_PAYLOAD);
@@ -98,7 +100,10 @@ export function StrategyLabRunner() {
     try {
       const response = await fetch(`${apiBase}${ApiRoute.BACKTESTS}`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           ...parsed,
           mode,

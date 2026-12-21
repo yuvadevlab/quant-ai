@@ -45,10 +45,10 @@ export const CONFIG_GUIDE: PageGuideContent = {
         "Review the active baseline settings for each group below. This view is currently read-only; once connected to storage, edits create a new version (v2, v3, …) with instant rollback instead of overwriting history.",
     },
     {
-      term: "Market Data, Refresh & News Sources",
+      term: "Intelligence Sources & Freshness",
       tag: "What to Change",
       explanation:
-        "Adjust MARKET_DATA_PROVIDERS priority when switching primary quote feeds, REFRESH_AND_FRESHNESS thresholds to control when quotes become Delayed/Stale, and NEWS_SOURCES to add or disable approved HTTPS announcement feeds.",
+        "Manage approved public RSS feeds, regulatory circulars, and research URLs under INTELLIGENCE_SOURCES. Tune REFRESH_AND_FRESHNESS thresholds to control when quotes and articles are labeled Delayed, Historical, or Stale.",
     },
     {
       term: "Indicators, Strategy, Options & Risk",

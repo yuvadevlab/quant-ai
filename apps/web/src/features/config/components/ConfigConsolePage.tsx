@@ -17,6 +17,7 @@ import {
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { CONFIG_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
+import { SourcesPanel } from "./SourcesPanel";
 
 export function ConfigConsolePage() {
   return (
@@ -26,6 +27,8 @@ export function ConfigConsolePage() {
         subtitle={UI_COPY.config.subtitle}
         action={<PageGuideButton guide={CONFIG_GUIDE} />}
       />
+
+      <SourcesPanel />
 
       <section className="qa-stack">
         {Object.values(ConfigNamespace).map((namespace) => (

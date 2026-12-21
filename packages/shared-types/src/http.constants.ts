@@ -33,7 +33,8 @@ export const AI_STUDIO_CONFIG = {
 /** Read-only MCP tool names exposed to DevLab AI Studio Gateway. */
 export enum QuantMcpToolName {
   GET_MARKET_OVERVIEW = "get_market_overview",
-  GET_PROVIDER_FRESHNESS = "get_provider_freshness",
+  GET_SOURCE_FRESHNESS = "get_source_freshness",
+  GET_RECENT_NEWS = "get_recent_news",
   GET_PREDICTION_HISTORY = "get_prediction_history",
   GET_PERFORMANCE_METRICS = "get_performance_metrics",
 }

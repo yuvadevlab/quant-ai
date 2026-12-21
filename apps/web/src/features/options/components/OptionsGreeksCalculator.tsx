@@ -17,6 +17,7 @@ import {
   QuantSelect,
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
+import { useAuth } from "@/providers";
 
 interface GreeksResult {
   readonly iv: number;
@@ -36,6 +37,7 @@ type OptionSideValue = (typeof OPTION_SIDES)[keyof typeof OPTION_SIDES];
 
 export function OptionsGreeksCalculator() {
   const copy = UI_COPY.modules.options.calculator;
+  const { token } = useAuth();
   const [forward, setForward] = useState("24000");
   const [strike, setStrike] = useState("24000");
   const [daysToExpiry, setDaysToExpiry] = useState("7");
@@ -85,7 +87,10 @@ export function OptionsGreeksCalculator() {
     try {
       const response = await fetch(`${apiBase}${ApiRoute.OPTIONS_GREEKS}`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           forward: parsedForward,
           strike: parsedStrike,

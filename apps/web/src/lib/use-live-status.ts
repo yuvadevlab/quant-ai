@@ -12,6 +12,14 @@ import {
   DataFreshness,
 } from "@quant-ai/shared-types";
 
+export interface LiveNewsItem {
+  readonly id: string;
+  readonly title: string;
+  readonly url: string;
+  readonly source: string;
+  readonly publishedAt: string | null;
+}
+
 export interface LiveSystemStatus {
   readonly loading: boolean;
   readonly apiReachable: boolean;
@@ -26,6 +34,7 @@ export interface LiveSystemStatus {
     readonly freshness: DataFreshness;
   }[];
   readonly newsCount: number;
+  readonly newsItems: readonly LiveNewsItem[];
 }
 
 const INITIAL_STATUS: LiveSystemStatus = {
@@ -36,6 +45,7 @@ const INITIAL_STATUS: LiveSystemStatus = {
   aiGatewayReachable: false,
   indices: [],
   newsCount: 0,
+  newsItems: [],
 };
 
 function getApiBase(): string {
@@ -72,6 +82,7 @@ export function useLiveStatus(): LiveSystemStatus {
       let aiConfigured = false;
       let aiGatewayReachable = false;
       let newsCount = 0;
+      let newsItems: LiveNewsItem[] = [];
 
       if (marketRes.status === "fulfilled" && marketRes.value.ok) {
         apiReachable = true;
@@ -116,8 +127,11 @@ export function useLiveStatus(): LiveSystemStatus {
 
       if (newsRes.status === "fulfilled" && newsRes.value.ok) {
         apiReachable = true;
-        const data = (await newsRes.value.json()) as { items?: unknown[] };
-        newsCount = Array.isArray(data.items) ? data.items.length : 0;
+        const data = (await newsRes.value.json()) as {
+          items?: LiveNewsItem[];
+        };
+        newsItems = Array.isArray(data.items) ? data.items : [];
+        newsCount = newsItems.length;
       }
 
       setStatus({
@@ -128,6 +142,7 @@ export function useLiveStatus(): LiveSystemStatus {
         aiGatewayReachable,
         indices,
         newsCount,
+        newsItems,
       });
     }
 

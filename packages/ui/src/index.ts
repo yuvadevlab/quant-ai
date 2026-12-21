@@ -40,6 +40,7 @@ export {
   Heading,
   Input,
   Label,
+  Progress,
   Select,
   SelectContent,
   SelectItem,

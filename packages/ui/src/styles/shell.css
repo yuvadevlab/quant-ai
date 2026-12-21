@@ -247,8 +247,23 @@
     margin-top: 0.5rem;
   }
 
+  .qa-main-fill {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .qa-content-fill {
+    flex: 1;
+    min-height: 0;
+    padding: 1.25rem 1.75rem 1rem;
+    overflow: hidden;
+    gap: 0.9rem;
+  }
+
   .qa-chat-frame {
-    min-height: 36rem;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;

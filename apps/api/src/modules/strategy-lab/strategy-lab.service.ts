@@ -29,18 +29,21 @@ export class StrategyLabService {
     ];
   }
 
-  runBacktest(input: BacktestRequestInput) {
-    return this.repository.runBacktest({
-      bars: input.bars,
-      signals: input.signals.map((s) => ({
-        signal_index: s.signalIndex,
-        side: s.side,
-        stop_loss: s.stopLoss,
-        target: s.target,
-        max_hold_bars: s.maxHoldBars,
-      })),
-      mode: input.mode,
-      notional_inr: input.notionalInr,
-    });
+  runBacktest(input: BacktestRequestInput, authorization?: string) {
+    return this.repository.runBacktest(
+      {
+        bars: input.bars,
+        signals: input.signals.map((s) => ({
+          signal_index: s.signalIndex,
+          side: s.side,
+          stop_loss: s.stopLoss,
+          target: s.target,
+          max_hold_bars: s.maxHoldBars,
+        })),
+        mode: input.mode,
+        notional_inr: input.notionalInr,
+      },
+      authorization,
+    );
   }
 }

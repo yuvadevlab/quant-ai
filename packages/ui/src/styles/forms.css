@@ -58,6 +58,40 @@
     flex-wrap: wrap;
   }
 
+  .qa-inline-form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-inline-form-row .qa-field {
+    flex: 0 1 16rem;
+    min-width: 12rem;
+  }
+
+  .qa-inline-form-row .qa-input {
+    height: 2.35rem;
+  }
+
+  .qa-inline-form-row .qa-btn {
+    height: 2.35rem;
+  }
+
+  .qa-checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .qa-checkbox-row input[type="checkbox"] {
+    width: 0.95rem;
+    height: 0.95rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
   .qa-error {
     font-size: 0.82rem;
     color: var(--destructive);

@@ -11,15 +11,18 @@ import { OptionsRepository } from "./options.repository";
 export class OptionsService {
   constructor(private readonly repository: OptionsRepository) {}
 
-  computeGreeks(input: OptionGreeksRequestInput) {
-    return this.repository.computeGreeks({
-      forward: input.forward,
-      strike: input.strike,
-      time_to_expiry_years: input.daysToExpiry / 365,
-      risk_free_rate: input.riskFreeRate,
-      sigma: input.sigma,
-      market_price: input.marketPrice,
-      side: input.side,
-    });
+  computeGreeks(input: OptionGreeksRequestInput, authorization?: string) {
+    return this.repository.computeGreeks(
+      {
+        forward: input.forward,
+        strike: input.strike,
+        time_to_expiry_years: input.daysToExpiry / 365,
+        risk_free_rate: input.riskFreeRate,
+        sigma: input.sigma,
+        market_price: input.marketPrice,
+        side: input.side,
+      },
+      authorization,
+    );
   }
 }

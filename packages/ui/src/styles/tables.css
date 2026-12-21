@@ -67,6 +67,15 @@
     margin-top: 0.25rem;
   }
 
+  .qa-table-row-clickable {
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  .qa-table-row-clickable:hover {
+    background: var(--accent);
+  }
+
   .qa-textarea {
     width: 100%;
     min-height: 9rem;

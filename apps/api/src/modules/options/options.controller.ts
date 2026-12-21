@@ -3,7 +3,7 @@
  * @description HTTP controller for option analytics and Black-76 Greeks endpoints.
  */
 
-import { Body, Controller, Post, UsePipes } from "@nestjs/common";
+import { Body, Controller, Headers, Post, UsePipes } from "@nestjs/common";
 import {
   optionGreeksRequestSchema,
   type OptionGreeksRequestInput,
@@ -17,7 +17,10 @@ export class OptionsController {
 
   @Post("greeks")
   @UsePipes(new ZodValidationPipe(optionGreeksRequestSchema))
-  computeGreeks(@Body() body: OptionGreeksRequestInput) {
-    return this.optionsService.computeGreeks(body);
+  computeGreeks(
+    @Body() body: OptionGreeksRequestInput,
+    @Headers("authorization") authorization?: string,
+  ) {
+    return this.optionsService.computeGreeks(body, authorization);
   }
 }
