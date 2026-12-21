@@ -363,6 +363,6 @@ export const UI_COPY = {
   },
   footer: {
     disclaimer:
-      "Research and paper-tracking only. No broker linking or automated order execution.",
+      "Not a SEBI-registered investment advisor. For educational and research purposes only — not financial advice.",
   },
 } as const;
