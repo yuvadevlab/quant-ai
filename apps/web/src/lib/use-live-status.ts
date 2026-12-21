@@ -77,10 +77,32 @@ export function useLiveStatus(): LiveSystemStatus {
         apiReachable = true;
         const data = (await marketRes.value.json()) as {
           freshness?: DataFreshness;
-          indices?: LiveSystemStatus["indices"];
+          indices?: {
+            readonly symbol: string;
+            readonly name: string;
+            readonly last?: number | null;
+            readonly lastPrice?: number | null;
+            readonly changePct?: number | null;
+            readonly freshness?: DataFreshness;
+            readonly provenance?: { readonly freshness?: DataFreshness };
+          }[];
         };
-        freshness = data.freshness ?? DataFreshness.UNAVAILABLE;
-        indices = Array.isArray(data.indices) ? data.indices : [];
+        const rawIndices = Array.isArray(data.indices) ? data.indices : [];
+        indices = rawIndices.map((item) => ({
+          symbol: item.symbol,
+          name: item.name,
+          lastPrice: item.last ?? item.lastPrice ?? null,
+          changePct: item.changePct ?? null,
+          freshness:
+            item.provenance?.freshness ??
+            item.freshness ??
+            DataFreshness.UNAVAILABLE,
+        }));
+        freshness =
+          data.freshness ??
+          indices.find((i) => i.freshness !== DataFreshness.UNAVAILABLE)
+            ?.freshness ??
+          DataFreshness.UNAVAILABLE;
       }
 
       if (assistantRes.status === "fulfilled" && assistantRes.value.ok) {

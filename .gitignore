@@ -27,6 +27,7 @@ packages/database/src/generated/
 # Python (services/quant-engine)
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
 .pytest_cache/
