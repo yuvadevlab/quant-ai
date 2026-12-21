@@ -1,28 +1,41 @@
 @layer dl-components {
   .qa-empty {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 1.5rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.4rem;
     border-radius: var(--radius);
     border: 1px dashed var(--border);
     background: var(--card);
+    flex-wrap: wrap;
+  }
+
+  .qa-empty-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
   }
 
   .qa-empty-title {
     margin: 0;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--foreground);
   }
 
   .qa-empty-desc {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     color: var(--muted-foreground);
-    max-width: 62ch;
-    line-height: 1.5;
+    max-width: 64ch;
+    line-height: 1.45;
+  }
+
+  .qa-empty .qa-badge {
+    align-self: center;
   }
 
   .qa-code {

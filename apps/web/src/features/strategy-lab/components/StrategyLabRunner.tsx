@@ -16,6 +16,8 @@ import {
   QuantSelect,
   QuantTable,
   QuantTextarea,
+  TableCell,
+  TableRow,
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
@@ -120,22 +122,19 @@ export function StrategyLabRunner() {
   return (
     <section className="qa-stack">
       <h2 className="qa-section-title">{copy.heading}</h2>
-      <QuantCard label={copy.heading}>
+      <QuantCard>
         <form onSubmit={handleSubmit} className="qa-stack">
           <div className="qa-form-grid">
             <QuantField id="bt-mode" label={copy.modeLabel}>
               <QuantSelect
                 id="bt-mode"
                 value={mode}
-                onChange={(e) => setMode(e.target.value as TradeModeValue)}
-              >
-                <option value={TRADE_MODES.INTRADAY}>
-                  {copy.modeIntraday}
-                </option>
-                <option value={TRADE_MODES.DELIVERY}>
-                  {copy.modeDelivery}
-                </option>
-              </QuantSelect>
+                onValueChange={(value) => setMode(value as TradeModeValue)}
+                options={[
+                  { value: TRADE_MODES.INTRADAY, label: copy.modeIntraday },
+                  { value: TRADE_MODES.DELIVERY, label: copy.modeDelivery },
+                ]}
+              />
             </QuantField>
             <QuantField id="bt-notional" label={copy.notionalLabel}>
               <QuantInput
@@ -222,16 +221,16 @@ export function StrategyLabRunner() {
           <h2 className="qa-section-title">{copy.tradesHeading}</h2>
           <QuantTable headers={copy.tableHeaders}>
             {result.trades.map((trade) => (
-              <tr key={`${trade.entry_ts}-${trade.exit_ts}`}>
-                <td>{trade.entry_ts}</td>
-                <td>{trade.exit_ts}</td>
-                <td>{trade.side}</td>
-                <td>{trade.entry_price.toFixed(2)}</td>
-                <td>{trade.exit_price.toFixed(2)}</td>
-                <td>{trade.outcome}</td>
-                <td>{trade.net_r.toFixed(3)}</td>
-                <td>{trade.bars_held}</td>
-              </tr>
+              <TableRow key={`${trade.entry_ts}-${trade.exit_ts}`}>
+                <TableCell>{trade.entry_ts}</TableCell>
+                <TableCell>{trade.exit_ts}</TableCell>
+                <TableCell>{trade.side}</TableCell>
+                <TableCell>{trade.entry_price.toFixed(2)}</TableCell>
+                <TableCell>{trade.exit_price.toFixed(2)}</TableCell>
+                <TableCell>{trade.outcome}</TableCell>
+                <TableCell>{trade.net_r.toFixed(3)}</TableCell>
+                <TableCell>{trade.bars_held}</TableCell>
+              </TableRow>
             ))}
           </QuantTable>
         </section>

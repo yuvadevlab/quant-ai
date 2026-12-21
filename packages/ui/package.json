@@ -3,33 +3,42 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     },
-    "./styles.css": "./src/styles.css",
-    "./styles/*": "./src/styles/*"
+    "./styles.css": "./dist/ui.css"
   },
+  "files": ["dist"],
+  "sideEffects": ["*.css", "**/*.css"],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist .turbo"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@quant-ai/shared-types": "workspace:*",
     "@yuva-devlab/tokens": "link:../../../devlab-shared/packages/tokens",
+    "@yuva-devlab/ui": "link:../../../devlab-shared/packages/ui",
     "lucide-react": "^0.511.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.2"
+    "@vitejs/plugin-react": "^4.4.1",
+    "magic-string": "^0.30.21",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
   }
 }

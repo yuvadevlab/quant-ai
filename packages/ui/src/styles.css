@@ -2,11 +2,12 @@
  * @file packages/ui/src/styles.css
  * @description Master stylesheet for @quant-ai/ui.
  * Architecture: W3C Cascade Layers (dl-reset -> dl-tokens -> dl-components -> dl-layout -> dl-utilities -> dl-app).
- * Pure platform CSS consuming @yuva-devlab/tokens (quantai theme).
+ * Consumes @yuva-devlab/ui preset and @yuva-devlab/tokens (quantai theme).
  */
 
 @layer dl-reset, dl-tokens, dl-components, dl-layout, dl-utilities, dl-app;
 
+@import "@yuva-devlab/ui/preset.css";
 @import "@yuva-devlab/tokens/themes/quantai.css";
 @import "./styles/reset.css";
 @import "./styles/shell.css";
@@ -15,6 +16,7 @@
 @import "./styles/panels.css";
 @import "./styles/forms.css";
 @import "./styles/tables.css";
+@import "./styles/dialogs.css";
 
 @layer dl-utilities {
   .qa-sr-only {

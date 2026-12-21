@@ -1,14 +1,11 @@
 /**
  * @file packages/ui/src/components/QuantBadge.tsx
- * @description Semantic pill badge component.
+ * @description Semantic pill badge wrapping @yuva-devlab/ui Badge.
  */
 
 import type { ReactNode } from "react";
-
-export enum QuantBadgeVariant {
-  DEFAULT = "default",
-  ACCENT = "accent",
-}
+import { QuantBadgeVariant } from "@quant-ai/shared-types";
+import { Badge } from "@yuva-devlab/ui";
 
 export interface QuantBadgeProps {
   children: ReactNode;
@@ -19,9 +16,16 @@ export function QuantBadge({
   children,
   variant = QuantBadgeVariant.DEFAULT,
 }: QuantBadgeProps) {
-  const className =
-    variant === QuantBadgeVariant.ACCENT
-      ? "qa-badge qa-badge-accent"
-      : "qa-badge";
-  return <span className={className}>{children}</span>;
+  return (
+    <Badge
+      variant="outline"
+      className={
+        variant === QuantBadgeVariant.ACCENT
+          ? "qa-badge qa-badge-accent"
+          : "qa-badge"
+      }
+    >
+      {children}
+    </Badge>
+  );
 }

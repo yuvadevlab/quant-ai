@@ -4,8 +4,10 @@ packages:
 
 overrides:
   "@yuva-devlab/tokens": "link:../devlab-shared/packages/tokens"
+  "@yuva-devlab/ui": "link:../devlab-shared/packages/ui"
 
 allowBuilds:
   "@prisma/client": true
   "@prisma/engines": true
   prisma: true
+  esbuild: true

@@ -15,18 +15,19 @@
 
   .qa-table th {
     text-align: left;
-    padding: 0.65rem 0.85rem;
-    font-size: 0.72rem;
+    padding: 0.6rem 0.62rem;
+    font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
     color: var(--muted-foreground);
     border-bottom: 1px solid var(--border);
     background: var(--muted);
   }
 
   .qa-table td {
-    padding: 0.6rem 0.85rem;
+    padding: 0.6rem 0.62rem;
     border-bottom: 1px solid var(--border);
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     color: var(--foreground);
@@ -34,6 +35,36 @@
 
   .qa-table tr:last-child td {
     border-bottom: none;
+  }
+
+  .qa-table-empty {
+    padding: 2.25rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  }
+
+  .qa-table-empty-title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .qa-table-empty-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted-foreground);
+    max-width: 56ch;
+    line-height: 1.5;
+  }
+
+  .qa-table-empty .qa-badge {
+    align-self: center;
+    margin-top: 0.25rem;
   }
 
   .qa-textarea {

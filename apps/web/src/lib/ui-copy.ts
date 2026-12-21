@@ -1,3 +1,8 @@
+/**
+ * @file apps/web/src/lib/ui-copy.ts
+ * @description Centralized UI copy catalog for QuantAI web workstation.
+ */
+
 import { AppRoute, ConfigNamespace, DataFreshness } from "@quant-ai/shared-types";
 
 export const UI_COPY = {
@@ -7,17 +12,13 @@ export const UI_COPY = {
     researchBadge: "Personal Research",
   },
   nav: [
-    { route: AppRoute.HOME, label: "Overview" },
-    { route: AppRoute.INTELLIGENCE, label: "Intelligence" },
-    { route: AppRoute.OPTIONS, label: "Options" },
-    { route: AppRoute.NEWS, label: "News" },
-    { route: AppRoute.RESEARCH, label: "Research" },
-    { route: AppRoute.CALLS, label: "Calls" },
-    { route: AppRoute.TRACKER, label: "Tracker" },
-    { route: AppRoute.PERFORMANCE, label: "Performance" },
-    { route: AppRoute.STRATEGY_LAB, label: "Strategy Lab" },
+    { route: AppRoute.HOME, label: "Live Analysis" },
+    { route: AppRoute.PREDICTIONS, label: "Predictions" },
+    { route: AppRoute.ANALYTICS, label: "Analytics" },
     { route: AppRoute.ASSISTANT, label: "Assistant" },
     { route: AppRoute.CONFIG, label: "Config" },
+    { route: AppRoute.OPTIONS, label: "Options Lab" },
+    { route: AppRoute.STRATEGY_LAB, label: "Strategy Lab" },
   ],
   theme: {
     toggleToDark: "Switch to dark theme",
@@ -31,26 +32,59 @@ export const UI_COPY = {
     [DataFreshness.STALE]: "Stale",
     [DataFreshness.UNAVAILABLE]: "Unavailable",
   },
-  overview: {
-    title: "Market Overview",
+  liveAnalysis: {
+    title: "Live Analysis",
     subtitle:
-      "Clean greenfield foundation on the Nordic slate-sapphire QuantAI theme. Prices remain explicitly unavailable until a licensed provider adapter is connected.",
+      "Market pulse, live status, and supporting news & research resources in one calm workspace.",
     indicesHeading: "Benchmark Indices",
-    statusHeading: "System Readiness",
+    newsHeading: "News & Evidence Resources",
+    newsEmptyTitle: "No Live News Ingested",
+    newsEmptyDescription:
+      "Configure approved HTTPS RSS or corporate announcement feeds in Config to display deduplicated headlines alongside market moves.",
     freshnessLabel: "Data Status",
     providerNotice:
       "No market-data feed connected. Zero synthetic or fabricated prices are rendered.",
     emptyValue: "—",
+  },
+  predictions: {
+    title: "Predictions & Live Tracking",
+    subtitle:
+      "What was predicted, what is happening now, and exact movement from the suggested entry price.",
+    tableHeading: "Active & Historical Calls",
+    tableHeaders: [
+      "Symbol",
+      "Side",
+      "Suggested Entry",
+      "Current Price",
+      "Move From Entry",
+      "Stop-Loss",
+      "Target",
+      "Status",
+    ],
+    emptyTitle: "No Published Predictions Yet",
+    emptyDescription:
+      "Every qualified call will appear permanently here with its suggested entry, live movement, stop-loss, targets, and immutable outcome log.",
+  },
+  analytics: {
+    title: "Analytics & Accuracy",
+    subtitle:
+      "Win ratio, accuracy, movement from suggested entry, and risk-adjusted performance — separated honestly into opportunity and trade metrics.",
+    opportunityHeading: "Opportunity Metrics (All Published Calls)",
+    tradeHeading: "Trade Metrics (Triggered Calls Only)",
+    emptyValue: "—",
     cards: {
-      webTitle: "Web Workstation",
-      webMeta: "Next.js 15 · Port 3003",
-      apiTitle: "Core API & MCP",
-      apiMeta: "NestJS 11 · Port 4003",
-      engineTitle: "Quant Engine",
-      engineMeta: "FastAPI / Python · Port 8003",
-      aiTitle: "AI Gateway",
-      aiMeta: "DevLab AI Studio · Port 8002",
+      totalPublished: "Published Calls",
+      triggered: "Triggered Calls",
+      missedEntryRate: "Missed Entry Rate",
+      winRate: "Win Ratio / Accuracy",
+      closedTrades: "Closed Trades",
+      avgR: "Average R",
+      profitFactor: "Profit Factor",
+      maxDrawdownR: "Max Drawdown (R)",
     },
+    emptyTitle: "Waiting for Closed Predictions",
+    emptyDescription:
+      "Real win ratio, accuracy, and drawdown statistics appear automatically once live calls trigger and close. Zero artificial numbers are shown.",
   },
   config: {
     title: "Configuration Console",
@@ -70,18 +104,10 @@ export const UI_COPY = {
     },
   },
   modules: {
-    intelligence: {
-      title: "Market Intelligence",
-      subtitle:
-        "Intraday, swing, positional, and long-term structure scans powered by causal pivot confirmation.",
-      emptyTitle: "Awaiting Market Data Feed",
-      emptyDescription:
-        "Connect an Upstox, FYERS, or DhanHQ adapter to run BOS, CHoCH, FVG, and sector rotation scans.",
-    },
     options: {
-      title: "Options Intelligence",
+      title: "Options Lab",
       subtitle:
-        "Option-chain analytics, PCR, Max Pain, ATM straddle, expected move, and Black-76 Greeks.",
+        "Black-76 option pricing, implied volatility solver, and Greeks calculator.",
       emptyTitle: "Option Chain Unavailable",
       emptyDescription:
         "Connect an Upstox, FYERS, or DhanHQ adapter to load live option chains, OI buildup, and IV skew.",
@@ -105,50 +131,11 @@ export const UI_COPY = {
         metricGamma: "Gamma",
         metricTheta: "Theta (per day)",
         metricVega: "Vega (per 1% IV)",
-        errorInvalid: "Enter positive numeric values for forward, strike, and days to expiry.",
+        errorInvalid:
+          "Enter positive numeric values for forward, strike, and days to expiry.",
         errorMissingVol: "Provide either Implied Volatility or Market Price.",
         errorRequest: "Unable to reach QuantAI API or quant-engine.",
       },
-    },
-    news: {
-      title: "News Intelligence",
-      subtitle:
-        "Corporate announcements, results, orders, regulatory updates, and deduplicated sector headlines.",
-      emptyTitle: "No News Ingested",
-      emptyDescription:
-        "Configure approved RSS or filing feeds in Configuration Console to begin SSRF-safe ingestion.",
-    },
-    research: {
-      title: "Stock Research",
-      subtitle:
-        "Fundamentals, quarterly financials, valuation ratios, peer comparisons, and technical context.",
-      emptyTitle: "Select an Instrument",
-      emptyDescription:
-        "No instrument fundamentals have been cached yet. Zero synthetic financials are displayed.",
-    },
-    calls: {
-      title: "Trading Calls",
-      subtitle:
-        "Evidence-backed research calls across intraday, swing, positional, and long-term horizons.",
-      emptyTitle: "No Published Calls",
-      emptyDescription:
-        "Calls are only published when a validated strategy and fresh data snapshot qualify.",
-    },
-    tracker: {
-      title: "Prediction Tracker",
-      subtitle:
-        "Immutable publication records with append-only trigger, target, stop-loss, and expiry events.",
-      emptyTitle: "Ledger Is Empty",
-      emptyDescription:
-        "Every future call is recorded permanently with its exact configuration and data snapshot IDs.",
-    },
-    performance: {
-      title: "Performance Analytics",
-      subtitle:
-        "Opportunity-level metrics separated cleanly from simulated trade-level execution metrics.",
-      emptyTitle: "Insufficient Closed Trades",
-      emptyDescription:
-        "Win rate, profit factor, average R, and drawdown appear only after real predictions close.",
     },
     strategyLab: {
       title: "Strategy Lab",
@@ -194,7 +181,7 @@ export const UI_COPY = {
     assistant: {
       title: "AI Research Assistant",
       subtitle:
-        "Evidence synthesis and market explanations routed through DevLab AI Studio Gateway (:8002).",
+        "Evidence synthesis and market explanations routed through DevLab AI Studio Gateway.",
       emptyTitle: "Connect AI Studio Gateway",
       emptyDescription:
         "Configure AI_STUDIO_APP_KEY to stream conversations using deterministic read-only MCP tools.",

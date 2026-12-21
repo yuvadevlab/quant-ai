@@ -1,9 +1,10 @@
 /**
  * @file packages/ui/src/components/QuantNotice.tsx
- * @description Inline status and data-freshness notice component.
+ * @description Inline status and data-freshness notice wrapping @yuva-devlab/ui Alert.
  */
 
 import type { ReactNode } from "react";
+import { Alert } from "@yuva-devlab/ui";
 
 export interface QuantNoticeProps {
   message: string;
@@ -12,9 +13,9 @@ export interface QuantNoticeProps {
 
 export function QuantNotice({ message, trailing }: QuantNoticeProps) {
   return (
-    <div className="qa-notice" role="status">
+    <Alert className="qa-notice" role="status">
       <span>{message}</span>
       {trailing}
-    </div>
+    </Alert>
   );
 }

@@ -1,47 +1,84 @@
 /**
  * @file packages/ui/src/components/QuantForm.tsx
- * @description Semantic form primitives (field wrapper, input, select, textarea, and action button).
+ * @description Semantic form primitives wrapping @yuva-devlab/ui Label, Input, Select, Textarea, and Button.
  */
 
-import type {
-  ButtonHTMLAttributes,
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
-} from "react";
+import type { ComponentProps, ReactNode } from "react";
+import {
+  Button,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@yuva-devlab/ui";
 
 export interface QuantFieldProps {
   id: string;
   label: string;
+  hint?: string;
   children: ReactNode;
 }
 
-export function QuantField({ id, label, children }: QuantFieldProps) {
+export function QuantField({ id, label, hint, children }: QuantFieldProps) {
   return (
     <div className="qa-field">
-      <label htmlFor={id} className="qa-field-label">
+      <Label htmlFor={id} className="qa-field-label">
         {label}
-      </label>
+      </Label>
       {children}
+      {hint !== undefined ? <span className="qa-hint">{hint}</span> : null}
     </div>
   );
 }
 
-export function QuantInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className="qa-input" {...props} />;
+export function QuantInput(props: ComponentProps<typeof Input>) {
+  return <Input className="qa-input" {...props} />;
 }
 
-export function QuantSelect(props: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className="qa-select" {...props} />;
+export interface QuantSelectOption {
+  readonly value: string;
+  readonly label: string;
 }
 
-export function QuantTextarea(
-  props: TextareaHTMLAttributes<HTMLTextAreaElement>,
-) {
-  return <textarea className="qa-textarea" {...props} />;
+export interface QuantSelectProps {
+  id?: string;
+  value: string;
+  onValueChange: (value: string) => void;
+  options: readonly QuantSelectOption[];
+  placeholder?: string;
 }
 
-export function QuantButton(props: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button className="qa-btn" {...props} />;
+export function QuantSelect({
+  id,
+  value,
+  onValueChange,
+  options,
+  placeholder,
+}: QuantSelectProps) {
+  return (
+    <Select value={value} onValueChange={onValueChange}>
+      <SelectTrigger id={id} className="qa-select">
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+export function QuantTextarea(props: ComponentProps<typeof Textarea>) {
+  return <Textarea className="qa-textarea" {...props} />;
+}
+
+export function QuantButton(props: ComponentProps<typeof Button>) {
+  return <Button className="qa-btn" {...props} />;
 }

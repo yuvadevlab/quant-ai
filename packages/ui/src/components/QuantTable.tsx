@@ -1,9 +1,16 @@
 /**
  * @file packages/ui/src/components/QuantTable.tsx
- * @description Semantic responsive data table wrapper.
+ * @description Semantic responsive data table wrapping @yuva-devlab/ui Table primitives.
  */
 
 import type { ReactNode } from "react";
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@yuva-devlab/ui";
 
 export interface QuantTableProps {
   headers: readonly string[];
@@ -13,16 +20,16 @@ export interface QuantTableProps {
 export function QuantTable({ headers, children }: QuantTableProps) {
   return (
     <div className="qa-table-wrap">
-      <table className="qa-table">
-        <thead>
-          <tr>
+      <Table className="qa-table">
+        <TableHeader>
+          <TableRow>
             {headers.map((header) => (
-              <th key={header}>{header}</th>
+              <TableHead key={header}>{header}</TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
+          </TableRow>
+        </TableHeader>
+        <TableBody>{children}</TableBody>
+      </Table>
     </div>
   );
 }

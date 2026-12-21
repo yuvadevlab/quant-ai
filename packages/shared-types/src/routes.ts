@@ -6,16 +6,12 @@
 /** Canonical frontend route paths. */
 export enum AppRoute {
   HOME = "/",
-  INTELLIGENCE = "/intelligence",
-  OPTIONS = "/options",
-  NEWS = "/news",
-  RESEARCH = "/research",
-  CALLS = "/calls",
-  TRACKER = "/tracker",
-  PERFORMANCE = "/performance",
-  STRATEGY_LAB = "/strategy-lab",
+  PREDICTIONS = "/predictions",
+  ANALYTICS = "/analytics",
   ASSISTANT = "/assistant",
   CONFIG = "/config",
+  OPTIONS = "/options",
+  STRATEGY_LAB = "/strategy-lab",
 }
 
 /** Canonical backend API route prefixes (under /api/v1). */

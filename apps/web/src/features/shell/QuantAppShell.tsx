@@ -8,8 +8,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DataFreshness, StorageKey } from "@quant-ai/shared-types";
-import { QuantBadge, QuantBadgeVariant, QuantShell } from "@quant-ai/ui";
+import {
+  DataFreshness,
+  QuantBadgeVariant,
+  StorageKey,
+} from "@quant-ai/shared-types";
+import { QuantBadge, QuantShell } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export interface QuantAppShellProps {
@@ -63,7 +67,7 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
       topbarStart={<QuantBadge>{UI_COPY.brand.researchBadge}</QuantBadge>}
       topbarEnd={
         <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-          {UI_COPY.overview.freshnessLabel}:{" "}
+          {UI_COPY.liveAnalysis.freshnessLabel}:{" "}
           {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
         </QuantBadge>
       }

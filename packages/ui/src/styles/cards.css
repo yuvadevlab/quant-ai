@@ -26,6 +26,20 @@
     font-weight: 500;
   }
 
+  .qa-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-card-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
   .qa-card-value {
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 1.35rem;

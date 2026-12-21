@@ -1,27 +1,58 @@
 /**
  * @file packages/ui/src/components/QuantCard.tsx
- * @description Semantic metric card and responsive grid components.
+ * @description Semantic metric card and responsive grid wrapping @yuva-devlab/ui Card.
  */
 
 import type { ReactNode } from "react";
+import { Card } from "@yuva-devlab/ui";
 
 export interface QuantCardProps {
-  label: string;
+  label?: string;
   value?: string;
   meta?: string;
+  hint?: string;
+  badge?: ReactNode;
   children?: ReactNode;
 }
 
-export function QuantCard({ label, value, meta, children }: QuantCardProps) {
+export function QuantCard({
+  label,
+  value,
+  meta,
+  hint,
+  badge,
+  children,
+}: QuantCardProps) {
   return (
-    <article className="qa-card">
-      <span className="qa-card-label">{label}</span>
-      {value !== undefined ? (
-        <span className="qa-card-value">{value}</span>
-      ) : null}
-      {meta !== undefined ? <span className="qa-card-meta">{meta}</span> : null}
+    <Card className="qa-card">
+      {badge !== undefined ? (
+        <div className="qa-card-head">
+          <div className="qa-card-titles">
+            {label !== undefined ? (
+              <span className="qa-card-label">{label}</span>
+            ) : null}
+            {meta !== undefined ? (
+              <span className="qa-card-meta">{meta}</span>
+            ) : null}
+          </div>
+          {badge}
+        </div>
+      ) : (
+        <>
+          {label !== undefined ? (
+            <span className="qa-card-label">{label}</span>
+          ) : null}
+          {value !== undefined ? (
+            <span className="qa-card-value">{value}</span>
+          ) : null}
+          {meta !== undefined ? (
+            <span className="qa-card-meta">{meta}</span>
+          ) : null}
+        </>
+      )}
+      {hint !== undefined ? <span className="qa-hint">{hint}</span> : null}
       {children}
-    </article>
+    </Card>
   );
 }
 

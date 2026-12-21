@@ -133,3 +133,9 @@ export enum MarketDataProviderId {
   FYERS = "fyers",
   DHAN = "dhan",
 }
+
+/** Visual tone variants for pill status badges. */
+export enum QuantBadgeVariant {
+  DEFAULT = "default",
+  ACCENT = "accent",
+}

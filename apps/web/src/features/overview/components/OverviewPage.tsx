@@ -1,29 +1,37 @@
 /**
  * @file apps/web/src/features/overview/components/OverviewPage.tsx
- * @description Market Overview view displaying benchmark indices and system readiness.
+ * @description Live Analysis view combining market pulse, freshness status, and news resources.
  */
 
-import { CORE_INDICES } from "@quant-ai/shared-types";
-import { DataFreshness } from "@quant-ai/shared-types";
+import {
+  CORE_INDICES,
+  DataFreshness,
+  QuantBadgeVariant,
+} from "@quant-ai/shared-types";
 import {
   QuantBadge,
-  QuantBadgeVariant,
   QuantCard,
   QuantCardGrid,
+  QuantEmptyState,
   QuantNotice,
+  QuantPageHeader,
 } from "@quant-ai/ui";
+import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { LIVE_ANALYSIS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export function OverviewPage() {
+  const copy = UI_COPY.liveAnalysis;
   return (
     <>
-      <section className="qa-page-header">
-        <h1 className="qa-page-title">{UI_COPY.overview.title}</h1>
-        <p className="qa-page-subtitle">{UI_COPY.overview.subtitle}</p>
-      </section>
+      <QuantPageHeader
+        title={copy.title}
+        subtitle={copy.subtitle}
+        action={<PageGuideButton guide={LIVE_ANALYSIS_GUIDE} />}
+      />
 
       <QuantNotice
-        message={UI_COPY.overview.providerNotice}
+        message={copy.providerNotice}
         trailing={
           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
             {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
@@ -32,39 +40,30 @@ export function OverviewPage() {
       />
 
       <section>
-        <h2 className="qa-section-title">{UI_COPY.overview.indicesHeading}</h2>
+        <h2 className="qa-section-title">{copy.indicesHeading}</h2>
         <QuantCardGrid>
           {CORE_INDICES.map((index) => (
             <QuantCard
               key={index.symbol}
               label={index.name}
-              value={UI_COPY.overview.emptyValue}
+              value={copy.emptyValue}
               meta={UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
             />
           ))}
         </QuantCardGrid>
       </section>
 
-      <section>
-        <h2 className="qa-section-title">{UI_COPY.overview.statusHeading}</h2>
-        <QuantCardGrid>
-          <QuantCard
-            label={UI_COPY.overview.cards.webTitle}
-            meta={UI_COPY.overview.cards.webMeta}
-          />
-          <QuantCard
-            label={UI_COPY.overview.cards.apiTitle}
-            meta={UI_COPY.overview.cards.apiMeta}
-          />
-          <QuantCard
-            label={UI_COPY.overview.cards.engineTitle}
-            meta={UI_COPY.overview.cards.engineMeta}
-          />
-          <QuantCard
-            label={UI_COPY.overview.cards.aiTitle}
-            meta={UI_COPY.overview.cards.aiMeta}
-          />
-        </QuantCardGrid>
+      <section className="qa-stack">
+        <h2 className="qa-section-title">{copy.newsHeading}</h2>
+        <QuantEmptyState
+          title={copy.newsEmptyTitle}
+          description={copy.newsEmptyDescription}
+          action={
+            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
+              {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
+            </QuantBadge>
+          }
+        />
       </section>
     </>
   );

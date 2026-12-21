@@ -7,6 +7,7 @@
 
 import type { ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
+import { Button } from "@yuva-devlab/ui";
 
 export interface QuantNavItem {
   readonly href: string;
@@ -70,15 +71,16 @@ export function QuantShell({
         </nav>
 
         <div className="qa-sidebar-footer">
-          <button
+          <Button
             type="button"
+            variant="outline"
             className="qa-theme-btn"
             onClick={onToggleTheme}
             aria-label={themeAriaLabel}
           >
             {themeMode === "light" ? <Moon size={14} /> : <Sun size={14} />}
             <span>{themeLabel}</span>
-          </button>
+          </Button>
         </div>
       </aside>
 

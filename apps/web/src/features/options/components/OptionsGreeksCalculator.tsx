@@ -117,7 +117,7 @@ export function OptionsGreeksCalculator() {
   return (
     <section className="qa-stack">
       <h2 className="qa-section-title">{copy.heading}</h2>
-      <QuantCard label={copy.heading}>
+      <QuantCard>
         <form onSubmit={handleSubmit} className="qa-stack">
           <div className="qa-form-grid">
             <QuantField id="opt-forward" label={copy.forwardLabel}>
@@ -160,11 +160,12 @@ export function OptionsGreeksCalculator() {
               <QuantSelect
                 id="opt-side"
                 value={side}
-                onChange={(e) => setSide(e.target.value as OptionSideValue)}
-              >
-                <option value={OPTION_SIDES.CALL}>{copy.sideCall}</option>
-                <option value={OPTION_SIDES.PUT}>{copy.sidePut}</option>
-              </QuantSelect>
+                onValueChange={(value) => setSide(value as OptionSideValue)}
+                options={[
+                  { value: OPTION_SIDES.CALL, label: copy.sideCall },
+                  { value: OPTION_SIDES.PUT, label: copy.sidePut },
+                ]}
+              />
             </QuantField>
             <QuantField id="opt-sigma" label={copy.sigmaLabel}>
               <QuantInput

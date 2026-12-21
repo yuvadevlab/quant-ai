@@ -3,15 +3,19 @@
  * @description Read-only Configuration Console displaying versioned namespace baselines.
  */
 
-import { DEFAULT_CONFIG_BASELINES } from "@quant-ai/shared-types";
-import { ConfigNamespace } from "@quant-ai/shared-types";
+import {
+  ConfigNamespace,
+  DEFAULT_CONFIG_BASELINES,
+  QuantBadgeVariant,
+} from "@quant-ai/shared-types";
 import {
   QuantBadge,
-  QuantBadgeVariant,
   QuantCard,
   QuantCodeBlock,
   QuantPageHeader,
 } from "@quant-ai/ui";
+import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { CONFIG_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export function ConfigConsolePage() {
@@ -20,6 +24,7 @@ export function ConfigConsolePage() {
       <QuantPageHeader
         title={UI_COPY.config.title}
         subtitle={UI_COPY.config.subtitle}
+        action={<PageGuideButton guide={CONFIG_GUIDE} />}
       />
 
       <section className="qa-stack">
@@ -28,11 +33,14 @@ export function ConfigConsolePage() {
             key={namespace}
             label={UI_COPY.config.namespaceLabels[namespace]}
             meta={namespace}
+            badge={
+              <QuantBadge variant={QuantBadgeVariant.ACCENT}>
+                {UI_COPY.config.versionBadge}
+              </QuantBadge>
+            }
           >
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {UI_COPY.config.versionBadge}
-            </QuantBadge>
             <QuantCodeBlock
+              language="json"
               content={JSON.stringify(
                 DEFAULT_CONFIG_BASELINES[namespace],
                 null,

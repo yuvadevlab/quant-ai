@@ -1,9 +1,10 @@
 /**
  * @file packages/ui/src/components/QuantPanels.tsx
- * @description Empty-state and formatted code-block panel components.
+ * @description Empty-state and code-block panels wrapping @yuva-devlab/ui Card and CodeBlock.
  */
 
 import type { ReactNode } from "react";
+import { Card, CodeBlock, Heading, Text } from "@yuva-devlab/ui";
 
 export interface QuantEmptyStateProps {
   title: string;
@@ -17,18 +18,39 @@ export function QuantEmptyState({
   action,
 }: QuantEmptyStateProps) {
   return (
-    <section className="qa-empty">
-      <h2 className="qa-empty-title">{title}</h2>
-      <p className="qa-empty-desc">{description}</p>
+    <Card className="qa-empty">
+      <div className="qa-empty-copy">
+        <Heading as="h2" size="h4" className="qa-empty-title">
+          {title}
+        </Heading>
+        <Text variant="body-sm" color="muted" className="qa-empty-desc">
+          {description}
+        </Text>
+      </div>
       {action}
-    </section>
+    </Card>
   );
 }
 
 export interface QuantCodeBlockProps {
   content: string;
+  language?: string;
+  filename?: string;
+  copyable?: boolean;
 }
 
-export function QuantCodeBlock({ content }: QuantCodeBlockProps) {
-  return <pre className="qa-code">{content}</pre>;
+export function QuantCodeBlock({
+  content,
+  language = "json",
+  filename,
+  copyable = true,
+}: QuantCodeBlockProps) {
+  return (
+    <CodeBlock
+      code={content}
+      language={language}
+      filename={filename}
+      copyable={copyable}
+    />
+  );
 }

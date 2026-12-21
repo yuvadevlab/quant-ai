@@ -7,6 +7,10 @@
   }
 
   .qa-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -68,7 +72,8 @@
     color: var(--foreground);
   }
 
-  .qa-nav-link-active {
+  .qa-nav-link-active,
+  .qa-nav-link-active:hover {
     background: var(--accent);
     color: var(--accent-foreground);
     font-weight: 550;
@@ -172,6 +177,8 @@
     }
 
     .qa-sidebar {
+      position: static;
+      height: auto;
       border-right: none;
       border-bottom: 1px solid var(--border);
     }
