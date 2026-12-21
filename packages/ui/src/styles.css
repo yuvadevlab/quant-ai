@@ -1,0 +1,34 @@
+/**
+ * @file packages/ui/src/styles.css
+ * @description Master stylesheet for @quant-ai/ui.
+ * Architecture: W3C Cascade Layers (dl-reset -> dl-tokens -> dl-components -> dl-layout -> dl-utilities -> dl-app).
+ * Consumes @yuva-devlab/ui preset and @yuva-devlab/tokens (quantai theme).
+ */
+
+@layer dl-reset, dl-tokens, dl-components, dl-layout, dl-utilities, dl-app;
+
+@import "@yuva-devlab/ui/preset.css";
+@import "@yuva-devlab/agent-ui/styles.css";
+@import "@yuva-devlab/tokens/themes/quantai.css";
+@import "./styles/reset.css";
+@import "./styles/shell.css";
+@import "./styles/cards.css";
+@import "./styles/badges.css";
+@import "./styles/panels.css";
+@import "./styles/forms.css";
+@import "./styles/tables.css";
+@import "./styles/dialogs.css";
+
+@layer dl-utilities {
+  .qa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

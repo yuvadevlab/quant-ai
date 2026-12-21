@@ -1,0 +1,127 @@
+@layer dl-components {
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .qa-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .qa-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .qa-news-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .qa-news-title {
+    font-size: 0.88rem;
+    font-weight: 560;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .qa-chart-svg {
+    width: 100%;
+    height: 220px;
+    display: block;
+    overflow: visible;
+  }
+
+  .qa-chart-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+  }
+
+  .qa-chart-meta strong {
+    color: var(--foreground);
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-weight: 600;
+  }
+
+  .qa-link-subtle {
+    font-size: 0.8rem;
+    font-weight: 550;
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .qa-link-subtle:hover {
+    text-decoration: underline;
+  }
+
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 140ms ease;
+  }
+
+  .qa-card:hover {
+    border-color: color-mix(in oklch, var(--primary) 30%, var(--border));
+  }
+
+  .qa-card-label {
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .qa-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-card-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .qa-card-value {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .qa-card-meta {
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 1024px) {
+    .qa-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .qa-grid,
+    .qa-grid-3,
+    .qa-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+}

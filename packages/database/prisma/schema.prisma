@@ -1,0 +1,582 @@
+// QuantAI v2 Prisma Schema (PostgreSQL / Neon)
+// AI provider & model routing lives exclusively in devlab-ai-studio.
+// Bulk historical OHLCV bars for backtesting are stored in Parquet/DuckDB.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ── Enums ────────────────────────────────────────────────────────────────────
+
+enum ThemePreference {
+  LIGHT
+  DARK
+}
+
+enum CurrencyCode {
+  INR
+  USD
+}
+
+enum InstrumentFocus {
+  EQUITY
+  FUTURES
+  OPTIONS_CHAIN
+}
+
+enum Exchange {
+  NSE
+  BSE
+}
+
+enum ConfigStatus {
+  DRAFT
+  ACTIVE
+  SUPERSEDED
+  ROLLED_BACK
+}
+
+enum DataFreshness {
+  LIVE
+  DELAYED
+  HISTORICAL
+  STALE
+  ESTIMATED
+  UNAVAILABLE
+}
+
+enum SourceType {
+  RSS_FEED
+  CORPORATE_ANNOUNCEMENT
+  REGULATORY_CIRCULAR
+  PUBLIC_RESEARCH
+  HISTORICAL_DATASET
+}
+
+enum SourcePermission {
+  ALLOWED
+  REVIEW_REQUIRED
+  RESTRICTED
+}
+
+enum ReliabilityTier {
+  OFFICIAL
+  TIER_1_MEDIA
+  RESEARCH
+  COMMUNITY
+}
+
+enum CrawlJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum CrawlStage {
+  DISCOVERED
+  FETCHING
+  EXTRACTING
+  VALIDATING
+  DEDUPLICATING
+  CORRELATING
+  INDEXED
+  SKIPPED
+  FAILED
+}
+
+enum TradeDirection {
+  LONG
+  SHORT
+  NEUTRAL
+}
+
+enum CallHorizon {
+  INTRADAY
+  SWING
+  POSITIONAL
+  LONG_TERM
+}
+
+enum PredictionStatus {
+  PUBLISHED
+  TRIGGERED
+  TARGET_HIT
+  STOP_HIT
+  EXPIRED
+  INVALIDATED
+}
+
+enum PredictionEventType {
+  PUBLISHED
+  TRIGGERED
+  PRICE_UPDATED
+  TARGET_HIT
+  STOP_HIT
+  EXPIRED
+  INVALIDATED
+  NOTE_ADDED
+}
+
+enum TradeOutcome {
+  OPEN
+  TARGET_HIT
+  STOP_HIT
+  GAP_STOP_HIT
+  TIME_EXIT
+  INVALIDATED
+}
+
+enum NewsCategory {
+  RESULTS
+  ORDERS
+  REGULATORY
+  SECTOR
+  MACRO
+  CORPORATE_ACTION
+  GENERAL
+}
+
+enum StrategyValidationStatus {
+  EXPERIMENTAL
+  BACKTESTED
+  WALK_FORWARD_VERIFIED
+  VALIDATED
+  ARCHIVED
+}
+
+enum BacktestStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum UniverseMode {
+  CURRENT_UNIVERSE_BIASED
+  POINT_IN_TIME
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+// ── Identity & Governance ────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(uuid())
+  portalSub String   @unique @map("portal_sub")
+  email     String   @unique
+  name      String?
+  role      String   @default("member")
+  tenantId  String?  @map("tenant_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  threads     AiResearchThread[]
+  preferences UserPreference?
+
+  @@map("users")
+}
+
+model UserPreference {
+  id              String          @id @default(uuid())
+  userId          String          @unique @map("user_id")
+  theme           ThemePreference @default(LIGHT)
+  currency        CurrencyCode    @default(INR)
+  defaultExchange   Exchange        @default(NSE) @map("default_exchange")
+  defaultHorizon    CallHorizon     @default(SWING) @map("default_horizon")
+  defaultInstrument InstrumentFocus @default(EQUITY) @map("default_instrument")
+  timezone          String          @default("Asia/Kolkata")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String   @map("actor_id")
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model ConfigVersion {
+  id              String       @id @default(uuid())
+  namespace       String
+  version         Int
+  status          ConfigStatus @default(DRAFT)
+  payloadJson     Json         @map("payload_json")
+  effectiveFrom   DateTime     @default(now()) @map("effective_from")
+  reason          String
+  createdBy       String       @map("created_by")
+  parentVersionId String?      @map("parent_version_id")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  predictions  Prediction[]
+  backtestRuns BacktestRun[]
+
+  @@unique([namespace, version])
+  @@index([namespace, status])
+  @@map("config_versions")
+}
+
+// ── Market Data, Freshness & News Resources ──────────────────────────────────
+
+model Instrument {
+  id       String   @id @default(uuid())
+  exchange Exchange
+  symbol   String
+  name     String
+  segment  String
+  sector   String?
+  lotSize  Int      @default(1) @map("lot_size")
+  tickSize Decimal  @default(0.05) @map("tick_size") @db.Decimal(12, 4)
+  isActive Boolean  @default(true) @map("is_active")
+
+  dataSnapshots DataSnapshot[]
+  optionChains  OptionChainSnapshot[]
+  predictions   Prediction[]
+
+  @@unique([exchange, symbol])
+  @@index([segment, isActive])
+  @@map("instruments")
+}
+
+model IntelligenceSource {
+  id             String           @id
+  name           String
+  url            String           @unique
+  type           SourceType
+  permission     SourcePermission @default(ALLOWED)
+  reliability    ReliabilityTier  @default(RESEARCH)
+  refreshMinutes Int              @default(30) @map("refresh_minutes")
+  enabled        Boolean          @default(true)
+  etag           String?
+  lastModified   String?          @map("last_modified")
+  notes          String?
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  health    SourceHealth?
+  items     CrawlJobItem[]
+  newsItems NewsItem[]
+
+  @@index([type, enabled])
+  @@map("intelligence_sources")
+}
+
+model SourceHealth {
+  sourceId       String        @id @map("source_id")
+  freshness      DataFreshness @default(UNAVAILABLE)
+  lastSuccessAt  DateTime?     @map("last_success_at")
+  lastErrorAt    DateTime?     @map("last_error_at")
+  lastErrorMsg   String?       @map("last_error_msg")
+  consecutiveErr Int           @default(0) @map("consecutive_err")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  source IntelligenceSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@map("source_health")
+}
+
+model CrawlJob {
+  id              String         @id @default(uuid())
+  status          CrawlJobStatus @default(QUEUED)
+  discoveredCount Int            @default(0) @map("discovered_count")
+  completedCount  Int            @default(0) @map("completed_count")
+  skippedCount    Int            @default(0) @map("skipped_count")
+  failedCount     Int            @default(0) @map("failed_count")
+  currentSource   String?        @map("current_source")
+  errorMessage    String?        @map("error_message")
+  startedAt       DateTime?      @map("started_at")
+  finishedAt      DateTime?      @map("finished_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+
+  items CrawlJobItem[]
+
+  @@index([status, createdAt])
+  @@map("crawl_jobs")
+}
+
+model CrawlJobItem {
+  id           String     @id @default(uuid())
+  jobId        String     @map("job_id")
+  sourceId     String     @map("source_id")
+  url          String
+  canonicalUrl String?    @map("canonical_url")
+  stage        CrawlStage @default(DISCOVERED)
+  itemPct      Int        @default(0) @map("item_pct")
+  httpStatus   Int?       @map("http_status")
+  errorMessage String?    @map("error_message")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  job    CrawlJob           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  source IntelligenceSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, stage])
+  @@map("crawl_job_items")
+}
+
+model DataSnapshot {
+  id           String        @id @default(uuid())
+  instrumentId String?       @map("instrument_id")
+  sourceId     String        @map("source_id")
+  freshness    DataFreshness
+  sourceTs     DateTime?     @map("source_ts")
+  providerTs   DateTime?     @map("provider_ts")
+  ingestedAt   DateTime      @default(now()) @map("ingested_at")
+  payloadJson  Json?         @map("payload_json")
+  storageUri   String?       @map("storage_uri")
+  checksum     String
+
+  instrument   Instrument?           @relation(fields: [instrumentId], references: [id])
+  optionChains OptionChainSnapshot[]
+  predictions  Prediction[]
+  events       PredictionEvent[]
+
+  @@index([sourceId, ingestedAt])
+  @@index([instrumentId, ingestedAt])
+  @@map("data_snapshots")
+}
+
+model OptionChainSnapshot {
+  id              String        @id @default(uuid())
+  instrumentId    String        @map("instrument_id")
+  dataSnapshotId  String        @map("data_snapshot_id")
+  expiry          DateTime
+  underlyingPrice Decimal       @map("underlying_price") @db.Decimal(18, 4)
+  pcrOi           Decimal?      @map("pcr_oi") @db.Decimal(10, 4)
+  pcrVol          Decimal?      @map("pcr_vol") @db.Decimal(10, 4)
+  maxPain         Decimal?      @map("max_pain") @db.Decimal(18, 4)
+  atmStraddle     Decimal?      @map("atm_straddle") @db.Decimal(18, 4)
+  expectedMovePct Decimal?      @map("expected_move_pct") @db.Decimal(10, 4)
+  freshness       DataFreshness
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  instrument   Instrument   @relation(fields: [instrumentId], references: [id])
+  dataSnapshot DataSnapshot @relation(fields: [dataSnapshotId], references: [id])
+
+  @@index([instrumentId, expiry, createdAt])
+  @@map("option_chain_snapshots")
+}
+
+model NewsItem {
+  id              String          @id @default(uuid())
+  sourceId        String?         @map("source_id")
+  canonicalUrl    String          @unique @map("canonical_url")
+  contentHash     String          @unique @map("content_hash")
+  title           String
+  source          String
+  reliabilityTier ReliabilityTier @default(TIER_1_MEDIA) @map("reliability_tier")
+  category        NewsCategory    @default(GENERAL)
+  publishedAt     DateTime        @map("published_at")
+  ingestedAt      DateTime        @default(now()) @map("ingested_at")
+  aiSummary       String?         @map("ai_summary")
+  relevanceScore  Float?          @map("relevance_score")
+  impactDirection String?         @map("impact_direction")
+  symbols         String[]
+  sectors         String[]
+
+  intelligenceSource IntelligenceSource?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  predictionLinks    PredictionResource[]
+
+  @@index([category, publishedAt])
+  @@index([ingestedAt])
+  @@map("news_items")
+}
+
+// ── Strategies & Backtesting ─────────────────────────────────────────────────
+
+model StrategyDefinition {
+  id          String      @id @default(uuid())
+  slug        String      @unique
+  name        String
+  horizon     CallHorizon
+  description String
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  versions StrategyVersion[]
+
+  @@map("strategy_definitions")
+}
+
+model StrategyVersion {
+  id               String                   @id @default(uuid())
+  strategyId       String                   @map("strategy_id")
+  version          String
+  paramsJson       Json                     @map("params_json")
+  codeHash         String                   @map("code_hash")
+  validationStatus StrategyValidationStatus @default(EXPERIMENTAL) @map("validation_status")
+  createdAt        DateTime                 @default(now()) @map("created_at")
+
+  strategy     StrategyDefinition @relation(fields: [strategyId], references: [id])
+  predictions  Prediction[]
+  backtestRuns BacktestRun[]
+
+  @@unique([strategyId, version])
+  @@map("strategy_versions")
+}
+
+model BacktestRun {
+  id                  String         @id @default(uuid())
+  strategyVersionId   String         @map("strategy_version_id")
+  configVersionId     String         @map("config_version_id")
+  universeMode        UniverseMode   @map("universe_mode")
+  costScheduleVersion String         @map("cost_schedule_version")
+  trainRange          String         @map("train_range")
+  oosRange            String         @map("oos_range")
+  metricsJson         Json?          @map("metrics_json")
+  status              BacktestStatus @default(QUEUED)
+  createdAt           DateTime       @default(now()) @map("created_at")
+
+  strategyVersion StrategyVersion @relation(fields: [strategyVersionId], references: [id])
+  configVersion   ConfigVersion   @relation(fields: [configVersionId], references: [id])
+
+  @@index([strategyVersionId, status])
+  @@map("backtest_runs")
+}
+
+// ── Immutable Predictions, Live Movement & Analytics ─────────────────────────
+
+model Prediction {
+  id                     String           @id @default(uuid())
+  instrumentId           String           @map("instrument_id")
+  direction              TradeDirection
+  horizon                CallHorizon
+  status                 PredictionStatus @default(PUBLISHED)
+  strategyVersionId      String           @map("strategy_version_id")
+  configVersionId        String           @map("config_version_id")
+  dataSnapshotId         String           @map("data_snapshot_id")
+  aiProfileRef           String?          @map("ai_profile_ref")
+
+  // Immutable publication plan
+  entryCondition         String           @map("entry_condition")
+  suggestedEntry         Decimal          @map("suggested_entry") @db.Decimal(18, 4)
+  stopLoss               Decimal          @map("stop_loss") @db.Decimal(18, 4)
+  targetsJson            Json             @map("targets_json")
+  riskReward             Decimal          @map("risk_reward") @db.Decimal(10, 4)
+  invalidationConditions String           @map("invalidation_conditions")
+  reasoning              String
+  confidenceMethodology  String           @map("confidence_methodology")
+  publishedAt            DateTime         @default(now()) @map("published_at")
+
+  // Live movement tracking (updated by tracker; publication fields above never change)
+  currentPrice           Decimal?         @map("current_price") @db.Decimal(18, 4)
+  moveFromEntryPct       Decimal?         @map("move_from_entry_pct") @db.Decimal(10, 4)
+  maxFavorablePct        Decimal?         @map("max_favorable_pct") @db.Decimal(10, 4)
+  maxAdversePct          Decimal?         @map("max_adverse_pct") @db.Decimal(10, 4)
+  lastTrackedAt          DateTime?        @map("last_tracked_at")
+
+  instrument      Instrument           @relation(fields: [instrumentId], references: [id])
+  strategyVersion StrategyVersion      @relation(fields: [strategyVersionId], references: [id])
+  configVersion   ConfigVersion        @relation(fields: [configVersionId], references: [id])
+  dataSnapshot    DataSnapshot         @relation(fields: [dataSnapshotId], references: [id])
+  events          PredictionEvent[]
+  resources       PredictionResource[]
+  simulatedTrade  SimulatedTrade?
+
+  @@index([status, horizon, publishedAt])
+  @@index([instrumentId, publishedAt])
+  @@map("predictions")
+}
+
+model PredictionResource {
+  id           String   @id @default(uuid())
+  predictionId String   @map("prediction_id")
+  newsItemId   String   @map("news_item_id")
+  note         String?
+  linkedAt     DateTime @default(now()) @map("linked_at")
+
+  prediction Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+  newsItem   NewsItem   @relation(fields: [newsItemId], references: [id])
+
+  @@unique([predictionId, newsItemId])
+  @@map("prediction_resources")
+}
+
+model PredictionEvent {
+  id             String              @id @default(uuid())
+  predictionId   String              @map("prediction_id")
+  eventType      PredictionEventType @map("event_type")
+  eventAt        DateTime            @default(now()) @map("event_at")
+  price          Decimal?            @db.Decimal(18, 4)
+  payloadJson    Json?               @map("payload_json")
+  dataSnapshotId String?             @map("data_snapshot_id")
+
+  prediction   Prediction    @relation(fields: [predictionId], references: [id])
+  dataSnapshot DataSnapshot? @relation(fields: [dataSnapshotId], references: [id])
+
+  @@index([predictionId, eventAt])
+  @@map("prediction_events")
+}
+
+model SimulatedTrade {
+  id             String       @id @default(uuid())
+  predictionId   String       @unique @map("prediction_id")
+  entryPrice     Decimal      @map("entry_price") @db.Decimal(18, 4)
+  exitPrice      Decimal?     @map("exit_price") @db.Decimal(18, 4)
+  outcome        TradeOutcome @default(OPEN)
+  grossPnlPct    Decimal?     @map("gross_pnl_pct") @db.Decimal(10, 4)
+  netPnlPct      Decimal?     @map("net_pnl_pct") @db.Decimal(10, 4)
+  netR           Decimal?     @map("net_r") @db.Decimal(10, 4)
+  holdingMinutes Int?         @map("holding_minutes")
+  costJson       Json?        @map("cost_json")
+  closedAt       DateTime?    @map("closed_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  prediction Prediction @relation(fields: [predictionId], references: [id])
+
+  @@index([outcome, closedAt])
+  @@map("simulated_trades")
+}
+
+// ── AI Research Assistant (References AI Studio Run IDs) ─────────────────────
+
+model AiResearchThread {
+  id                   String   @id @default(uuid())
+  userId               String   @map("user_id")
+  title                String
+  studioConversationId String?  @map("studio_conversation_id")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  user     User                @relation(fields: [userId], references: [id])
+  messages AiResearchMessage[]
+
+  @@index([userId, updatedAt])
+  @@map("ai_research_threads")
+}
+
+model AiResearchMessage {
+  id               String   @id @default(uuid())
+  threadId         String   @map("thread_id")
+  role             ChatRole
+  content          String
+  studioRunId      String?  @map("studio_run_id")
+  citedSnapshotIds String[] @map("cited_snapshot_ids")
+  citedNewsIds     String[] @map("cited_news_ids")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  thread AiResearchThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@map("ai_research_messages")
+}

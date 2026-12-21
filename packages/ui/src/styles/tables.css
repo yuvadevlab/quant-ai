@@ -1,0 +1,92 @@
+@layer dl-components {
+  .qa-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+
+  .qa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .qa-table th {
+    text-align: left;
+    padding: 0.6rem 0.62rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    border-bottom: 1px solid var(--border);
+    background: var(--muted);
+  }
+
+  .qa-table td {
+    padding: 0.6rem 0.62rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    color: var(--foreground);
+  }
+
+  .qa-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .qa-table-empty {
+    padding: 2.25rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  }
+
+  .qa-table-empty-title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .qa-table-empty-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted-foreground);
+    max-width: 56ch;
+    line-height: 1.5;
+  }
+
+  .qa-table-empty .qa-badge {
+    align-self: center;
+    margin-top: 0.25rem;
+  }
+
+  .qa-table-row-clickable {
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  .qa-table-row-clickable:hover {
+    background: var(--accent);
+  }
+
+  .qa-textarea {
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: calc(var(--radius) - 0.125rem);
+    border: 1px solid var(--input, var(--border));
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+}

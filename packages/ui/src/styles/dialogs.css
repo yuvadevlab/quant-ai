@@ -1,0 +1,67 @@
+@layer dl-components {
+  .qa-page-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-info-btn {
+    white-space: nowrap;
+  }
+
+  .qa-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .qa-guide-item {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 0.125rem);
+    padding: 0.85rem 1rem;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .qa-guide-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-guide-term {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 620;
+    color: var(--foreground);
+  }
+
+  .qa-guide-tag {
+    font-size: 0.7rem;
+    font-weight: 550;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .qa-guide-text {
+    margin: 0;
+    font-size: 0.81rem;
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+
+  .qa-guide-example {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+    line-height: 1.45;
+  }
+}
