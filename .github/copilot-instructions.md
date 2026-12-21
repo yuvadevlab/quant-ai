@@ -1,7 +1,7 @@
 # QuantAI — GitHub Copilot & VS Code Agent Instructions
 
 **Author:** `yuva.devlab@gmail.com`  
-**Master Standards:** [AGENTS.md](../AGENTS.md) | [docs/INDEX.md](../docs/INDEX.md)
+**Master Standards:** [AGENTS.md](../AGENTS.md)
 
 ---
 

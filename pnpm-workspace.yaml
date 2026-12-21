@@ -2,12 +2,6 @@ packages:
   - "apps/*"
   - "packages/*"
 
-overrides:
-  "@yuva-devlab/tokens": "link:../devlab-shared/packages/tokens"
-  "@yuva-devlab/ui": "link:../devlab-shared/packages/ui"
-  "@yuva-devlab/auth-client": "link:../devlab-shared/packages/auth-client"
-  "@yuva-devlab/agent-ui": "link:../devlab-shared/packages/agent-ui"
-
 allowBuilds:
   "@prisma/client": true
   "@prisma/engines": true
