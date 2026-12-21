@@ -10,3 +10,7 @@ allowBuilds:
   "@prisma/engines": true
   prisma: true
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - "@yuva-devlab/agent-ui@4.0.0"
+  - "@yuva-devlab/tokens@2.4.0"
