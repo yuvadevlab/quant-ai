@@ -52,9 +52,7 @@ interface PredictionItem {
 }
 
 function getApiBase(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-  ).replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 }
 
 function formatPrice(value: number | null): string {
@@ -230,8 +228,7 @@ export function PredictionsPage() {
                   <TableCell>
                     <QuantBadge
                       variant={
-                        row.status === "TARGET_HIT" ||
-                        row.status === "TRIGGERED"
+                        row.status === "TARGET_HIT" || row.status === "TRIGGERED"
                           ? QuantBadgeVariant.ACCENT
                           : QuantBadgeVariant.DEFAULT
                       }

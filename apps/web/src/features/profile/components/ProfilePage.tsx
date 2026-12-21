@@ -79,12 +79,9 @@ export function ProfilePage() {
       const parsed = JSON.parse(raw) as Partial<StoredPreferences>;
       setPrefs({
         currency: parsed.currency ?? DEFAULT_PREFERENCES.currency,
-        defaultExchange:
-          parsed.defaultExchange ?? DEFAULT_PREFERENCES.defaultExchange,
-        defaultHorizon:
-          parsed.defaultHorizon ?? DEFAULT_PREFERENCES.defaultHorizon,
-        defaultInstrument:
-          parsed.defaultInstrument ?? DEFAULT_PREFERENCES.defaultInstrument,
+        defaultExchange: parsed.defaultExchange ?? DEFAULT_PREFERENCES.defaultExchange,
+        defaultHorizon: parsed.defaultHorizon ?? DEFAULT_PREFERENCES.defaultHorizon,
+        defaultInstrument: parsed.defaultInstrument ?? DEFAULT_PREFERENCES.defaultInstrument,
       });
     } catch {
       // Fall back to defaults on malformed local storage
@@ -94,9 +91,10 @@ export function ProfilePage() {
   const handleSavePreferences = async () => {
     window.localStorage.setItem(StorageKey.PREFERENCES, JSON.stringify(prefs));
     if (token) {
-      const apiBase = (
-        process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-      ).replace(/\/+$/, "");
+      const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+        /\/+$/,
+        "",
+      );
       try {
         await fetch(`${apiBase}${ApiRoute.PROFILE_PREFERENCES}`, {
           method: "PATCH",
@@ -150,9 +148,7 @@ export function ProfilePage() {
                 ) : null}
               </div>
             </div>
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {copy.signedInBadge}
-            </QuantBadge>
+            <QuantBadge variant={QuantBadgeVariant.ACCENT}>{copy.signedInBadge}</QuantBadge>
           </div>
 
           <div className="qa-row-actions">
@@ -308,9 +304,7 @@ export function ProfilePage() {
           </div>
 
           <div className="qa-row-actions">
-            <QuantButton onClick={handleSavePreferences}>
-              {copy.saveLabel}
-            </QuantButton>
+            <QuantButton onClick={handleSavePreferences}>{copy.saveLabel}</QuantButton>
             {savedNotice ? (
               <Text variant="body-sm" color="muted">
                 {copy.savedMessage}

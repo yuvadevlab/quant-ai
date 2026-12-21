@@ -32,9 +32,10 @@ export function AssistantChatPage() {
   const status = useLiveStatus();
 
   const transport = useMemo<AgentChatTransportConfig>(() => {
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     return {
       streamUrl: `${apiBase}${ApiRoute.ASSISTANT_CHAT}`,
@@ -72,11 +73,7 @@ export function AssistantChatPage() {
       {noticeText ? (
         <QuantNotice
           message={noticeText}
-          trailing={
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {badgeLabel}
-            </QuantBadge>
-          }
+          trailing={<QuantBadge variant={QuantBadgeVariant.ACCENT}>{badgeLabel}</QuantBadge>}
         />
       ) : null}
 

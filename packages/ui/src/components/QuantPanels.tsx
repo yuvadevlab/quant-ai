@@ -12,11 +12,7 @@ export interface QuantEmptyStateProps {
   action?: ReactNode;
 }
 
-export function QuantEmptyState({
-  title,
-  description,
-  action,
-}: QuantEmptyStateProps) {
+export function QuantEmptyState({ title, description, action }: QuantEmptyStateProps) {
   return (
     <Card className="qa-empty">
       <div className="qa-empty-copy">
@@ -45,12 +41,5 @@ export function QuantCodeBlock({
   filename,
   copyable = true,
 }: QuantCodeBlockProps) {
-  return (
-    <CodeBlock
-      code={content}
-      language={language}
-      filename={filename}
-      copyable={copyable}
-    />
-  );
+  return <CodeBlock code={content} language={language} filename={filename} copyable={copyable} />;
 }

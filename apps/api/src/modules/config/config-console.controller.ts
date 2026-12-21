@@ -5,10 +5,7 @@
 
 import { Body, Controller, Get, Param, Post, UsePipes } from "@nestjs/common";
 import { ConfigNamespace } from "@quant-ai/shared-types";
-import {
-  createConfigVersionSchema,
-  type CreateConfigVersionInput,
-} from "@quant-ai/validation";
+import { createConfigVersionSchema, type CreateConfigVersionInput } from "@quant-ai/validation";
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { ConfigConsoleService } from "./config-console.service";
 

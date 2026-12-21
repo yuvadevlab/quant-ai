@@ -160,9 +160,7 @@ export class SourcesRepository {
     const prev = this.getHealth(sourceId);
     this.health.set(sourceId, {
       ...prev,
-      freshness: prev.lastSuccessAt
-        ? DataFreshness.STALE
-        : DataFreshness.UNAVAILABLE,
+      freshness: prev.lastSuccessAt ? DataFreshness.STALE : DataFreshness.UNAVAILABLE,
       lastErrorAt: new Date().toISOString(),
       lastErrorMsg: message,
       consecutiveErrors: prev.consecutiveErrors + 1,
@@ -170,10 +168,7 @@ export class SourcesRepository {
   }
 
   upsertItem(item: StoredNewsItem): boolean {
-    if (
-      this.itemsByHash.has(item.contentHash) ||
-      this.seenUrls.has(item.canonicalUrl)
-    ) {
+    if (this.itemsByHash.has(item.contentHash) || this.seenUrls.has(item.canonicalUrl)) {
       return false;
     }
     this.itemsByHash.set(item.contentHash, item);

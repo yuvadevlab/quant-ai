@@ -46,9 +46,10 @@ export class AuthService {
     }
     try {
       const base64 = payloadSegment.replace(/-/g, "+").replace(/_/g, "/");
-      const payload = JSON.parse(
-        Buffer.from(base64, "base64").toString("utf8"),
-      ) as Record<string, unknown>;
+      const payload = JSON.parse(Buffer.from(base64, "base64").toString("utf8")) as Record<
+        string,
+        unknown
+      >;
       if (typeof payload.email !== "string") {
         return { authenticated: false, user: null };
       }
@@ -57,10 +58,7 @@ export class AuthService {
         user: {
           id: String(payload.sub ?? payload.id ?? ""),
           email: payload.email,
-          name:
-            typeof payload.name === "string"
-              ? payload.name
-              : payload.email.split("@")[0],
+          name: typeof payload.name === "string" ? payload.name : payload.email.split("@")[0],
           role: typeof payload.role === "string" ? payload.role : undefined,
         },
       };

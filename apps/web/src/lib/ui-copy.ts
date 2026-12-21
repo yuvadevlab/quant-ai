@@ -42,8 +42,7 @@ export const UI_COPY = {
   },
   liveAnalysis: {
     title: "Live Analysis",
-    subtitle:
-      "Market pulse and real-time data freshness in one calm workspace.",
+    subtitle: "Market pulse and real-time data freshness in one calm workspace.",
     indicesHeading: "Benchmark Indices",
     freshnessLabel: "Data Status",
     providerNotice:
@@ -111,7 +110,8 @@ export const UI_COPY = {
     backToPredictions: "Back to Predictions",
     detailLoading: "Loading prediction details...",
     detailNotFound: "Prediction not found.",
-    clickRowHint: "Select any call to open its full analysis, levels, and linked evidence resources.",
+    clickRowHint:
+      "Select any call to open its full analysis, levels, and linked evidence resources.",
     detail: {
       entryLabel: "Suggested Entry",
       currentLabel: "Current Price",
@@ -132,8 +132,7 @@ export const UI_COPY = {
         "Enter the exact option premium shown on your market terminal to replace the Black-76 estimate or track live movement.",
       inputLabel: "Exact Option LTP (₹)",
       inputPlaceholder: "e.g. 85.45",
-      setAsEntryLabel:
-        "Use as suggested entry and recalculate SL (-25%) and targets (+50% / +80%)",
+      setAsEntryLabel: "Use as suggested entry and recalculate SL (-25%) and targets (+50% / +80%)",
       submitLabel: "Save Exact LTP",
       savingLabel: "Saving...",
       savedMessage: "Exact LTP saved and levels updated.",
@@ -206,14 +205,7 @@ export const UI_COPY = {
       statCompleted: "Completed:",
       statSkipped: "Skipped:",
       statFailed: "Failed:",
-      headers: [
-        "Source",
-        "Type",
-        "Permission",
-        "Reliability",
-        "Schedule",
-        "Health",
-      ],
+      headers: ["Source", "Type", "Permission", "Reliability", "Schedule", "Health"],
       errorLoad: "Unable to load intelligence sources.",
       errorCrawl: "Unable to queue crawl job.",
     },
@@ -221,8 +213,7 @@ export const UI_COPY = {
   modules: {
     options: {
       title: "Options Lab",
-      subtitle:
-        "Black-76 option pricing, implied volatility solver, and Greeks calculator.",
+      subtitle: "Black-76 option pricing, implied volatility solver, and Greeks calculator.",
       emptyTitle: "Option Chain Unavailable",
       emptyDescription:
         "No permitted real-time option-chain feed is currently active. Use the Black-76 calculator above for deterministic theoretical pricing and Greeks.",
@@ -246,8 +237,7 @@ export const UI_COPY = {
         metricGamma: "Gamma",
         metricTheta: "Theta (per day)",
         metricVega: "Vega (per 1% IV)",
-        errorInvalid:
-          "Enter positive numeric values for forward, strike, and days to expiry.",
+        errorInvalid: "Enter positive numeric values for forward, strike, and days to expiry.",
         errorMissingVol: "Provide either Implied Volatility or Market Price.",
         errorRequest: "Unable to reach QuantAI API or quant-engine.",
       },
@@ -278,16 +268,7 @@ export const UI_COPY = {
         metricTotalR: "Total R",
         metricMaxDd: "Max Drawdown (R)",
         metricPf: "Profit Factor",
-        tableHeaders: [
-          "Entry TS",
-          "Exit TS",
-          "Side",
-          "Entry",
-          "Exit",
-          "Outcome",
-          "Net R",
-          "Bars",
-        ],
+        tableHeaders: ["Entry TS", "Exit TS", "Side", "Entry", "Exit", "Outcome", "Net R", "Bars"],
         errorInvalidJson: "Invalid JSON payload for bars/signals.",
         errorRequest: "Unable to reach QuantAI API or quant-engine.",
         emptyMetric: "—",
@@ -314,8 +295,7 @@ export const UI_COPY = {
   },
   profile: {
     title: "Profile & Preferences",
-    subtitle:
-      "Manage your account, appearance theme, and default market research preferences.",
+    subtitle: "Manage your account, appearance theme, and default market research preferences.",
     accountHeading: "Account",
     signedInBadge: "Signed In",
     signOutLabel: "Sign out",

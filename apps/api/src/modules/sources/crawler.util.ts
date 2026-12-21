@@ -82,9 +82,7 @@ function decodeXmlEntities(text: string): string {
 }
 
 function extractTag(block: string, tag: string): string | null {
-  const match = block.match(
-    new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i"),
-  );
+  const match = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i"));
   return match?.[1] ? decodeXmlEntities(match[1]) : null;
 }
 
@@ -176,9 +174,7 @@ export function parseRssOrAtomItems(xml: string): ExtractedFeedItem[] {
 
     const canonicalUrl = canonicalizeUrl(link);
     const parsedDate = pubDate ? Date.parse(pubDate) : NaN;
-    const { symbols, sectors } = correlateSymbolsAndSectors(
-      `${title} ${summary ?? ""}`,
-    );
+    const { symbols, sectors } = correlateSymbolsAndSectors(`${title} ${summary ?? ""}`);
 
     items.push({
       title,
@@ -186,9 +182,7 @@ export function parseRssOrAtomItems(xml: string): ExtractedFeedItem[] {
       canonicalUrl,
       contentHash: computeContentHash(title, canonicalUrl),
       summary,
-      publishedAt: Number.isFinite(parsedDate)
-        ? new Date(parsedDate).toISOString()
-        : null,
+      publishedAt: Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString() : null,
       symbols,
       sectors,
     });
@@ -203,15 +197,12 @@ export function parseRssOrAtomItems(xml: string): ExtractedFeedItem[] {
     const title = extractTag(block, "title");
     const link = extractAtomLink(block);
     const summary = extractTag(block, "summary") ?? extractTag(block, "content");
-    const pubDate =
-      extractTag(block, "published") ?? extractTag(block, "updated");
+    const pubDate = extractTag(block, "published") ?? extractTag(block, "updated");
     if (!title || !link || !isSafeExternalHttpsUrl(link)) continue;
 
     const canonicalUrl = canonicalizeUrl(link);
     const parsedDate = pubDate ? Date.parse(pubDate) : NaN;
-    const { symbols, sectors } = correlateSymbolsAndSectors(
-      `${title} ${summary ?? ""}`,
-    );
+    const { symbols, sectors } = correlateSymbolsAndSectors(`${title} ${summary ?? ""}`);
 
     items.push({
       title,
@@ -219,9 +210,7 @@ export function parseRssOrAtomItems(xml: string): ExtractedFeedItem[] {
       canonicalUrl,
       contentHash: computeContentHash(title, canonicalUrl),
       summary,
-      publishedAt: Number.isFinite(parsedDate)
-        ? new Date(parsedDate).toISOString()
-        : null,
+      publishedAt: Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString() : null,
       symbols,
       sectors,
     });

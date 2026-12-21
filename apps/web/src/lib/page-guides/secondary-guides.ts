@@ -7,8 +7,7 @@ import type { PageGuideContent } from "./types";
 
 export const ASSISTANT_GUIDE: PageGuideContent = {
   title: "Using the AI Research Assistant",
-  description:
-    "How to ask grounded research questions while keeping every number deterministic.",
+  description: "How to ask grounded research questions while keeping every number deterministic.",
   items: [
     {
       term: "What to Ask",
@@ -16,7 +15,7 @@ export const ASSISTANT_GUIDE: PageGuideContent = {
       explanation:
         "Once connected, ask the assistant to summarize recent announcements, explain why a call hit stop-loss or target, compare strategy drawdowns, or walk through option Greeks for a strike.",
       example:
-        "\"Summarize today's corporate filings affecting NIFTY BANK and explain current data freshness.\"",
+        '"Summarize today\'s corporate filings affecting NIFTY BANK and explain current data freshness."',
     },
     {
       term: "DevLab AI Studio Gateway",

@@ -140,8 +140,7 @@ export const OPTIONS_GUIDE: PageGuideContent = {
     {
       term: "CE (Call) & PE (Put)",
       tag: "Option Side",
-      explanation:
-        "Calls gain value when price goes UP; Puts gain value when price goes DOWN.",
+      explanation: "Calls gain value when price goes UP; Puts gain value when price goes DOWN.",
     },
     {
       term: "Implied Volatility (IV %)",

@@ -23,13 +23,11 @@ export interface EngineGreeksPayload {
 
 @Injectable()
 export class OptionsRepository {
-  async computeGreeks(
-    payload: EngineGreeksPayload,
-    authorization?: string,
-  ): Promise<unknown> {
-    const engineUrl = (
-      process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
-    ).replace(/\/+$/, "");
+  async computeGreeks(payload: EngineGreeksPayload, authorization?: string): Promise<unknown> {
+    const engineUrl = (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(
+      /\/+$/,
+      "",
+    );
 
     let res: Response;
     try {
@@ -44,9 +42,7 @@ export class OptionsRepository {
     }
 
     if (!res.ok) {
-      throw new BadGatewayException(
-        `Quant compute engine returned HTTP ${res.status}`,
-      );
+      throw new BadGatewayException(`Quant compute engine returned HTTP ${res.status}`);
     }
 
     return res.json();

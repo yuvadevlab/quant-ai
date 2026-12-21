@@ -18,10 +18,7 @@ export function PageGuideButton({ guide }: PageGuideButtonProps) {
 
   return (
     <>
-      <QuantInfoButton
-        label={GUIDE_CHROME_COPY.buttonLabel}
-        onClick={() => setOpen(true)}
-      />
+      <QuantInfoButton label={GUIDE_CHROME_COPY.buttonLabel} onClick={() => setOpen(true)} />
       <QuantInfoDialog
         open={open}
         onClose={() => setOpen(false)}

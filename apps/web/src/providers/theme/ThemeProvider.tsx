@@ -34,8 +34,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(StorageKey.THEME);
-    const initial =
-      saved === ThemeMode.DARK ? ThemeMode.DARK : ThemeMode.LIGHT;
+    const initial = saved === ThemeMode.DARK ? ThemeMode.DARK : ThemeMode.LIGHT;
     setModeState(initial);
     document.documentElement.setAttribute("data-brand", "quantai");
     document.documentElement.setAttribute("data-theme", `quantai-${initial}`);
@@ -61,9 +60,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [mode, setMode, toggleMode],
   );
 
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): ThemeContextValue {

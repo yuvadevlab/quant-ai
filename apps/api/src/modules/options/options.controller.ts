@@ -4,10 +4,7 @@
  */
 
 import { Body, Controller, Headers, Post, UsePipes } from "@nestjs/common";
-import {
-  optionGreeksRequestSchema,
-  type OptionGreeksRequestInput,
-} from "@quant-ai/validation";
+import { optionGreeksRequestSchema, type OptionGreeksRequestInput } from "@quant-ai/validation";
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { OptionsService } from "./options.service";
 

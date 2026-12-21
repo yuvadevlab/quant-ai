@@ -15,39 +15,22 @@ export interface QuantCardProps {
   children?: ReactNode;
 }
 
-export function QuantCard({
-  label,
-  value,
-  meta,
-  hint,
-  badge,
-  children,
-}: QuantCardProps) {
+export function QuantCard({ label, value, meta, hint, badge, children }: QuantCardProps) {
   return (
     <Card className="qa-card">
       {badge !== undefined ? (
         <div className="qa-card-head">
           <div className="qa-card-titles">
-            {label !== undefined ? (
-              <span className="qa-card-label">{label}</span>
-            ) : null}
-            {meta !== undefined ? (
-              <span className="qa-card-meta">{meta}</span>
-            ) : null}
+            {label !== undefined ? <span className="qa-card-label">{label}</span> : null}
+            {meta !== undefined ? <span className="qa-card-meta">{meta}</span> : null}
           </div>
           {badge}
         </div>
       ) : (
         <>
-          {label !== undefined ? (
-            <span className="qa-card-label">{label}</span>
-          ) : null}
-          {value !== undefined ? (
-            <span className="qa-card-value">{value}</span>
-          ) : null}
-          {meta !== undefined ? (
-            <span className="qa-card-meta">{meta}</span>
-          ) : null}
+          {label !== undefined ? <span className="qa-card-label">{label}</span> : null}
+          {value !== undefined ? <span className="qa-card-value">{value}</span> : null}
+          {meta !== undefined ? <span className="qa-card-meta">{meta}</span> : null}
         </>
       )}
       {hint !== undefined ? <span className="qa-hint">{hint}</span> : null}

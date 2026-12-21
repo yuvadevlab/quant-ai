@@ -6,11 +6,7 @@
  */
 
 import { useEffect } from "react";
-import {
-  ApiRoute,
-  DEFAULT_SERVICE_URLS,
-  type RealtimeEventType,
-} from "@quant-ai/shared-types";
+import { ApiRoute, DEFAULT_SERVICE_URLS, type RealtimeEventType } from "@quant-ai/shared-types";
 
 export interface RealtimeMessageEnvelope<TPayload = Record<string, unknown>> {
   readonly type: RealtimeEventType;
@@ -23,16 +19,15 @@ export function useRealtimeEvent<TPayload = Record<string, unknown>>(
   handler: (payload?: TPayload) => void,
 ): void {
   useEffect(() => {
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     const source = new EventSource(`${apiBase}${ApiRoute.EVENTS_STREAM}`);
     const listener = (event: MessageEvent<string>) => {
       try {
-        const parsed = JSON.parse(
-          event.data,
-        ) as RealtimeMessageEnvelope<TPayload>;
+        const parsed = JSON.parse(event.data) as RealtimeMessageEnvelope<TPayload>;
         handler(parsed.payload);
       } catch {
         handler(undefined);

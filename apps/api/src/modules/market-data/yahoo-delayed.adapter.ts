@@ -28,9 +28,10 @@ interface DelayedEngineQuote {
 @Injectable()
 export class YahooDelayedAdapter {
   async fetchIndexSnapshots(): Promise<readonly IndexSnapshot[]> {
-    const engineUrl = (
-      process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
-    ).replace(/\/+$/, "");
+    const engineUrl = (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(
+      /\/+$/,
+      "",
+    );
 
     const res = await fetch(`${engineUrl}${DELAYED_ENDPOINT_PATH}`, {
       signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.MARKET_DATA_MS),

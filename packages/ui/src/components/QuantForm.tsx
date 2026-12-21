@@ -52,13 +52,7 @@ export interface QuantSelectProps {
   placeholder?: string;
 }
 
-export function QuantSelect({
-  id,
-  value,
-  onValueChange,
-  options,
-  placeholder,
-}: QuantSelectProps) {
+export function QuantSelect({ id, value, onValueChange, options, placeholder }: QuantSelectProps) {
   return (
     <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger id={id} className="qa-select">
@@ -79,14 +73,6 @@ export function QuantTextarea(props: ComponentProps<typeof Textarea>) {
   return <Textarea className="qa-textarea" {...props} />;
 }
 
-export function QuantButton({
-  className,
-  ...props
-}: ComponentProps<typeof Button>) {
-  return (
-    <Button
-      className={className ? `qa-btn ${className}` : "qa-btn"}
-      {...props}
-    />
-  );
+export function QuantButton({ className, ...props }: ComponentProps<typeof Button>) {
+  return <Button className={className ? `qa-btn ${className}` : "qa-btn"} {...props} />;
 }

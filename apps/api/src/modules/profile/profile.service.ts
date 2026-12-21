@@ -5,10 +5,7 @@
 
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { AuthService } from "../auth/auth.service";
-import {
-  ProfileRepository,
-  type ProfilePreferencesPayload,
-} from "./profile.repository";
+import { ProfileRepository, type ProfilePreferencesPayload } from "./profile.repository";
 
 @Injectable()
 export class ProfileService {
@@ -31,10 +28,7 @@ export class ProfileService {
     return this.repository.getPreferences(user.id);
   }
 
-  async updatePreferences(
-    authorization: string | undefined,
-    payload: ProfilePreferencesPayload,
-  ) {
+  async updatePreferences(authorization: string | undefined, payload: ProfilePreferencesPayload) {
     const claims = this.authService.decodeBearerClaims(authorization);
     if (!claims.authenticated || !claims.user) {
       throw new UnauthorizedException("Valid Portal Bearer token required");

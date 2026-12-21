@@ -58,9 +58,7 @@ export function OptionsGreeksCalculator() {
     const parsedDays = Number(daysToExpiry);
     const parsedRate = Number(riskFreeRatePct) / 100;
     const parsedSigma = sigmaPct.trim() ? Number(sigmaPct) / 100 : undefined;
-    const parsedMarketPrice = marketPrice.trim()
-      ? Number(marketPrice)
-      : undefined;
+    const parsedMarketPrice = marketPrice.trim() ? Number(marketPrice) : undefined;
 
     if (
       !Number.isFinite(parsedForward) ||
@@ -79,9 +77,10 @@ export function OptionsGreeksCalculator() {
       return;
     }
 
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     setLoading(true);
     try {
@@ -209,30 +208,12 @@ export function OptionsGreeksCalculator() {
         <section className="qa-stack">
           <h2 className="qa-section-title">{copy.resultsHeading}</h2>
           <QuantCardGrid>
-            <QuantCard
-              label={copy.metricPrice}
-              value={result.price.toFixed(2)}
-            />
-            <QuantCard
-              label={copy.metricIv}
-              value={`${(result.iv * 100).toFixed(2)}%`}
-            />
-            <QuantCard
-              label={copy.metricDelta}
-              value={result.delta.toFixed(4)}
-            />
-            <QuantCard
-              label={copy.metricGamma}
-              value={result.gamma.toFixed(6)}
-            />
-            <QuantCard
-              label={copy.metricTheta}
-              value={result.theta.toFixed(4)}
-            />
-            <QuantCard
-              label={copy.metricVega}
-              value={result.vega.toFixed(4)}
-            />
+            <QuantCard label={copy.metricPrice} value={result.price.toFixed(2)} />
+            <QuantCard label={copy.metricIv} value={`${(result.iv * 100).toFixed(2)}%`} />
+            <QuantCard label={copy.metricDelta} value={result.delta.toFixed(4)} />
+            <QuantCard label={copy.metricGamma} value={result.gamma.toFixed(6)} />
+            <QuantCard label={copy.metricTheta} value={result.theta.toFixed(4)} />
+            <QuantCard label={copy.metricVega} value={result.vega.toFixed(4)} />
           </QuantCardGrid>
         </section>
       ) : null}

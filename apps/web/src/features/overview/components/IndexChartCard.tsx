@@ -12,13 +12,7 @@ import {
   DataFreshness,
   QuantBadgeVariant,
 } from "@quant-ai/shared-types";
-import {
-  QuantBadge,
-  QuantButton,
-  QuantCard,
-  QuantSelect,
-  Text,
-} from "@quant-ai/ui";
+import { QuantBadge, QuantButton, QuantCard, QuantSelect, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 interface HistoryPoint {
@@ -70,18 +64,17 @@ export function IndexChartCard() {
   const [loading, setLoading] = useState<boolean>(true);
   const [points, setPoints] = useState<readonly HistoryPoint[]>([]);
   const [summary, setSummary] = useState<IndexSummaryStats | null>(null);
-  const [freshness, setFreshness] = useState<DataFreshness>(
-    DataFreshness.UNAVAILABLE,
-  );
+  const [freshness, setFreshness] = useState<DataFreshness>(DataFreshness.UNAVAILABLE);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setHoverIndex(null);
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     const params = new URLSearchParams({ symbol, range });
     if (interval) {
@@ -183,10 +176,8 @@ export function IndexChartCard() {
 
   const activeModeLabel = interval ? `${range} · ${interval}` : range;
   const gradientId = `grad-${symbol}-${range}-${interval ?? "auto"}`;
-  const strokeColor =
-    geometry && geometry.returnPct >= 0 ? "#16a34a" : "#dc2626";
-  const hovered =
-    geometry && hoverIndex !== null ? geometry.coords[hoverIndex] ?? null : null;
+  const strokeColor = geometry && geometry.returnPct >= 0 ? "#16a34a" : "#dc2626";
+  const hovered = geometry && hoverIndex !== null ? (geometry.coords[hoverIndex] ?? null) : null;
 
   function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
     if (!geometry || geometry.coords.length < 2) return;
@@ -225,12 +216,10 @@ export function IndexChartCard() {
             <div className="qa-chart-meta">
               <div className="qa-row-actions">
                 <span>
-                  {copy.chartHighLabel}{" "}
-                  <strong>{formatNum(geometry.max)}</strong>
+                  {copy.chartHighLabel} <strong>{formatNum(geometry.max)}</strong>
                 </span>
                 <span>
-                  {copy.chartLowLabel}{" "}
-                  <strong>{formatNum(geometry.min)}</strong>
+                  {copy.chartLowLabel} <strong>{formatNum(geometry.min)}</strong>
                 </span>
                 <span>
                   {geometry.startDate} → {geometry.endDate}
@@ -240,9 +229,7 @@ export function IndexChartCard() {
                 <div className="qa-chart-interval-select">
                   <QuantSelect
                     value={interval ?? "auto"}
-                    onValueChange={(value) =>
-                      setInterval(value === "auto" ? null : value)
-                    }
+                    onValueChange={(value) => setInterval(value === "auto" ? null : value)}
                     options={[
                       { value: "auto", label: copy.chartIntervalAuto },
                       ...copy.chartIntervals.map((item) => ({
@@ -280,15 +267,10 @@ export function IndexChartCard() {
                   <div
                     className="qa-chart-tooltip"
                     style={{
-                      left: `${Math.max(
-                        10,
-                        Math.min(90, (hovered.x / geometry.width) * 100),
-                      )}%`,
+                      left: `${Math.max(10, Math.min(90, (hovered.x / geometry.width) * 100))}%`,
                     }}
                   >
-                    <div className="qa-chart-tooltip-price">
-                      {formatNum(hovered.close)}
-                    </div>
+                    <div className="qa-chart-tooltip-price">{formatNum(hovered.close)}</div>
                     <div className="qa-chart-tooltip-date">{hovered.date}</div>
                   </div>
                 ) : null}
@@ -301,13 +283,7 @@ export function IndexChartCard() {
                   aria-label={`${symbol} ${activeModeLabel} closing price chart`}
                 >
                   <defs>
-                    <linearGradient
-                      id={gradientId}
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
+                    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor={strokeColor} stopOpacity="0.22" />
                       <stop offset="100%" stopColor={strokeColor} stopOpacity="0.01" />
                     </linearGradient>
@@ -335,10 +311,7 @@ export function IndexChartCard() {
                       strokeDasharray="4 4"
                     />
                   ) : null}
-                  <path
-                    d={geometry.areaPath}
-                    fill={`url(#${gradientId})`}
-                  />
+                  <path d={geometry.areaPath} fill={`url(#${gradientId})`} />
                   <path
                     d={geometry.linePath}
                     fill="none"

@@ -12,11 +12,7 @@ export interface QuantPageHeaderProps {
   action?: ReactNode;
 }
 
-export function QuantPageHeader({
-  title,
-  subtitle,
-  action,
-}: QuantPageHeaderProps) {
+export function QuantPageHeader({ title, subtitle, action }: QuantPageHeaderProps) {
   return (
     <section className="qa-page-header-row">
       <div className="qa-page-header">

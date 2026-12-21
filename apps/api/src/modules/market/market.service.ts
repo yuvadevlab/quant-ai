@@ -17,8 +17,7 @@ export class MarketService {
   constructor(private readonly repository: MarketRepository) {}
 
   async getOverview(): Promise<MarketOverviewResponse> {
-    const { indices, sourceAvailable } =
-      await this.repository.fetchIndexSnapshots();
+    const { indices, sourceAvailable } = await this.repository.fetchIndexSnapshots();
 
     return {
       session: this.resolveSession(),

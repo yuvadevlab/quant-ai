@@ -3,9 +3,7 @@
  * @description Builds authenticated headers for M2M and user-forwarded calls to quant-engine.
  */
 
-export function buildQuantEngineHeaders(
-  incomingAuth?: string,
-): Record<string, string> {
+export function buildQuantEngineHeaders(incomingAuth?: string): Record<string, string> {
   const headers: Record<string, string> = {
     "content-type": "application/json",
   };

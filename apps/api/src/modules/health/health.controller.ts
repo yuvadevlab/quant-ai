@@ -25,9 +25,10 @@ export class HealthController {
     if (deep === "true") {
       dbStatus = (await this.prisma.isHealthy()) ? "connected" : "unreachable";
 
-      const engineUrl = (
-        process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
-      ).replace(/\/+$/, "");
+      const engineUrl = (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(
+        /\/+$/,
+        "",
+      );
       try {
         const res = await fetch(`${engineUrl}${QuantEngineRoute.HEALTH}`, {
           signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.HEALTH_PROBE_MS),
@@ -38,8 +39,7 @@ export class HealthController {
       }
     }
 
-    const degraded =
-      engineStatus === "unreachable" || dbStatus === "unreachable";
+    const degraded = engineStatus === "unreachable" || dbStatus === "unreachable";
     return {
       status: degraded ? "degraded" : "ok",
       service: "quant-ai-api",

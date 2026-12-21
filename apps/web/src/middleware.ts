@@ -5,11 +5,7 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 import { createDevLabMiddleware } from "@yuva-devlab/auth-client/next";
-import {
-  APP_ID,
-  DEVLAB_PORTAL_API_URL,
-  DEVLAB_PORTAL_WEB_URL,
-} from "@/lib/app-constants";
+import { APP_ID, DEVLAB_PORTAL_API_URL, DEVLAB_PORTAL_WEB_URL } from "@/lib/app-constants";
 
 const ssoMiddleware = createDevLabMiddleware({
   appId: APP_ID,

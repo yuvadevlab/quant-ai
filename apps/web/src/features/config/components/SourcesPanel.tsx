@@ -57,9 +57,7 @@ interface CrawlJobSummary {
 }
 
 function getApiBase(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-  ).replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 }
 
 export function SourcesPanel() {
@@ -110,18 +108,9 @@ export function SourcesPanel() {
     [loadSources],
   );
 
-  useRealtimeEvent<CrawlJobSummary>(
-    RealtimeEventType.CRAWL_STARTED,
-    handleProgress,
-  );
-  useRealtimeEvent<CrawlJobSummary>(
-    RealtimeEventType.CRAWL_PROGRESS,
-    handleProgress,
-  );
-  useRealtimeEvent<CrawlJobSummary>(
-    RealtimeEventType.CRAWL_COMPLETED,
-    handleCompleted,
-  );
+  useRealtimeEvent<CrawlJobSummary>(RealtimeEventType.CRAWL_STARTED, handleProgress);
+  useRealtimeEvent<CrawlJobSummary>(RealtimeEventType.CRAWL_PROGRESS, handleProgress);
+  useRealtimeEvent<CrawlJobSummary>(RealtimeEventType.CRAWL_COMPLETED, handleCompleted);
 
   const handleRunCrawl = async () => {
     setCrawling(true);

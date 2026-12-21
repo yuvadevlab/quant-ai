@@ -11,9 +11,7 @@ import { HttpExceptionFilter } from "./common/http-exception.filter";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
-  const allowedOrigins = (
-    process.env.CORS_ALLOWED_ORIGINS ?? "http://localhost:3003"
-  )
+  const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? "http://localhost:3003")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);

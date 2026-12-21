@@ -17,17 +17,8 @@ import {
   Sigma,
   Target,
 } from "lucide-react";
-import {
-  AppRoute,
-  DataFreshness,
-  QuantBadgeVariant,
-} from "@quant-ai/shared-types";
-import {
-  Avatar,
-  AvatarFallback,
-  QuantBadge,
-  QuantShell,
-} from "@quant-ai/ui";
+import { AppRoute, DataFreshness, QuantBadgeVariant } from "@quant-ai/shared-types";
+import { Avatar, AvatarFallback, QuantBadge, QuantShell } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
@@ -131,11 +122,7 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
       }))}
       activePath={pathname}
       renderNavLink={(item, className) => (
-        <Link
-          href={item.href}
-          className={className}
-          title={collapsed ? item.label : undefined}
-        >
+        <Link href={item.href} className={className} title={collapsed ? item.label : undefined}>
           {item.icon}
           {!collapsed ? <span>{item.label}</span> : null}
         </Link>
@@ -144,11 +131,7 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
         <Link
           href={AppRoute.PROFILE}
           title={collapsed ? profileName : undefined}
-          className={
-            isProfileActive
-              ? "qa-profile-link qa-profile-link-active"
-              : "qa-profile-link"
-          }
+          className={isProfileActive ? "qa-profile-link qa-profile-link-active" : "qa-profile-link"}
         >
           <Avatar className="qa-profile-avatar">
             <AvatarFallback>{getInitials(profileName)}</AvatarFallback>
@@ -187,28 +170,29 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
       }
       topbarEnd={
         <div className="qa-topbar-strip">
-          {session && session.expiries.length > 0 ? (() => {
-            const activeExpiry =
-              session.expiries[expiryIndex % session.expiries.length];
-            if (!activeExpiry) return null;
-            return (
-              <span
-                className="qa-expiry-badge"
-                onMouseEnter={() => setPauseExpiry(true)}
-                onMouseLeave={() => setPauseExpiry(false)}
-              >
-                <QuantBadge>
-                  <span key={activeExpiry.symbol} className="qa-expiry-slide">
-                    {activeExpiry.symbol} {UI_COPY.topbar.expiryLabel}{" "}
-                    {activeExpiry.weekdayLabel} ·{" "}
-                    {activeExpiry.daysLeft === 0
-                      ? UI_COPY.topbar.expiryToday
-                      : `${activeExpiry.daysLeft}d`}
+          {session && session.expiries.length > 0
+            ? (() => {
+                const activeExpiry = session.expiries[expiryIndex % session.expiries.length];
+                if (!activeExpiry) return null;
+                return (
+                  <span
+                    className="qa-expiry-badge"
+                    onMouseEnter={() => setPauseExpiry(true)}
+                    onMouseLeave={() => setPauseExpiry(false)}
+                  >
+                    <QuantBadge>
+                      <span key={activeExpiry.symbol} className="qa-expiry-slide">
+                        {activeExpiry.symbol} {UI_COPY.topbar.expiryLabel}{" "}
+                        {activeExpiry.weekdayLabel} ·{" "}
+                        {activeExpiry.daysLeft === 0
+                          ? UI_COPY.topbar.expiryToday
+                          : `${activeExpiry.daysLeft}d`}
+                      </span>
+                    </QuantBadge>
                   </span>
-                </QuantBadge>
-              </span>
-            );
-          })() : null}
+                );
+              })()
+            : null}
           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
             {UI_COPY.liveAnalysis.freshnessLabel}: {statusLabel}
           </QuantBadge>

@@ -8,12 +8,7 @@ import {
   DEFAULT_CONFIG_BASELINES,
   QuantBadgeVariant,
 } from "@quant-ai/shared-types";
-import {
-  QuantBadge,
-  QuantCard,
-  QuantCodeBlock,
-  QuantPageHeader,
-} from "@quant-ai/ui";
+import { QuantBadge, QuantCard, QuantCodeBlock, QuantPageHeader } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { CONFIG_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
@@ -44,11 +39,7 @@ export function ConfigConsolePage() {
           >
             <QuantCodeBlock
               language="json"
-              content={JSON.stringify(
-                DEFAULT_CONFIG_BASELINES[namespace],
-                null,
-                2,
-              )}
+              content={JSON.stringify(DEFAULT_CONFIG_BASELINES[namespace], null, 2)}
             />
           </QuantCard>
         ))}

@@ -32,13 +32,11 @@ export interface EngineBacktestPayload {
 
 @Injectable()
 export class StrategyLabRepository {
-  async runBacktest(
-    payload: EngineBacktestPayload,
-    authorization?: string,
-  ): Promise<unknown> {
-    const engineUrl = (
-      process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
-    ).replace(/\/+$/, "");
+  async runBacktest(payload: EngineBacktestPayload, authorization?: string): Promise<unknown> {
+    const engineUrl = (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(
+      /\/+$/,
+      "",
+    );
 
     let res: Response;
     try {
@@ -53,9 +51,7 @@ export class StrategyLabRepository {
     }
 
     if (!res.ok) {
-      throw new BadGatewayException(
-        `Quant compute engine returned HTTP ${res.status}`,
-      );
+      throw new BadGatewayException(`Quant compute engine returned HTTP ${res.status}`);
     }
 
     return res.json();

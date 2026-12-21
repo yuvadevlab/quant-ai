@@ -6,11 +6,7 @@
  */
 
 import { useEffect, useState } from "react";
-import {
-  ApiRoute,
-  DEFAULT_SERVICE_URLS,
-  DataFreshness,
-} from "@quant-ai/shared-types";
+import { ApiRoute, DEFAULT_SERVICE_URLS, DataFreshness } from "@quant-ai/shared-types";
 
 export interface LiveNewsItem {
   readonly id: string;
@@ -49,9 +45,7 @@ const INITIAL_STATUS: LiveSystemStatus = {
 };
 
 function getApiBase(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-  ).replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 }
 
 export function useLiveStatus(): LiveSystemStatus {
@@ -104,15 +98,11 @@ export function useLiveStatus(): LiveSystemStatus {
           name: item.name,
           lastPrice: item.last ?? item.lastPrice ?? null,
           changePct: item.changePct ?? null,
-          freshness:
-            item.provenance?.freshness ??
-            item.freshness ??
-            DataFreshness.UNAVAILABLE,
+          freshness: item.provenance?.freshness ?? item.freshness ?? DataFreshness.UNAVAILABLE,
         }));
         freshness =
           data.freshness ??
-          indices.find((i) => i.freshness !== DataFreshness.UNAVAILABLE)
-            ?.freshness ??
+          indices.find((i) => i.freshness !== DataFreshness.UNAVAILABLE)?.freshness ??
           DataFreshness.UNAVAILABLE;
       }
 

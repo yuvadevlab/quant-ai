@@ -76,9 +76,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
   const [ltpFeedback, setLtpFeedback] = useState<string | null>(null);
   const [ltpError, setLtpError] = useState<string | null>(null);
 
-  const apiBase = (
-    process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-  ).replace(/\/+$/, "");
+  const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 
   useEffect(() => {
     let active = true;
@@ -114,14 +112,11 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
 
     setSaving(true);
     try {
-      const res = await fetch(
-        `${apiBase}${ApiRoute.PREDICTIONS}/${encodeURIComponent(id)}/ltp`,
-        {
-          method: "PATCH",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ ltp: parsed, setAsEntry }),
-        },
-      );
+      const res = await fetch(`${apiBase}${ApiRoute.PREDICTIONS}/${encodeURIComponent(id)}/ltp`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ltp: parsed, setAsEntry }),
+      });
       if (!res.ok) {
         setLtpError(copy.ltpForm.errorSave);
         return;
@@ -170,9 +165,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             <QuantBadge variant={QuantBadgeVariant.ACCENT}>
               {formatOptionAction(item.symbol, item.direction)}
             </QuantBadge>
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {item.status}
-            </QuantBadge>
+            <QuantBadge variant={QuantBadgeVariant.ACCENT}>{item.status}</QuantBadge>
             <QuantBadge>
               {copy.detail.freshnessLabel}: {item.freshness}
             </QuantBadge>
@@ -188,18 +181,9 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
           </div>
 
           <QuantCardGrid>
-            <QuantCard
-              label={copy.detail.entryLabel}
-              value={formatPrice(item.suggestedEntry)}
-            />
-            <QuantCard
-              label={copy.detail.currentLabel}
-              value={formatPrice(item.currentPrice)}
-            />
-            <QuantCard
-              label={copy.detail.stopLossLabel}
-              value={formatPrice(item.stopLoss)}
-            />
+            <QuantCard label={copy.detail.entryLabel} value={formatPrice(item.suggestedEntry)} />
+            <QuantCard label={copy.detail.currentLabel} value={formatPrice(item.currentPrice)} />
+            <QuantCard label={copy.detail.stopLossLabel} value={formatPrice(item.stopLoss)} />
             <QuantCard
               label={copy.detail.targetsLabel}
               value={item.targets.map(formatPrice).join(" / ")}
@@ -243,9 +227,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
                   {copy.ltpForm.setAsEntryLabel}
                 </Text>
               </label>
-              {ltpFeedback ? (
-                <Text variant="body-sm">{ltpFeedback}</Text>
-              ) : null}
+              {ltpFeedback ? <Text variant="body-sm">{ltpFeedback}</Text> : null}
               {ltpError ? (
                 <Text variant="body-sm" color="muted">
                   {ltpError}
@@ -266,9 +248,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
               <Heading as="h2" size="h4" className="qa-account-name">
                 {copy.detail.invalidationHeading}
               </Heading>
-              <Text className="qa-guide-text">
-                {item.invalidationConditions}
-              </Text>
+              <Text className="qa-guide-text">{item.invalidationConditions}</Text>
             </QuantCard>
           </section>
 

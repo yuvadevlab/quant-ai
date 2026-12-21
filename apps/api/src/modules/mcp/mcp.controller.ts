@@ -5,10 +5,7 @@
 
 import { Body, Controller, Get, Post, UsePipes } from "@nestjs/common";
 import { QuantMcpToolName } from "@quant-ai/shared-types";
-import {
-  mcpJsonRpcRequestSchema,
-  type McpJsonRpcRequestInput,
-} from "@quant-ai/validation";
+import { mcpJsonRpcRequestSchema, type McpJsonRpcRequestInput } from "@quant-ai/validation";
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { FreshnessService } from "../freshness/freshness.service";
 import { MarketService } from "../market/market.service";
@@ -28,7 +25,8 @@ const READ_ONLY_TOOLS = [
   },
   {
     name: QuantMcpToolName.GET_RECENT_NEWS,
-    description: "Returns deduplicated crawled news and regulatory headlines with correlated symbols.",
+    description:
+      "Returns deduplicated crawled news and regulatory headlines with correlated symbols.",
     inputSchema: { type: "object", properties: {} },
   },
   {

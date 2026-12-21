@@ -51,9 +51,7 @@ export function QuantShell({
   children,
 }: QuantShellProps) {
   return (
-    <div
-      className={collapsed ? "qa-shell qa-shell-collapsed" : "qa-shell"}
-    >
+    <div className={collapsed ? "qa-shell qa-shell-collapsed" : "qa-shell"}>
       <aside className="qa-sidebar">
         <div className="qa-brand">
           <div className="qa-brand-mark">{brandMark}</div>
@@ -68,18 +66,12 @@ export function QuantShell({
         <nav className="qa-nav" aria-label={brandName}>
           {navItems.map((item) => {
             const active = activePath === item.href;
-            const className = active
-              ? "qa-nav-link qa-nav-link-active"
-              : "qa-nav-link";
-            return (
-              <div key={item.href}>{renderNavLink(item, className)}</div>
-            );
+            const className = active ? "qa-nav-link qa-nav-link-active" : "qa-nav-link";
+            return <div key={item.href}>{renderNavLink(item, className)}</div>;
           })}
         </nav>
 
-        {sidebarFooter ? (
-          <div className="qa-sidebar-footer">{sidebarFooter}</div>
-        ) : null}
+        {sidebarFooter ? <div className="qa-sidebar-footer">{sidebarFooter}</div> : null}
       </aside>
 
       <div className={fillViewport ? "qa-main qa-main-fill" : "qa-main"}>
@@ -103,17 +95,11 @@ export function QuantShell({
           {topbarEnd}
         </header>
 
-        <main
-          className={
-            fillViewport ? "qa-content qa-content-fill" : "qa-content"
-          }
-        >
+        <main className={fillViewport ? "qa-content qa-content-fill" : "qa-content"}>
           {children}
         </main>
 
-        {!fillViewport ? (
-          <footer className="qa-footer">{footerText}</footer>
-        ) : null}
+        {!fillViewport ? <footer className="qa-footer">{footerText}</footer> : null}
       </div>
     </div>
   );

@@ -3,15 +3,9 @@
  * @description Versioned statutory cost schedules and default configuration baselines.
  */
 
-import {
-  ConfigNamespace,
-  IntrabarFillPolicy,
-} from "./enums";
+import { ConfigNamespace, IntrabarFillPolicy } from "./enums";
 import { CRAWL_DEFAULTS, DEFAULT_INTELLIGENCE_SOURCES } from "./sources.constants";
-import {
-  DEFAULT_FRESHNESS_CONFIG,
-  DEFAULT_INDICATOR_PERIODS,
-} from "./market.constants";
+import { DEFAULT_FRESHNESS_CONFIG, DEFAULT_INDICATOR_PERIODS } from "./market.constants";
 
 /** Versioned Indian statutory cost schedule defaults (percentage fractions). */
 export const DEFAULT_RISK_AND_COSTS = {
@@ -41,10 +35,7 @@ export const DEFAULT_RISK_AND_COSTS = {
 } as const;
 
 /** Default canonical config baselines keyed by ConfigNamespace. */
-export const DEFAULT_CONFIG_BASELINES: Record<
-  ConfigNamespace,
-  Record<string, unknown>
-> = {
+export const DEFAULT_CONFIG_BASELINES: Record<ConfigNamespace, Record<string, unknown>> = {
   [ConfigNamespace.INTELLIGENCE_SOURCES]: {
     enabledSourceIds: DEFAULT_INTELLIGENCE_SOURCES.map((s) => s.id),
     respectRobotsTxt: true,

@@ -4,10 +4,7 @@
  */
 
 import { Body, Controller, Get, Headers, Post, UsePipes } from "@nestjs/common";
-import {
-  backtestRequestSchema,
-  type BacktestRequestInput,
-} from "@quant-ai/validation";
+import { backtestRequestSchema, type BacktestRequestInput } from "@quant-ai/validation";
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { StrategyLabService } from "./strategy-lab.service";
 

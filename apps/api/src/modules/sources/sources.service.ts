@@ -13,20 +13,10 @@ import {
   RealtimeEventType,
   SourcePermission,
 } from "@quant-ai/shared-types";
-import type {
-  CreateSourceInput,
-  UpdateSourceInput,
-} from "@quant-ai/validation";
+import type { CreateSourceInput, UpdateSourceInput } from "@quant-ai/validation";
 import { RealtimeEventsService } from "../../common/realtime-events.service";
-import {
-  isPathAllowedByRobots,
-  isSafeExternalHttpsUrl,
-  parseRssOrAtomItems,
-} from "./crawler.util";
-import {
-  SourcesRepository,
-  type CrawlJobRecord,
-} from "./sources.repository";
+import { isPathAllowedByRobots, isSafeExternalHttpsUrl, parseRssOrAtomItems } from "./crawler.util";
+import { SourcesRepository, type CrawlJobRecord } from "./sources.repository";
 
 @Injectable()
 export class SourcesService {
@@ -46,9 +36,7 @@ export class SourcesService {
 
   createSource(input: CreateSourceInput) {
     if (!isSafeExternalHttpsUrl(input.url)) {
-      throw new BadRequestException(
-        "Source URL must be a permitted external HTTPS URL.",
-      );
+      throw new BadRequestException("Source URL must be a permitted external HTTPS URL.");
     }
     const id = input.name
       .toLowerCase()
@@ -69,9 +57,7 @@ export class SourcesService {
 
   updateSource(id: string, input: UpdateSourceInput) {
     if (input.url !== undefined && !isSafeExternalHttpsUrl(input.url)) {
-      throw new BadRequestException(
-        "Source URL must be a permitted external HTTPS URL.",
-      );
+      throw new BadRequestException("Source URL must be a permitted external HTTPS URL.");
     }
     const updated = this.repository.updateSource(id, input);
     if (!updated) {
@@ -95,8 +81,7 @@ export class SourcesService {
   getNewsSnapshot() {
     const items = this.repository.listItems(20);
     return {
-      freshness:
-        items.length > 0 ? DataFreshness.LIVE : DataFreshness.UNAVAILABLE,
+      freshness: items.length > 0 ? DataFreshness.LIVE : DataFreshness.UNAVAILABLE,
       items,
       checkedAt: new Date().toISOString(),
     };
@@ -140,11 +125,7 @@ export class SourcesService {
     if (
       this.repository
         .listJobs(3)
-        .some(
-          (j) =>
-            j.status === CrawlJobStatus.QUEUED ||
-            j.status === CrawlJobStatus.RUNNING,
-        )
+        .some((j) => j.status === CrawlJobStatus.QUEUED || j.status === CrawlJobStatus.RUNNING)
     ) {
       return;
     }
@@ -156,11 +137,7 @@ export class SourcesService {
     const now = Date.now();
     const cached = this.robotsCache.get(origin);
     if (cached && now - cached.fetchedAt < CRAWL_DEFAULTS.ROBOTS_CACHE_TTL_MS) {
-      return isPathAllowedByRobots(
-        cached.body,
-        url.pathname,
-        CRAWL_DEFAULTS.USER_AGENT,
-      );
+      return isPathAllowedByRobots(cached.body, url.pathname, CRAWL_DEFAULTS.USER_AGENT);
     }
     try {
       const res = await fetch(`${origin}/robots.txt`, {
@@ -176,10 +153,7 @@ export class SourcesService {
     }
   }
 
-  private async executeCrawlJob(
-    job: CrawlJobRecord,
-    sourceIds?: readonly string[],
-  ): Promise<void> {
+  private async executeCrawlJob(job: CrawlJobRecord, sourceIds?: readonly string[]): Promise<void> {
     job.status = CrawlJobStatus.RUNNING;
     job.startedAt = new Date().toISOString();
     this.realtime.emit(RealtimeEventType.CRAWL_STARTED, { ...job });
@@ -202,9 +176,7 @@ export class SourcesService {
         this.repository.recordError(source.id, "Blocked by SSRF guard");
         job.completedSources += 1;
         job.overallPct =
-          job.totalSources > 0
-            ? Math.round((job.completedSources / job.totalSources) * 100)
-            : 100;
+          job.totalSources > 0 ? Math.round((job.completedSources / job.totalSources) * 100) : 100;
         this.realtime.emit(RealtimeEventType.CRAWL_PROGRESS, { ...job });
         continue;
       }
@@ -245,10 +217,7 @@ export class SourcesService {
           continue;
         }
 
-        const extracted = parseRssOrAtomItems(xml).slice(
-          0,
-          CRAWL_DEFAULTS.MAX_ITEMS_PER_SOURCE,
-        );
+        const extracted = parseRssOrAtomItems(xml).slice(0, CRAWL_DEFAULTS.MAX_ITEMS_PER_SOURCE);
         job.discoveredCount += extracted.length;
 
         let addedForSource = 0;
@@ -281,17 +250,12 @@ export class SourcesService {
         this.repository.recordSuccess(source.id, existingCount + addedForSource);
       } catch (err) {
         job.failedCount += 1;
-        this.repository.recordError(
-          source.id,
-          err instanceof Error ? err.message : "Crawl failed",
-        );
+        this.repository.recordError(source.id, err instanceof Error ? err.message : "Crawl failed");
       }
 
       job.completedSources += 1;
       job.overallPct =
-        job.totalSources > 0
-          ? Math.round((job.completedSources / job.totalSources) * 100)
-          : 100;
+        job.totalSources > 0 ? Math.round((job.completedSources / job.totalSources) * 100) : 100;
       this.realtime.emit(RealtimeEventType.CRAWL_PROGRESS, { ...job });
     }
 

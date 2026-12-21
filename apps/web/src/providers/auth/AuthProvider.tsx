@@ -5,14 +5,7 @@
  * @description Client SSO session provider reading DevLab Portal JWT cookies/storage.
  */
 
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DevLabAuthProvider } from "@yuva-devlab/auth-client";
 import {
   APP_ID,
@@ -21,11 +14,7 @@ import {
   DEVLAB_PORTAL_ROUTES,
   DEVLAB_PORTAL_WEB_URL,
 } from "@/lib/app-constants";
-import {
-  AuthContext,
-  type AuthContextValue,
-  type AuthUser,
-} from "./auth-context";
+import { AuthContext, type AuthContextValue, type AuthUser } from "./auth-context";
 
 function decodeJwtPayload(jwt: string): Record<string, unknown> | null {
   try {
@@ -77,10 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setToken(stored);
       const parsed = extractUser(stored);
       if (parsed) {
-        window.localStorage.setItem(
-          AuthStorageKey.AUTH_USER,
-          JSON.stringify(parsed),
-        );
+        window.localStorage.setItem(AuthStorageKey.AUTH_USER, JSON.stringify(parsed));
         setUser(parsed);
         return;
       }

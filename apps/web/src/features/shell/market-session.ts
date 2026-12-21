@@ -65,7 +65,11 @@ export function getMarketSessionSnapshot(now: Date = new Date()): MarketSessionS
   let status = MarketSessionStatus.CLOSED;
   if (isWeekday && totalMinutes >= MARKET_PRE_OPEN_MINUTES && totalMinutes < MARKET_OPEN_MINUTES) {
     status = MarketSessionStatus.PRE_OPEN;
-  } else if (isWeekday && totalMinutes >= MARKET_OPEN_MINUTES && totalMinutes < MARKET_CLOSE_MINUTES) {
+  } else if (
+    isWeekday &&
+    totalMinutes >= MARKET_OPEN_MINUTES &&
+    totalMinutes < MARKET_CLOSE_MINUTES
+  ) {
     status = MarketSessionStatus.OPEN;
   }
 

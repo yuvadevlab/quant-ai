@@ -4,11 +4,7 @@
  */
 
 import { DataFreshness, QuantBadgeVariant } from "@quant-ai/shared-types";
-import {
-  QuantBadge,
-  QuantEmptyState,
-  QuantPageHeader,
-} from "@quant-ai/ui";
+import { QuantBadge, QuantEmptyState, QuantPageHeader } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { OPTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";

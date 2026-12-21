@@ -31,9 +31,10 @@ export function AnalyticsPage() {
   const [summary, setSummary] = useState<PerformanceSummaryResponse | null>(null);
 
   const loadSummary = useCallback(() => {
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     fetch(`${apiBase}${ApiRoute.PERFORMANCE_SUMMARY}`)
       .then((res) => (res.ok ? res.json() : null))

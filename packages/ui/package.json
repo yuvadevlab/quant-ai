@@ -14,8 +14,13 @@
     },
     "./styles.css": "./dist/ui.css"
   },
-  "files": ["dist"],
-  "sideEffects": ["*.css", "**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",

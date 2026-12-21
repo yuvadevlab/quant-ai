@@ -12,18 +12,11 @@ export interface QuantBadgeProps {
   variant?: QuantBadgeVariant;
 }
 
-export function QuantBadge({
-  children,
-  variant = QuantBadgeVariant.DEFAULT,
-}: QuantBadgeProps) {
+export function QuantBadge({ children, variant = QuantBadgeVariant.DEFAULT }: QuantBadgeProps) {
   return (
     <Badge
       variant="outline"
-      className={
-        variant === QuantBadgeVariant.ACCENT
-          ? "qa-badge qa-badge-accent"
-          : "qa-badge"
-      }
+      className={variant === QuantBadgeVariant.ACCENT ? "qa-badge qa-badge-accent" : "qa-badge"}
     >
       {children}
     </Badge>

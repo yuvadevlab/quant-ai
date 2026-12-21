@@ -5,9 +5,4 @@
 
 export { AuthProvider, useAuth } from "./auth/AuthProvider";
 export type { AuthContextValue, AuthUser } from "./auth/auth-context";
-export {
-  ThemeMode,
-  ThemeProvider,
-  useTheme,
-  type ThemeContextValue,
-} from "./theme/ThemeProvider";
+export { ThemeMode, ThemeProvider, useTheme, type ThemeContextValue } from "./theme/ThemeProvider";

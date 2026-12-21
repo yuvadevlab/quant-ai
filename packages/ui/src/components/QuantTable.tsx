@@ -4,13 +4,7 @@
  */
 
 import type { ReactNode } from "react";
-import {
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@yuva-devlab/ui";
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@yuva-devlab/ui";
 
 export interface QuantTableProps {
   headers: readonly string[];

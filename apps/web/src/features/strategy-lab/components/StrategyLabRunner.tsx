@@ -92,9 +92,10 @@ export function StrategyLabRunner() {
       return;
     }
 
-    const apiBase = (
-      process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-    ).replace(/\/+$/, "");
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
+      /\/+$/,
+      "",
+    );
 
     setLoading(true);
     try {
@@ -177,18 +178,12 @@ export function StrategyLabRunner() {
         <section className="qa-stack">
           <h2 className="qa-section-title">{copy.metricsHeading}</h2>
           <QuantCardGrid>
-            <QuantCard
-              label={copy.metricCostVersion}
-              value={result.cost_schedule_version}
-            />
+            <QuantCard label={copy.metricCostVersion} value={result.cost_schedule_version} />
             <QuantCard
               label={copy.metricCostPct}
               value={`${result.round_trip_cost_pct.toFixed(4)}%`}
             />
-            <QuantCard
-              label={copy.metricClosed}
-              value={String(result.metrics.closed_trades)}
-            />
+            <QuantCard label={copy.metricClosed} value={String(result.metrics.closed_trades)} />
             <QuantCard
               label={copy.metricWinRate}
               value={
@@ -200,19 +195,11 @@ export function StrategyLabRunner() {
             <QuantCard
               label={copy.metricAvgR}
               value={
-                result.metrics.avg_r !== null
-                  ? result.metrics.avg_r.toFixed(3)
-                  : copy.emptyMetric
+                result.metrics.avg_r !== null ? result.metrics.avg_r.toFixed(3) : copy.emptyMetric
               }
             />
-            <QuantCard
-              label={copy.metricTotalR}
-              value={result.metrics.total_r.toFixed(3)}
-            />
-            <QuantCard
-              label={copy.metricMaxDd}
-              value={result.metrics.max_drawdown_r.toFixed(3)}
-            />
+            <QuantCard label={copy.metricTotalR} value={result.metrics.total_r.toFixed(3)} />
+            <QuantCard label={copy.metricMaxDd} value={result.metrics.max_drawdown_r.toFixed(3)} />
             <QuantCard
               label={copy.metricPf}
               value={

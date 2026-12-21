@@ -24,6 +24,8 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "check": "pnpm typecheck && pnpm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "db:generate": "pnpm --filter @quant-ai/database db:generate"
   },
   "devDependencies": {

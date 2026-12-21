@@ -32,13 +32,7 @@ export interface QuantInfoButtonProps {
 
 export function QuantInfoButton({ label, onClick }: QuantInfoButtonProps) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      className="qa-info-btn"
-      onClick={onClick}
-    >
+    <Button type="button" variant="outline" size="sm" className="qa-info-btn" onClick={onClick}>
       <Info size={14} aria-hidden="true" />
       <span>{label}</span>
     </Button>
@@ -85,9 +79,7 @@ export function QuantInfoDialog({
             <article key={item.term} className="qa-guide-item">
               <div className="qa-guide-item-head">
                 <Text className="qa-guide-term">{item.term}</Text>
-                {item.tag ? (
-                  <span className="qa-guide-tag">{item.tag}</span>
-                ) : null}
+                {item.tag ? <span className="qa-guide-tag">{item.tag}</span> : null}
               </div>
               <Text className="qa-guide-text">{item.explanation}</Text>
               {item.example ? (

@@ -87,9 +87,7 @@ export class PredictionsRepository {
   ) {}
 
   private engineBaseUrl(): string {
-    return (
-      process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE
-    ).replace(/\/+$/, "");
+    return (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(/\/+$/, "");
   }
 
   async findAll(): Promise<readonly PredictionListItem[]> {
@@ -128,14 +126,10 @@ export class PredictionsRepository {
         strategyName: row.strategyVersion.strategy.name,
         strategyVersion: row.strategyVersion.version,
         suggestedEntry: Number(row.suggestedEntry),
-        currentPrice:
-          row.currentPrice !== null ? Number(row.currentPrice) : null,
-        moveFromEntryPct:
-          row.moveFromEntryPct !== null ? Number(row.moveFromEntryPct) : null,
+        currentPrice: row.currentPrice !== null ? Number(row.currentPrice) : null,
+        moveFromEntryPct: row.moveFromEntryPct !== null ? Number(row.moveFromEntryPct) : null,
         stopLoss: Number(row.stopLoss),
-        targets: Array.isArray(row.targetsJson)
-          ? (row.targetsJson as number[]).map(Number)
-          : [],
+        targets: Array.isArray(row.targetsJson) ? (row.targetsJson as number[]).map(Number) : [],
         riskReward: Number(row.riskReward),
         reasoning: row.reasoning,
         invalidationConditions: row.invalidationConditions,
@@ -168,15 +162,12 @@ export class PredictionsRepository {
     return Array.isArray(data.setups) ? data.setups : [];
   }
 
-  async fetchLatestPrices(
-    symbols: readonly string[],
-  ): Promise<Record<string, number>> {
+  async fetchLatestPrices(symbols: readonly string[]): Promise<Record<string, number>> {
     if (symbols.length === 0) return {};
     const query = encodeURIComponent(symbols.join(","));
-    const res = await fetch(
-      `${this.engineBaseUrl()}/market/latest-prices?symbols=${query}`,
-      { signal: AbortSignal.timeout(15_000) },
-    );
+    const res = await fetch(`${this.engineBaseUrl()}/market/latest-prices?symbols=${query}`, {
+      signal: AbortSignal.timeout(15_000),
+    });
     if (!res.ok) return {};
     const data = (await res.json()) as { prices?: Record<string, number> };
     return data.prices ?? {};
@@ -196,9 +187,7 @@ export class PredictionsRepository {
         namespace: ConfigNamespace.STRATEGY_PARAMETERS,
         version: 1,
         status: ConfigStatus.ACTIVE,
-        payloadJson: DEFAULT_CONFIG_BASELINES[
-          ConfigNamespace.STRATEGY_PARAMETERS
-        ] as object,
+        payloadJson: DEFAULT_CONFIG_BASELINES[ConfigNamespace.STRATEGY_PARAMETERS] as object,
         reason: "Initial v1 strategy parameter baseline",
         createdBy: "system",
       },
@@ -270,10 +259,7 @@ export class PredictionsRepository {
       const activeDuplicate = await this.prisma.prediction.findFirst({
         where: {
           instrumentId: instrument.id,
-          direction:
-            setup.direction === "LONG"
-              ? TradeDirection.LONG
-              : TradeDirection.SHORT,
+          direction: setup.direction === "LONG" ? TradeDirection.LONG : TradeDirection.SHORT,
           status: { in: [PredictionStatus.PUBLISHED, PredictionStatus.TRIGGERED] },
         },
       });
@@ -283,9 +269,7 @@ export class PredictionsRepository {
       }
 
       const strategyVersion = await this.ensureStrategyVersion(setup);
-      const checksum = createHash("sha256")
-        .update(JSON.stringify(setup))
-        .digest("hex");
+      const checksum = createHash("sha256").update(JSON.stringify(setup)).digest("hex");
 
       const snapshot = await this.prisma.dataSnapshot.create({
         data: {
@@ -305,10 +289,7 @@ export class PredictionsRepository {
           strategyVersionId: strategyVersion.id,
           configVersionId: configVersion.id,
           dataSnapshotId: snapshot.id,
-          direction:
-            setup.direction === "LONG"
-              ? TradeDirection.LONG
-              : TradeDirection.SHORT,
+          direction: setup.direction === "LONG" ? TradeDirection.LONG : TradeDirection.SHORT,
           horizon: CallHorizon.INTRADAY,
           status: PredictionStatus.PUBLISHED,
           entryCondition: `Enter ${setup.direction} near ${setup.suggestedEntry}`,
@@ -356,18 +337,13 @@ export class PredictionsRepository {
     if (active.length === 0) return { updated: 0 };
 
     const symbols = Array.from(
-      new Set(
-        active.map(
-          (p) => p.instrument.symbol.split(" ")[0] ?? p.instrument.symbol,
-        ),
-      ),
+      new Set(active.map((p) => p.instrument.symbol.split(" ")[0] ?? p.instrument.symbol)),
     );
     const prices = await this.fetchLatestPrices(symbols);
     let updated = 0;
 
     for (const pred of active) {
-      const indexSymbol =
-        pred.instrument.symbol.split(" ")[0] ?? pred.instrument.symbol;
+      const indexSymbol = pred.instrument.symbol.split(" ")[0] ?? pred.instrument.symbol;
       const latestIndex = prices[indexSymbol];
       if (latestIndex === undefined || latestIndex <= 0) continue;
 
@@ -412,9 +388,7 @@ export class PredictionsRepository {
         source: "manual-exact-ltp",
         recordedAt: now.toISOString(),
       };
-      const checksum = createHash("sha256")
-        .update(JSON.stringify(payload))
-        .digest("hex");
+      const checksum = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
 
       const snapshot = await this.prisma.dataSnapshot.create({
         data: {
@@ -483,19 +457,14 @@ export class PredictionsRepository {
       : ((entry - ltp) / Math.max(entry, 0.01)) * 100;
     const roundedMovePct = Number(movePct.toFixed(4));
 
-    const prevFavorable =
-      pred.maxFavorablePct !== null ? Number(pred.maxFavorablePct) : 0;
-    const prevAdverse =
-      pred.maxAdversePct !== null ? Number(pred.maxAdversePct) : 0;
+    const prevFavorable = pred.maxFavorablePct !== null ? Number(pred.maxFavorablePct) : 0;
+    const prevAdverse = pred.maxAdversePct !== null ? Number(pred.maxAdversePct) : 0;
     const maxFavorablePct = Math.max(prevFavorable, roundedMovePct);
     const maxAdversePct = Math.min(prevAdverse, roundedMovePct);
 
     let nextStatus = pred.status;
     let statusEvent: PredictionEventType | null = null;
-    if (
-      pred.status === PredictionStatus.PUBLISHED ||
-      pred.status === PredictionStatus.TRIGGERED
-    ) {
+    if (pred.status === PredictionStatus.PUBLISHED || pred.status === PredictionStatus.TRIGGERED) {
       if ((isLong && ltp >= target1) || (!isLong && ltp <= target1)) {
         nextStatus = PredictionStatus.TARGET_HIT;
         statusEvent = PredictionEventType.TARGET_HIT;
@@ -549,8 +518,7 @@ export class PredictionsRepository {
       const pnl = isLong ? ltp - entry : entry - ltp;
       const netR = Number((pnl / risk).toFixed(4));
       const isClosed =
-        nextStatus === PredictionStatus.TARGET_HIT ||
-        nextStatus === PredictionStatus.STOP_HIT;
+        nextStatus === PredictionStatus.TARGET_HIT || nextStatus === PredictionStatus.STOP_HIT;
       const outcome =
         nextStatus === PredictionStatus.TARGET_HIT
           ? TradeOutcome.TARGET_HIT
@@ -583,12 +551,8 @@ export class PredictionsRepository {
     ]);
 
     const totalPublished = allPredictions.length;
-    const triggered = allPredictions.filter(
-      (p) => p.status !== PredictionStatus.PUBLISHED,
-    ).length;
-    const expired = allPredictions.filter(
-      (p) => p.status === PredictionStatus.EXPIRED,
-    ).length;
+    const triggered = allPredictions.filter((p) => p.status !== PredictionStatus.PUBLISHED).length;
+    const expired = allPredictions.filter((p) => p.status === PredictionStatus.EXPIRED).length;
 
     const rValues = closedTrades
       .map((t) => (t.netR !== null ? Number(t.netR) : 0))
@@ -613,23 +577,16 @@ export class PredictionsRepository {
       opportunityMetrics: {
         totalPublished,
         triggered,
-        missedEntryRate:
-          totalPublished > 0 ? Number((expired / totalPublished).toFixed(4)) : null,
+        missedEntryRate: totalPublished > 0 ? Number((expired / totalPublished).toFixed(4)) : null,
       },
       tradeMetrics: {
         closedTrades: closedTrades.length,
-        winRate:
-          rValues.length > 0
-            ? Number((wins.length / rValues.length).toFixed(4))
-            : null,
+        winRate: rValues.length > 0 ? Number((wins.length / rValues.length).toFixed(4)) : null,
         avgR:
           rValues.length > 0
-            ? Number(
-                (rValues.reduce((a, b) => a + b, 0) / rValues.length).toFixed(2),
-              )
+            ? Number((rValues.reduce((a, b) => a + b, 0) / rValues.length).toFixed(2))
             : null,
-        profitFactor:
-          grossLoss > 0 ? Number((grossWin / grossLoss).toFixed(2)) : null,
+        profitFactor: grossLoss > 0 ? Number((grossWin / grossLoss).toFixed(2)) : null,
         maxDrawdownR: rValues.length > 0 ? Number(maxDrawdown.toFixed(2)) : null,
       },
     };

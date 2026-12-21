@@ -28,7 +28,9 @@
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 0.84rem;
     outline: none;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
   }
 
   .qa-input:focus,

@@ -45,10 +45,7 @@ export class PredictionsService {
     return result;
   }
 
-  async updateExactLtp(
-    id: string,
-    input: { readonly ltp: number; readonly setAsEntry?: boolean },
-  ) {
+  async updateExactLtp(id: string, input: { readonly ltp: number; readonly setAsEntry?: boolean }) {
     const updated = await this.repository.updateExactLtp(id, input);
     this.realtime.emit(RealtimeEventType.PREDICTIONS_UPDATED, {
       action: "ltp-update",

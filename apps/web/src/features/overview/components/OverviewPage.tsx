@@ -45,9 +45,7 @@ interface ActivePredictionCard {
 }
 
 function getApiBase(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API
-  ).replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 }
 
 function formatNum(value: number | null): string {
@@ -89,9 +87,7 @@ export function OverviewPage() {
       : UI_COPY.freshness[live.freshness];
 
   const showNotice =
-    live.loading ||
-    !live.apiReachable ||
-    live.freshness === DataFreshness.UNAVAILABLE;
+    live.loading || !live.apiReachable || live.freshness === DataFreshness.UNAVAILABLE;
 
   const vixValue = live.indices.find((i) => i.symbol === "INDIAVIX")?.lastPrice;
   const vixRegime =
@@ -114,11 +110,7 @@ export function OverviewPage() {
       {showNotice ? (
         <QuantNotice
           message={copy.providerNotice}
-          trailing={
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {statusBadge}
-            </QuantBadge>
-          }
+          trailing={<QuantBadge variant={QuantBadgeVariant.ACCENT}>{statusBadge}</QuantBadge>}
         />
       ) : null}
 
@@ -126,34 +118,21 @@ export function OverviewPage() {
         <div className="qa-account-head">
           <h2 className="qa-section-title">{copy.indicesHeading}</h2>
           {vixRegime ? (
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {vixRegime}
-            </QuantBadge>
+            <QuantBadge variant={QuantBadgeVariant.ACCENT}>{vixRegime}</QuantBadge>
           ) : null}
         </div>
         <QuantCardGrid>
           {CORE_INDICES.map((index) => {
-            const liveIndex = live.indices.find(
-              (item) => item.symbol === index.symbol,
-            );
+            const liveIndex = live.indices.find((item) => item.symbol === index.symbol);
             const value =
-              liveIndex?.lastPrice !== null &&
-              liveIndex?.lastPrice !== undefined
+              liveIndex?.lastPrice !== null && liveIndex?.lastPrice !== undefined
                 ? formatNum(liveIndex.lastPrice)
                 : copy.emptyValue;
             const meta =
-              liveIndex?.changePct !== null &&
-              liveIndex?.changePct !== undefined
+              liveIndex?.changePct !== null && liveIndex?.changePct !== undefined
                 ? `${liveIndex.changePct >= 0 ? "+" : ""}${liveIndex.changePct.toFixed(2)}%`
                 : statusBadge;
-            return (
-              <QuantCard
-                key={index.symbol}
-                label={index.name}
-                value={value}
-                meta={meta}
-              />
-            );
+            return <QuantCard key={index.symbol} label={index.name} value={value} meta={meta} />;
           })}
         </QuantCardGrid>
       </section>
@@ -212,25 +191,16 @@ export function OverviewPage() {
         <QuantCardGrid>
           <QuantCard
             label={UI_COPY.analytics.cards.totalPublished}
-            value={
-              summary
-                ? String(summary.opportunityMetrics.totalPublished)
-                : copy.emptyValue
-            }
+            value={summary ? String(summary.opportunityMetrics.totalPublished) : copy.emptyValue}
           />
           <QuantCard
             label={UI_COPY.analytics.cards.triggered}
-            value={
-              summary
-                ? String(summary.opportunityMetrics.triggered)
-                : copy.emptyValue
-            }
+            value={summary ? String(summary.opportunityMetrics.triggered) : copy.emptyValue}
           />
           <QuantCard
             label={UI_COPY.analytics.cards.winRate}
             value={
-              summary?.tradeMetrics.winRate !== null &&
-              summary?.tradeMetrics.winRate !== undefined
+              summary?.tradeMetrics.winRate !== null && summary?.tradeMetrics.winRate !== undefined
                 ? `${(summary.tradeMetrics.winRate * 100).toFixed(1)}%`
                 : copy.emptyValue
             }
@@ -238,8 +208,7 @@ export function OverviewPage() {
           <QuantCard
             label={UI_COPY.analytics.cards.avgR}
             value={
-              summary?.tradeMetrics.avgR !== null &&
-              summary?.tradeMetrics.avgR !== undefined
+              summary?.tradeMetrics.avgR !== null && summary?.tradeMetrics.avgR !== undefined
                 ? `${summary.tradeMetrics.avgR.toFixed(2)}R`
                 : copy.emptyValue
             }

@@ -35,20 +35,14 @@ test("computeContentHash is stable across whitespace and casing", () => {
 });
 
 test("isPathAllowedByRobots enforces Disallow and more-specific Allow", () => {
-  const robots = [
-    "User-agent: *",
-    "Disallow: /private/",
-    "Allow: /private/public-feed",
-  ].join("\n");
+  const robots = ["User-agent: *", "Disallow: /private/", "Allow: /private/public-feed"].join("\n");
   assert.equal(isPathAllowedByRobots(robots, "/rss/markets"), true);
   assert.equal(isPathAllowedByRobots(robots, "/private/secret"), false);
   assert.equal(isPathAllowedByRobots(robots, "/private/public-feed"), true);
 });
 
 test("correlateSymbolsAndSectors maps companies and sectors deterministically", () => {
-  const result = correlateSymbolsAndSectors(
-    "HDFC Bank and Infosys lead NIFTY 50 higher",
-  );
+  const result = correlateSymbolsAndSectors("HDFC Bank and Infosys lead NIFTY 50 higher");
   assert.equal(result.symbols.includes("HDFCBANK"), true);
   assert.equal(result.symbols.includes("INFY"), true);
   assert.equal(result.symbols.includes("NIFTY"), true);

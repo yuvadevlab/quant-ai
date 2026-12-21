@@ -122,7 +122,9 @@
     border-radius: calc(var(--radius) - 0.125rem);
     font-size: 0.84rem;
     color: var(--muted-foreground);
-    transition: background-color 140ms ease, color 140ms ease;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
   }
 
   .qa-nav-link:hover {
@@ -343,7 +345,9 @@
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
   }
 
   .qa-theme-btn:hover {
