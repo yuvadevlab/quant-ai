@@ -67,14 +67,17 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
   const [pauseExpiry, setPauseExpiry] = useState(false);
 
   useEffect(() => {
-    if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true") {
-      setCollapsed(true);
-    }
-    setSession(getMarketSessionSnapshot());
+    const initTimer = window.setTimeout(() => {
+      if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true") {
+        setCollapsed(true);
+      }
+      setSession(getMarketSessionSnapshot());
+    }, 0);
     const clockTimer = window.setInterval(() => {
       setSession(getMarketSessionSnapshot());
     }, 30_000);
     return () => {
+      window.clearTimeout(initTimer);
       window.clearInterval(clockTimer);
     };
   }, []);

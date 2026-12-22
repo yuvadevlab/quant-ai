@@ -30,34 +30,10 @@ import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { PREDICTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
-import { formatOptionAction } from "../format-action";
-
-interface PredictionItem {
-  readonly id: string;
-  readonly symbol: string;
-  readonly name: string;
-  readonly direction: string;
-  readonly horizon: string;
-  readonly status: string;
-  readonly strategyName: string;
-  readonly strategyVersion: string;
-  readonly suggestedEntry: number;
-  readonly currentPrice: number | null;
-  readonly moveFromEntryPct: number | null;
-  readonly stopLoss: number;
-  readonly targets: readonly number[];
-  readonly riskReward: number;
-  readonly publishedAt: string;
-  readonly freshness: string;
-}
+import { PredictionsTableRow, type PredictionItem } from "./PredictionsTableRow";
 
 function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
-}
-
-function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
-  return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
 export function PredictionsPage() {
@@ -85,7 +61,10 @@ export function PredictionsPage() {
   }, [copy.errorLoad]);
 
   useEffect(() => {
-    void loadPredictions();
+    const id = window.setTimeout(() => {
+      void loadPredictions();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [loadPredictions]);
 
   useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadPredictions);
@@ -203,42 +182,13 @@ export function PredictionsPage() {
 
         <QuantTable headers={copy.tableHeaders}>
           {rows.length > 0 ? (
-            rows.map((row) => {
-              const moveText =
-                row.moveFromEntryPct !== null
-                  ? `${row.moveFromEntryPct >= 0 ? "+" : ""}${row.moveFromEntryPct.toFixed(2)}%`
-                  : "—";
-              return (
-                <TableRow
-                  key={row.id}
-                  className="qa-table-row-clickable"
-                  onClick={() => router.push(`${AppRoute.PREDICTIONS}/${row.id}`)}
-                >
-                  <TableCell>{row.symbol}</TableCell>
-                  <TableCell>
-                    <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-                      {formatOptionAction(row.symbol, row.direction)}
-                    </QuantBadge>
-                  </TableCell>
-                  <TableCell>{formatPrice(row.suggestedEntry)}</TableCell>
-                  <TableCell>{formatPrice(row.currentPrice)}</TableCell>
-                  <TableCell>{moveText}</TableCell>
-                  <TableCell>{formatPrice(row.stopLoss)}</TableCell>
-                  <TableCell>{formatPrice(row.targets[0] ?? null)}</TableCell>
-                  <TableCell>
-                    <QuantBadge
-                      variant={
-                        row.status === "TARGET_HIT" || row.status === "TRIGGERED"
-                          ? QuantBadgeVariant.ACCENT
-                          : QuantBadgeVariant.DEFAULT
-                      }
-                    >
-                      {row.status}
-                    </QuantBadge>
-                  </TableCell>
-                </TableRow>
-              );
-            })
+            rows.map((row) => (
+              <PredictionsTableRow
+                key={row.id}
+                row={row}
+                onSelect={(id) => router.push(`${AppRoute.PREDICTIONS}/${id}`)}
+              />
+            ))
           ) : (
             <TableRow>
               <TableCell colSpan={copy.tableHeaders.length}>

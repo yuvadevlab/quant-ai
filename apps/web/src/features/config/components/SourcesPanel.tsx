@@ -88,7 +88,10 @@ export function SourcesPanel() {
   }, [copy.errorLoad]);
 
   useEffect(() => {
-    void loadSources();
+    const id = window.setTimeout(() => {
+      void loadSources();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [loadSources]);
 
   const handleProgress = useCallback((payload?: CrawlJobSummary) => {

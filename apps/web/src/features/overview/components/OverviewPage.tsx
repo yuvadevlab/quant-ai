@@ -2,7 +2,7 @@
 
 /**
  * @file apps/web/src/features/overview/components/OverviewPage.tsx
- * @description Live Analysis dashboard combining benchmark indices, 60-session chart, active option calls, and performance snapshot.
+ * @description Live Analysis dashboard combining benchmark indices, chart, active option calls, and performance snapshot.
  */
 
 import { useCallback, useEffect, useState } from "react";
@@ -15,34 +15,22 @@ import {
   DataFreshness,
   QuantBadgeVariant,
   RealtimeEventType,
+  VIX_REGIME_THRESHOLDS,
+  ValueTone,
   type PerformanceSummaryResponse,
 } from "@quant-ai/shared-types";
-import {
-  QuantBadge,
-  QuantCard,
-  QuantCardGrid,
-  QuantNotice,
-  QuantPageHeader,
-  Text,
-} from "@quant-ai/ui";
+import { QuantBadge, QuantCard, QuantCardGrid, QuantNotice, QuantPageHeader } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { LIVE_ANALYSIS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
-import { formatOptionAction } from "@/features/predictions/format-action";
 import { IndexChartCard } from "./IndexChartCard";
-
-interface ActivePredictionCard {
-  readonly id: string;
-  readonly symbol: string;
-  readonly direction: string;
-  readonly status: string;
-  readonly suggestedEntry: number;
-  readonly stopLoss: number;
-  readonly targets: readonly number[];
-  readonly moveFromEntryPct: number | null;
-}
+import {
+  OverviewActiveCalls,
+  OverviewAttentionStrip,
+  type ActivePredictionCard,
+} from "./OverviewActiveCalls";
 
 function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
@@ -75,7 +63,10 @@ export function OverviewPage() {
   }, []);
 
   useEffect(() => {
-    void loadDashboardData();
+    const id = window.setTimeout(() => {
+      void loadDashboardData();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [loadDashboardData]);
 
   useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadDashboardData);
@@ -93,9 +84,9 @@ export function OverviewPage() {
   const vixRegime =
     vixValue === null || vixValue === undefined
       ? null
-      : vixValue < 14
+      : vixValue < VIX_REGIME_THRESHOLDS.calmMax
         ? copy.vixCalm
-        : vixValue <= 20
+        : vixValue <= VIX_REGIME_THRESHOLDS.normalMax
           ? copy.vixNormal
           : copy.vixElevated;
 
@@ -106,6 +97,8 @@ export function OverviewPage() {
         subtitle={copy.subtitle}
         action={<PageGuideButton guide={LIVE_ANALYSIS_GUIDE} />}
       />
+
+      <OverviewAttentionStrip calls={calls} />
 
       {showNotice ? (
         <QuantNotice
@@ -132,54 +125,30 @@ export function OverviewPage() {
               liveIndex?.changePct !== null && liveIndex?.changePct !== undefined
                 ? `${liveIndex.changePct >= 0 ? "+" : ""}${liveIndex.changePct.toFixed(2)}%`
                 : statusBadge;
-            return <QuantCard key={index.symbol} label={index.name} value={value} meta={meta} />;
+            const metaTone =
+              liveIndex?.changePct === null || liveIndex?.changePct === undefined
+                ? undefined
+                : liveIndex.changePct > 0
+                  ? ValueTone.POSITIVE
+                  : liveIndex.changePct < 0
+                    ? ValueTone.NEGATIVE
+                    : ValueTone.NEUTRAL;
+            return (
+              <QuantCard
+                key={index.symbol}
+                label={index.name}
+                value={value}
+                meta={meta}
+                metaTone={metaTone}
+              />
+            );
           })}
         </QuantCardGrid>
       </section>
 
       <IndexChartCard />
 
-      <section className="qa-stack">
-        <div className="qa-account-head">
-          <h2 className="qa-section-title">{copy.activeCallsHeading}</h2>
-          <Link href={AppRoute.PREDICTIONS} className="qa-link-subtle">
-            {copy.viewAllCalls}
-          </Link>
-        </div>
-        {calls.length > 0 ? (
-          <div className="qa-grid-3">
-            {calls.map((call) => (
-              <Link
-                key={call.id}
-                href={`${AppRoute.PREDICTIONS}/${call.id}`}
-                className="qa-news-link"
-              >
-                <QuantCard
-                  label={call.symbol}
-                  value={formatNum(call.suggestedEntry)}
-                  meta={`${copy.entryPrefix} · ${copy.stopPrefix} ${formatNum(call.stopLoss)} · ${copy.targetPrefix} ${formatNum(call.targets[0] ?? null)}`}
-                >
-                  <div className="qa-row-actions">
-                    <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-                      {formatOptionAction(call.symbol, call.direction)}
-                    </QuantBadge>
-                    <QuantBadge>{call.status}</QuantBadge>
-                    <Text variant="body-sm" color="muted">
-                      {call.moveFromEntryPct !== null
-                        ? `${call.moveFromEntryPct >= 0 ? "+" : ""}${call.moveFromEntryPct.toFixed(2)}%`
-                        : copy.emptyValue}
-                    </Text>
-                  </div>
-                </QuantCard>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <Text variant="body-sm" color="muted">
-            {copy.noActiveCalls}
-          </Text>
-        )}
-      </section>
+      <OverviewActiveCalls calls={calls} />
 
       <section className="qa-stack">
         <div className="qa-account-head">
@@ -209,8 +178,17 @@ export function OverviewPage() {
             label={UI_COPY.analytics.cards.avgR}
             value={
               summary?.tradeMetrics.avgR !== null && summary?.tradeMetrics.avgR !== undefined
-                ? `${summary.tradeMetrics.avgR.toFixed(2)}R`
+                ? `${summary.tradeMetrics.avgR >= 0 ? "+" : ""}${summary.tradeMetrics.avgR.toFixed(2)}R`
                 : copy.emptyValue
+            }
+            valueTone={
+              summary?.tradeMetrics.avgR === null || summary?.tradeMetrics.avgR === undefined
+                ? undefined
+                : summary.tradeMetrics.avgR > 0
+                  ? ValueTone.POSITIVE
+                  : summary.tradeMetrics.avgR < 0
+                    ? ValueTone.NEGATIVE
+                    : ValueTone.NEUTRAL
             }
           />
         </QuantCardGrid>

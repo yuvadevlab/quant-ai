@@ -14,7 +14,13 @@ from delayed_quotes import fetch_delayed_indices
 from indicators import atr_rma, ema
 from option_chain import StrikeRow, summarize_option_chain
 from options_math import OptionSide, black76_greeks, solve_implied_volatility
-from scanner import get_index_history, get_index_summary, get_latest_prices, scan_market_setups
+from scanner import (
+    estimate_option_prices,
+    get_index_history,
+    get_index_summary,
+    get_latest_prices,
+    scan_market_setups,
+)
 from structure import OhlcBar, detect_fvgs, detect_structure_events
 
 APP_ID = os.getenv("DEVLAB_APP_ID", "quantai")
@@ -115,6 +121,15 @@ class ScanRequest(BaseModel):
     max_calls: int = Field(default=6, ge=1, le=12)
 
 
+class ContractQuoteItem(BaseModel):
+    symbol: str = Field(min_length=3)
+    expiry: str = ""
+
+
+class EstimateOptionPricesRequest(BaseModel):
+    contracts: list[ContractQuoteItem] = Field(min_length=1)
+
+
 @app.get("/market/delayed-indices")
 def delayed_indices() -> dict[str, object]:
     """Personal-research delayed benchmark index quotes (never disguised as live)."""
@@ -166,6 +181,18 @@ def compute_scan(payload: ScanRequest) -> dict[str, object]:
         "freshness": "DELAYED" if setups else "UNAVAILABLE",
         "count": len(setups),
         "setups": setups,
+    }
+
+
+@app.post("/compute/estimate-option-prices")
+def compute_estimate_option_prices(payload: EstimateOptionPricesRequest) -> dict[str, object]:
+    """Re-prices active option contracts using delayed index spot, INDIA VIX, and remaining DTE."""
+    estimates = estimate_option_prices(
+        [{"symbol": c.symbol, "expiry": c.expiry} for c in payload.contracts]
+    )
+    return {
+        "freshness": "ESTIMATED" if estimates else "UNAVAILABLE",
+        "estimates": estimates,
     }
 
 

@@ -37,3 +37,50 @@ export const DEFAULT_INDICATOR_PERIODS = {
   bollingerStdDev: 2.0,
   swingPivotWidth: 2,
 } as const;
+
+/** Deterministic Setup Score bounds and tier cutoffs (0–100 scale). */
+export const SETUP_SCORE_THRESHOLDS = {
+  min: 5,
+  max: 95,
+  base: 60,
+  strongMin: 68,
+  moderateMin: 45,
+  targetHitScore: 95,
+  invalidatedScore: 15,
+  liveFreshnessBonus: 5,
+  strongMovePct: 20,
+  moderateMovePct: 8,
+  smallMovePct: 1,
+  adverseSmallPct: -3,
+  adverseModeratePct: -10,
+  adverseLargePct: -20,
+  strongMoveBonus: 25,
+  moderateMoveBonus: 16,
+  smallMoveBonus: 8,
+  adverseSmallPenalty: -10,
+  adverseModeratePenalty: -20,
+  adverseLargePenalty: -30,
+  expiryTodayPenalty: -20,
+  expiryOneDayPenalty: -10,
+  longDteMin: 5,
+  longDteBonus: 10,
+  normalDteBonus: 4,
+} as const;
+
+/** India VIX regime cutoffs for volatility labeling. */
+export const VIX_REGIME_THRESHOLDS = {
+  calmMax: 14,
+  normalMax: 20,
+} as const;
+
+/** Position reminder rule cutoffs shared between evaluators and page guides. */
+export const REMINDER_THRESHOLDS = {
+  expiryExitAlertMin: 14 * 60,
+  highThetaDays: 2,
+  highThetaMovePct: 5,
+  nearStopLossFraction: 0.25,
+  bookPartialFraction: 0.8,
+  liveStaleAgeMin: 30,
+  msPerDay: 86_400_000,
+  msPerMinute: 60_000,
+} as const;

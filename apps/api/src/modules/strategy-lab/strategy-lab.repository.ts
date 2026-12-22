@@ -8,6 +8,8 @@ import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
   QuantEngineRoute,
+  TradeExecutionMode,
+  type TradeDirection,
 } from "@quant-ai/shared-types";
 import { buildQuantEngineHeaders } from "../../common/engine-auth.util";
 
@@ -21,12 +23,12 @@ export interface EngineBacktestPayload {
   }[];
   readonly signals: readonly {
     signal_index: number;
-    side: "LONG" | "SHORT";
+    side: TradeDirection.LONG | TradeDirection.SHORT;
     stop_loss: number;
     target: number;
     max_hold_bars: number;
   }[];
-  readonly mode: "INTRADAY" | "DELIVERY";
+  readonly mode: TradeExecutionMode;
   readonly notional_inr: number;
 }
 

@@ -2,10 +2,10 @@
 
 /**
  * @file apps/web/src/features/predictions/components/PredictionDetailPage.tsx
- * @description Dedicated detail page for a single immutable prediction with levels, reasoning, Guide dialog, and linked evidence resources.
+ * @description Dedicated detail page for a single immutable prediction with levels, reasoning, and linked evidence.
  */
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import {
@@ -13,6 +13,7 @@ import {
   AppRoute,
   DEFAULT_SERVICE_URLS,
   QuantBadgeVariant,
+  ValueTone,
 } from "@quant-ai/shared-types";
 import {
   Heading,
@@ -20,23 +21,24 @@ import {
   QuantButton,
   QuantCard,
   QuantCardGrid,
-  QuantField,
-  QuantInput,
   QuantPageHeader,
   Text,
 } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { PREDICTION_DETAIL_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
-import { formatOptionAction } from "../format-action";
-
-interface PredictionResourceItem {
-  readonly id: string;
-  readonly title: string;
-  readonly url: string;
-  readonly source: string;
-  readonly publishedAt: string | null;
-}
+import { formatHybridContract, formatOptionAction } from "../format-action";
+import {
+  computeBreakeven,
+  computeLevelProgress,
+  computeSetupScore,
+  evaluatePositionReminder,
+  parseContractMeta,
+  ReminderSeverity,
+} from "../position-insights";
+import { PredictionLtpForm } from "./PredictionLtpForm";
+import { PredictionProgressCard } from "./PredictionProgressCard";
+import { PredictionResources, type PredictionResourceItem } from "./PredictionResources";
 
 interface PredictionDetail {
   readonly id: string;
@@ -70,17 +72,11 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
   const copy = UI_COPY.predictions;
   const [item, setItem] = useState<PredictionDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const [ltpValue, setLtpValue] = useState("");
-  const [setAsEntry, setSetAsEntry] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [ltpFeedback, setLtpFeedback] = useState<string | null>(null);
-  const [ltpError, setLtpError] = useState<string | null>(null);
 
   const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 
   useEffect(() => {
     let active = true;
-
     fetch(`${apiBase}${ApiRoute.PREDICTIONS}/${encodeURIComponent(id)}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: PredictionDetail | null) => {
@@ -93,44 +89,33 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
         setItem(null);
         setLoading(false);
       });
-
     return () => {
       active = false;
     };
   }, [apiBase, id]);
 
-  async function handleSaveLtp(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLtpFeedback(null);
-    setLtpError(null);
-
-    const parsed = Number.parseFloat(ltpValue);
-    if (!Number.isFinite(parsed) || parsed <= 0) {
-      setLtpError(copy.ltpForm.errorInvalid);
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const res = await fetch(`${apiBase}${ApiRoute.PREDICTIONS}/${encodeURIComponent(id)}/ltp`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ltp: parsed, setAsEntry }),
-      });
-      if (!res.ok) {
-        setLtpError(copy.ltpForm.errorSave);
-        return;
-      }
-      const updated = (await res.json()) as PredictionDetail;
-      setItem(updated);
-      setLtpValue("");
-      setLtpFeedback(copy.ltpForm.savedMessage);
-    } catch {
-      setLtpError(copy.ltpForm.errorSave);
-    } finally {
-      setSaving(false);
-    }
-  }
+  const contract = item ? formatHybridContract(item.symbol, item.name) : null;
+  const meta = item ? parseContractMeta(item.symbol, item.name) : null;
+  const breakeven = item ? computeBreakeven(item.symbol, item.suggestedEntry) : null;
+  const setupScore = item ? computeSetupScore(item) : null;
+  const reminder = item ? evaluatePositionReminder(item) : null;
+  const progress = item
+    ? computeLevelProgress(
+        item.suggestedEntry,
+        item.currentPrice,
+        item.stopLoss,
+        item.targets[0],
+        item.direction,
+      )
+    : null;
+  const reminderClass =
+    reminder?.severity === ReminderSeverity.CRITICAL
+      ? "qa-reminder-critical"
+      : reminder?.severity === ReminderSeverity.WARNING
+        ? "qa-reminder-warning"
+        : reminder?.severity === ReminderSeverity.POSITIVE
+          ? "qa-reminder-positive"
+          : "qa-reminder-info";
 
   return (
     <>
@@ -147,7 +132,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
         <Text variant="body-sm" color="muted">
           {copy.detailLoading}
         </Text>
-      ) : !item ? (
+      ) : !item || !contract || !meta || !setupScore ? (
         <QuantCard>
           <Text variant="body-sm" color="muted">
             {copy.detailNotFound}
@@ -156,16 +141,45 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
       ) : (
         <>
           <QuantPageHeader
-            title={item.name}
+            title={contract.primary}
             subtitle={`${item.strategyName} · v${item.strategyVersion} · ${item.confidenceMethodology}`}
             action={<PageGuideButton guide={PREDICTION_DETAIL_GUIDE} />}
           />
+
+          {reminder ? (
+            <div className={`qa-reminder-banner ${reminderClass}`} role="status">
+              <div className="qa-reminder-banner-main">
+                <span className={`qa-reminder-pill ${reminderClass}`}>{reminder.badge}</span>
+                <span>{reminder.message}</span>
+              </div>
+              {reminder.countdown ? <strong>{reminder.countdown}</strong> : null}
+            </div>
+          ) : null}
 
           <div className="qa-row-actions">
             <QuantBadge variant={QuantBadgeVariant.ACCENT}>
               {formatOptionAction(item.symbol, item.direction)}
             </QuantBadge>
+            {contract.subtext ? (
+              <QuantBadge>
+                {copy.detail.expiryLabel}: {contract.subtext}
+              </QuantBadge>
+            ) : null}
             <QuantBadge variant={QuantBadgeVariant.ACCENT}>{item.status}</QuantBadge>
+            <QuantBadge>
+              {copy.detail.setupScoreLabel}:{" "}
+              <span
+                className={
+                  setupScore.tone === ValueTone.POSITIVE
+                    ? "qa-value-positive"
+                    : setupScore.tone === ValueTone.NEGATIVE
+                      ? "qa-value-negative"
+                      : "qa-value-neutral"
+                }
+              >
+                {setupScore.score}/100 · {setupScore.tier}
+              </span>
+            </QuantBadge>
             <QuantBadge>
               {copy.detail.freshnessLabel}: {item.freshness}
             </QuantBadge>
@@ -174,9 +188,19 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             </QuantBadge>
             <QuantBadge>
               {copy.detail.moveLabel}:{" "}
-              {item.moveFromEntryPct !== null
-                ? `${item.moveFromEntryPct >= 0 ? "+" : ""}${item.moveFromEntryPct.toFixed(2)}%`
-                : "—"}
+              <span
+                className={
+                  item.moveFromEntryPct === null || item.moveFromEntryPct === 0
+                    ? "qa-value-neutral"
+                    : item.moveFromEntryPct > 0
+                      ? "qa-value-positive"
+                      : "qa-value-negative"
+                }
+              >
+                {item.moveFromEntryPct !== null
+                  ? `${item.moveFromEntryPct >= 0 ? "+" : ""}${item.moveFromEntryPct.toFixed(2)}%`
+                  : "—"}
+              </span>
             </QuantBadge>
           </div>
 
@@ -188,53 +212,37 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
               label={copy.detail.targetsLabel}
               value={item.targets.map(formatPrice).join(" / ")}
             />
+            <QuantCard
+              label={copy.detail.breakevenLabel}
+              value={breakeven !== null ? formatPrice(breakeven) : "—"}
+            />
+            <QuantCard
+              label={copy.detail.dteLabel}
+              value={
+                meta.daysToExpiry !== null
+                  ? meta.daysToExpiry <= 0
+                    ? "0d (Today)"
+                    : `${meta.daysToExpiry}d`
+                  : "—"
+              }
+              valueTone={
+                meta.daysToExpiry !== null && meta.daysToExpiry <= 1
+                  ? ValueTone.NEGATIVE
+                  : undefined
+              }
+            />
           </QuantCardGrid>
 
-          <QuantCard>
-            <form className="qa-stack" onSubmit={handleSaveLtp}>
-              <div>
-                <Heading as="h2" size="h4" className="qa-account-name">
-                  {copy.ltpForm.heading}
-                </Heading>
-                <Text variant="body-sm" color="muted">
-                  {copy.ltpForm.description}
-                </Text>
-              </div>
-              <div className="qa-inline-form-row">
-                <QuantField id="exact-ltp-input" label={copy.ltpForm.inputLabel}>
-                  <QuantInput
-                    id="exact-ltp-input"
-                    type="number"
-                    step="0.01"
-                    min="0.01"
-                    placeholder={copy.ltpForm.inputPlaceholder}
-                    value={ltpValue}
-                    onChange={(event) => setLtpValue(event.target.value)}
-                    required
-                  />
-                </QuantField>
-                <QuantButton type="submit" disabled={saving}>
-                  {saving ? copy.ltpForm.savingLabel : copy.ltpForm.submitLabel}
-                </QuantButton>
-              </div>
-              <label className="qa-checkbox-row">
-                <input
-                  type="checkbox"
-                  checked={setAsEntry}
-                  onChange={(event) => setSetAsEntry(event.target.checked)}
-                />
-                <Text variant="body-sm" color="muted">
-                  {copy.ltpForm.setAsEntryLabel}
-                </Text>
-              </label>
-              {ltpFeedback ? <Text variant="body-sm">{ltpFeedback}</Text> : null}
-              {ltpError ? (
-                <Text variant="body-sm" color="muted">
-                  {ltpError}
-                </Text>
-              ) : null}
-            </form>
-          </QuantCard>
+          {progress ? (
+            <PredictionProgressCard
+              progress={progress}
+              stopLoss={item.stopLoss}
+              suggestedEntry={item.suggestedEntry}
+              target1={item.targets[0] ?? null}
+            />
+          ) : null}
+
+          <PredictionLtpForm<PredictionDetail> id={id} apiBase={apiBase} onUpdated={setItem} />
 
           <section className="qa-stack">
             <QuantCard>
@@ -252,44 +260,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             </QuantCard>
           </section>
 
-          <section className="qa-stack">
-            <h2 className="qa-section-title">{copy.detail.resourcesHeading}</h2>
-            {item.resources.length > 0 ? (
-              <div className="qa-grid-2">
-                {item.resources.map((res) => (
-                  <a
-                    key={res.id}
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="qa-news-link"
-                  >
-                    <QuantCard
-                      label={res.source}
-                      meta={
-                        res.publishedAt
-                          ? new Date(res.publishedAt).toLocaleString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })
-                          : undefined
-                      }
-                    >
-                      <span className="qa-news-title">{res.title}</span>
-                    </QuantCard>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <QuantCard>
-                <Text variant="body-sm" color="muted">
-                  {copy.detail.noResources}
-                </Text>
-              </QuantCard>
-            )}
-          </section>
+          <PredictionResources resources={item.resources} />
         </>
       )}
     </>

@@ -29,6 +29,12 @@ export enum TradeDirection {
   NEUTRAL = "NEUTRAL",
 }
 
+/** Order action verbs rendered on option call badges. */
+export enum TradeAction {
+  BUY = "BUY",
+  SELL = "SELL",
+}
+
 /** Trading call and opportunity horizons. */
 export enum CallHorizon {
   INTRADAY = "INTRADAY",
@@ -206,4 +212,82 @@ export enum InstrumentFocus {
   EQUITY = "EQUITY",
   FUTURES = "FUTURES",
   OPTIONS_CHAIN = "OPTIONS_CHAIN",
+}
+
+/** Standard Indian index option contract side. */
+export enum OptionSide {
+  CALL = "CE",
+  PUT = "PE",
+}
+
+/** Human-readable option contract type labels. */
+export enum OptionContractType {
+  CALL = "CALL",
+  PUT = "PUT",
+}
+
+/** Semantic visual tone for numeric deltas, scores, and status progress. */
+export enum ValueTone {
+  POSITIVE = "positive",
+  NEGATIVE = "negative",
+  NEUTRAL = "neutral",
+}
+
+/** Conviction tier labels for deterministic Setup Score classification. */
+export enum SetupScoreTier {
+  STRONG = "Strong",
+  MODERATE = "Moderate",
+  WEAKENING = "Weakening",
+}
+
+/** Supported lookback ranges for index and VIX price charts. */
+export enum ChartRange {
+  D1 = "1D",
+  D5 = "5D",
+  M1 = "1M",
+  M3 = "3M",
+  M6 = "6M",
+  Y1 = "1Y",
+  ALL = "ALL",
+}
+
+/** Supported candle/bar spacing intervals for index and VIX charts. */
+export enum ChartInterval {
+  M1 = "1m",
+  M3 = "3m",
+  M5 = "5m",
+  M15 = "15m",
+  M30 = "30m",
+  H1 = "1h",
+  D1 = "1d",
+}
+
+/** Canonical snapshot source identifiers stored on DataSnapshot records. */
+export enum DataSourceId {
+  YAHOO_DELAYED_B76 = "yahoo-delayed-b76",
+  YAHOO_DELAYED_B76_REPRICE = "yahoo-delayed-b76-reprice",
+  MANUAL_EXACT_LTP = "manual-exact-ltp",
+}
+
+/** Execution mode for Strategy Lab backtests and Indian statutory costs. */
+export enum TradeExecutionMode {
+  INTRADAY = "INTRADAY",
+  DELIVERY = "DELIVERY",
+}
+
+/** Summary statistic keys displayed below index & VIX charts. */
+export enum ChartStatKey {
+  OPEN = "open",
+  PREV_CLOSE = "prevClose",
+  HIGH = "high",
+  LOW = "low",
+  WEEK_52_HIGH = "week52High",
+  WEEK_52_LOW = "week52Low",
+}
+
+/** Instrument segment classifications stored in PostgreSQL `instruments`. */
+export enum InstrumentSegment {
+  INDEX = "INDEX",
+  INDEX_OPTION = "INDEX_OPTION",
+  EQUITY = "EQUITY",
 }

@@ -21,6 +21,11 @@ export class MarketController {
     return this.marketService.getStatus();
   }
 
+  @Get("indices")
+  listIndices() {
+    return this.marketService.listIndices();
+  }
+
   @Get("history")
   getHistory(
     @Query("symbol") symbol = "NIFTY",

@@ -11,6 +11,7 @@ import pandas as pd
 import yfinance as yf
 
 from indicators import atr_rma, ema
+from delayed_quotes import fetch_delayed_indices
 from options_math import OptionSide, black76_greeks
 from structure import OhlcBar, detect_structure_events
 
@@ -424,3 +425,73 @@ def scan_market_setups(min_risk_reward: float = 1.5, max_calls: int = 6) -> list
         )
 
     return setups[:max_calls]
+
+
+def estimate_option_prices(contracts: list[dict[str, str]]) -> dict[str, dict[str, Any]]:
+    """Re-prices active option contracts using current delayed index spot, INDIA VIX, and remaining DTE."""
+    freshness, items = fetch_delayed_indices()
+    spots: dict[str, float] = {}
+    vix_pct = 14.0
+    for item in items:
+        sym = str(item.get("symbol", "")).upper()
+        last = item.get("last")
+        if last is None:
+            continue
+        if sym == "INDIAVIX":
+            vix_pct = max(8.0, min(60.0, float(last)))
+        else:
+            spots[sym] = float(last)
+
+    if not spots:
+        return {}
+
+    now_ist = datetime.now(timezone.utc).astimezone(IST)
+    sigma = vix_pct / 100.0
+    results: dict[str, dict[str, Any]] = {}
+
+    for contract in contracts:
+        symbol = str(contract.get("symbol", "")).strip()
+        expiry_raw = str(contract.get("expiry", "")).strip()
+        parts = symbol.split()
+        if len(parts) < 3:
+            continue
+        index_sym = parts[0].upper()
+        try:
+            strike = float(parts[1])
+        except ValueError:
+            continue
+        side_str = parts[2].upper()
+        if side_str not in ("CE", "PE"):
+            continue
+        spot = spots.get(index_sym)
+        if spot is None or spot <= 0:
+            continue
+
+        # Exact remaining fractional days to 15:30 IST on expiry date (min ~30 min floor).
+        days_left = 1.0
+        if expiry_raw:
+            try:
+                exp_date = datetime.fromisoformat(expiry_raw).date()
+                exp_dt = datetime(exp_date.year, exp_date.month, exp_date.day, 15, 30, tzinfo=IST)
+                remaining_sec = (exp_dt - now_ist).total_seconds()
+                days_left = max(0.02, remaining_sec / 86400.0)
+            except ValueError:
+                days_left = 1.0
+
+        greeks = black76_greeks(
+            forward=spot,
+            strike=strike,
+            time_to_expiry_years=days_left / 365.0,
+            risk_free_rate=0.065,
+            sigma=sigma,
+            side=OptionSide.CALL if side_str == "CE" else OptionSide.PUT,
+        )
+        results[symbol] = {
+            "price": round(max(0.05, float(greeks["price"])), 2),
+            "spot": round(spot, 2),
+            "vix": round(vix_pct, 2),
+            "daysToExpiry": round(days_left, 3),
+            "freshness": freshness,
+        }
+
+    return results
