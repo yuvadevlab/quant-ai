@@ -16,6 +16,7 @@ export enum MarketSession {
 export enum DataFreshness {
   LIVE = "LIVE",
   DELAYED = "DELAYED",
+  EOD = "EOD",
   HISTORICAL = "HISTORICAL",
   STALE = "STALE",
   ESTIMATED = "ESTIMATED",
@@ -262,6 +263,12 @@ export enum ChartInterval {
   D1 = "1d",
 }
 
+/** Renderer mode for the Live Analysis index chart card. */
+export enum ChartViewMode {
+  NATIVE = "native",
+  CANDLES = "candles",
+}
+
 /** Canonical snapshot source identifiers stored on DataSnapshot records. */
 export enum DataSourceId {
   YAHOO_DELAYED_B76 = "yahoo-delayed-b76",
@@ -290,4 +297,11 @@ export enum InstrumentSegment {
   INDEX = "INDEX",
   INDEX_OPTION = "INDEX_OPTION",
   EQUITY = "EQUITY",
+}
+
+/** Circuit-breaker states used by the hybrid market-data engine. */
+export enum CircuitState {
+  CLOSED = "CLOSED",
+  OPEN = "OPEN",
+  HALF_OPEN = "HALF_OPEN",
 }

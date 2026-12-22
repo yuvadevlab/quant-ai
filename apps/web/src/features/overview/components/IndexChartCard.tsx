@@ -10,9 +10,11 @@ import {
   ApiRoute,
   CORE_INDICES,
   ChartRange,
+  ChartViewMode,
   DEFAULT_SERVICE_URLS,
   DataFreshness,
   QuantBadgeVariant,
+  TRADINGVIEW_EXTERNAL_CHART,
 } from "@quant-ai/shared-types";
 import { QuantBadge, QuantButton, QuantCard, QuantSelect, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
@@ -22,23 +24,29 @@ import {
   type HistoryPoint,
   type IndexSummaryStats,
 } from "./index-chart.geometry";
+import { IndexChartCardHeader, type TrackedIndexItem } from "./IndexChartCardHeader";
 import { IndexChartSummaryGrid } from "./IndexChartSummaryGrid";
 import { IndexChartSvg } from "./IndexChartSvg";
+import { LightweightCandleChart } from "./LightweightCandleChart";
 
-interface TrackedIndex {
-  readonly symbol: string;
-  readonly name: string;
-}
-
-const DEFAULT_CHART_INDICES: readonly TrackedIndex[] = CORE_INDICES.map((item) => ({
+const DEFAULT_CHART_INDICES: readonly TrackedIndexItem[] = CORE_INDICES.map((item) => ({
   symbol: item.symbol === "INDIAVIX" ? "VIX" : item.symbol,
   name: item.name,
 }));
 
-export function IndexChartCard() {
+export interface IndexChartCardProps {
+  readonly defaultSymbol?: string;
+  readonly lockSymbol?: boolean;
+}
+
+export function IndexChartCard({
+  defaultSymbol = "NIFTY",
+  lockSymbol = false,
+}: IndexChartCardProps = {}) {
   const copy = UI_COPY.liveAnalysis;
-  const [indices, setIndices] = useState<readonly TrackedIndex[]>(DEFAULT_CHART_INDICES);
-  const [symbol, setSymbol] = useState("NIFTY");
+  const [indices, setIndices] = useState<readonly TrackedIndexItem[]>(DEFAULT_CHART_INDICES);
+  const [symbol, setSymbol] = useState(defaultSymbol);
+  const [viewMode, setViewMode] = useState<ChartViewMode>(ChartViewMode.NATIVE);
   const [range, setRange] = useState<string>(ChartRange.D1);
   const [interval, setInterval] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,7 +63,7 @@ export function IndexChartCard() {
     );
     fetch(`${apiBase}${ApiRoute.MARKET_INDICES}`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((rows: TrackedIndex[] | null) => {
+      .then((rows: TrackedIndexItem[] | null) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         setIndices(
           rows.map((item) => ({
@@ -114,24 +122,29 @@ export function IndexChartCard() {
   const activeModeLabel = interval ? `${range} · ${interval}` : range;
   const gradientId = `grad-${symbol}-${range}-${interval ?? "auto"}`;
   const strokeColor = geometry && geometry.returnPct >= 0 ? "var(--success)" : "var(--destructive)";
+  const tvSymbol =
+    TRADINGVIEW_EXTERNAL_CHART.symbols[symbol] ?? TRADINGVIEW_EXTERNAL_CHART.symbols.NIFTY;
+  const tradingViewUrl = `${TRADINGVIEW_EXTERNAL_CHART.baseUrl}?${new URLSearchParams({ symbol: tvSymbol ?? "NSE:NIFTY" }).toString()}`;
+
+  const activeIndexName =
+    indices.find((item) => item.symbol === symbol)?.name ??
+    CORE_INDICES.find((item) => item.symbol === symbol)?.name ??
+    symbol;
+  const latestClose = points.length > 0 ? points[points.length - 1]?.close : null;
 
   return (
     <section className="qa-stack">
-      <div className="qa-account-head">
-        <h2 className="qa-section-title">{copy.chartHeading}</h2>
-        <div className="qa-row-actions">
-          {indices.map((item) => (
-            <QuantButton
-              key={item.symbol}
-              size="sm"
-              variant={symbol === item.symbol ? "default" : "outline"}
-              onClick={() => setSymbol(item.symbol)}
-            >
-              {item.name}
-            </QuantButton>
-          ))}
-        </div>
-      </div>
+      <IndexChartCardHeader
+        symbol={symbol}
+        activeIndexName={activeIndexName}
+        latestClose={latestClose}
+        lockSymbol={lockSymbol}
+        viewMode={viewMode}
+        tradingViewUrl={tradingViewUrl}
+        indices={indices}
+        onViewModeChange={setViewMode}
+        onSymbolChange={setSymbol}
+      />
 
       <QuantCard>
         {loading && !geometry ? (
@@ -174,17 +187,24 @@ export function IndexChartCard() {
               </div>
             </div>
 
-            <IndexChartSvg
-              symbol={symbol}
-              range={range}
-              interval={interval}
-              activeModeLabel={activeModeLabel}
-              gradientId={gradientId}
-              strokeColor={strokeColor}
-              geometry={geometry}
-              hoverIndex={hoverIndex}
-              onHoverChange={setHoverIndex}
-            />
+            {viewMode === ChartViewMode.CANDLES ? (
+              <LightweightCandleChart
+                points={points}
+                isIntraday={range === ChartRange.D1 || range === ChartRange.D5 || Boolean(interval)}
+              />
+            ) : (
+              <IndexChartSvg
+                symbol={symbol}
+                range={range}
+                interval={interval}
+                activeModeLabel={activeModeLabel}
+                gradientId={gradientId}
+                strokeColor={strokeColor}
+                geometry={geometry}
+                hoverIndex={hoverIndex}
+                onHoverChange={setHoverIndex}
+              />
+            )}
           </>
         ) : (
           <Text variant="body-sm" color="muted">

@@ -62,7 +62,7 @@ export const PREDICTIONS_GUIDE: PageGuideContent = {
       term: "Contract Name & Expiry Label (W vs Monthly)",
       tag: "Contract Format",
       explanation:
-        "Top line matches broker terminals (like Zerodha Kite) so you can search fast. Subline spells out the exact expiry date, weekday, and whether it is a Weekly ('W') or Monthly contract.",
+        "Top line uses standard option-chain terminal notation so you can search fast. Subline spells out the exact expiry date, weekday, and whether it is a Weekly ('W') or Monthly contract.",
       example:
         "NIFTY 22nd W DEC 25450 CE = Weekly expiry Tue 22 Dec 2026, Strike 25,450, Call (CE). Monthly expiries drop 'W' (e.g., NIFTY DEC 25450 CE).",
     },

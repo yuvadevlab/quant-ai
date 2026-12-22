@@ -37,6 +37,12 @@ export interface PredictionResourceItem {
   readonly publishedAt: string | null;
 }
 
+export interface PredictionPricePoint {
+  readonly eventType: string;
+  readonly eventAt: string;
+  readonly price: number;
+}
+
 export interface PredictionListItem {
   readonly id: string;
   readonly symbol: string;
@@ -58,6 +64,7 @@ export interface PredictionListItem {
   readonly publishedAt: string;
   readonly freshness: string;
   readonly resources: readonly PredictionResourceItem[];
+  readonly priceHistory: readonly PredictionPricePoint[];
 }
 
 export interface EstimatedOptionQuote {

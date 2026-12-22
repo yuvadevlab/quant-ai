@@ -192,12 +192,34 @@
   }
 
   .qa-level-labels {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
+    position: relative;
+    height: 1.25rem;
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     font-size: 0.72rem;
     color: var(--muted-foreground);
+  }
+
+  .qa-level-label-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .qa-level-label-entry {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .qa-level-label-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    white-space: nowrap;
   }
 
   .qa-value-positive,

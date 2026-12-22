@@ -1,0 +1,38 @@
+{
+  "data_source": "SAMPLE_FIXTURE",
+  "is_live_market_data": false,
+  "note": "Synthetic sample fixture for local learning/testing only. Do NOT treat as real exchange prices.",
+  "underlying": "NIFTY",
+  "expiry": "2026-12-29",
+  "captured_at": "2026-12-22T09:40:00Z",
+  "spot": 25450.0,
+  "days_to_expiry": 7.0,
+  "risk_free_rate": 0.065,
+  "strikes": [
+    {
+      "strike": 25350,
+      "ce": { "ltp": 195.5, "bid": 194.8, "ask": 196.2, "volume": 124500, "oi": 1820000 },
+      "pe": { "ltp": 88.25, "bid": 87.7, "ask": 88.9, "volume": 198400, "oi": 3450000 }
+    },
+    {
+      "strike": 25400,
+      "ce": { "ltp": 158.0, "bid": 157.3, "ask": 158.7, "volume": 241200, "oi": 2650000 },
+      "pe": { "ltp": 106.5, "bid": 105.9, "ask": 107.1, "volume": 312000, "oi": 4120000 }
+    },
+    {
+      "strike": 25450,
+      "ce": { "ltp": 126.4, "bid": 125.8, "ask": 127.0, "volume": 489000, "oi": 3890000 },
+      "pe": { "ltp": 129.1, "bid": 128.4, "ask": 129.8, "volume": 456000, "oi": 4010000 }
+    },
+    {
+      "strike": 25500,
+      "ce": { "ltp": 98.75, "bid": 98.1, "ask": 99.4, "volume": 512000, "oi": 5420000 },
+      "pe": { "ltp": 156.2, "bid": 155.5, "ask": 156.9, "volume": 287000, "oi": 3180000 }
+    },
+    {
+      "strike": 25550,
+      "ce": { "ltp": 75.3, "bid": 74.7, "ask": 75.9, "volume": 374000, "oi": 4760000 },
+      "pe": { "ltp": 188.9, "bid": 188.0, "ask": 189.8, "volume": 165000, "oi": 2140000 }
+    }
+  ]
+}

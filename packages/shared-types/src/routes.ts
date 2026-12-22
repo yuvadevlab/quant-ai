@@ -5,7 +5,7 @@
 
 /** Canonical frontend route paths. */
 export enum AppRoute {
-  HOME = "/",
+  HOME = "/dashboard",
   PREDICTIONS = "/predictions",
   ANALYTICS = "/analytics",
   ASSISTANT = "/assistant",
@@ -13,6 +13,15 @@ export enum AppRoute {
   OPTIONS = "/options",
   STRATEGY_LAB = "/strategy-lab",
   PROFILE = "/profile",
+}
+
+/** Public unauthenticated SEO landing & documentation routes. */
+export enum PublicRoute {
+  WELCOME = "/",
+  FEATURES = "/features",
+  OPTIONS_GUIDE = "/options-guide",
+  ARCHITECTURE = "/architecture",
+  ABOUT = "/about",
 }
 
 /** Canonical backend API route prefixes (under /api/v1). */
@@ -25,6 +34,7 @@ export enum ApiRoute {
   MARKET_STATUS = "/api/v1/market/status",
   MARKET_HISTORY = "/api/v1/market/history",
   MARKET_INDICES = "/api/v1/market/indices",
+  MARKET_PROVIDERS = "/api/v1/market/providers",
   FRESHNESS_SOURCES = "/api/v1/freshness/sources",
   SOURCES = "/api/v1/sources",
   SOURCES_CRAWL = "/api/v1/sources/crawl",

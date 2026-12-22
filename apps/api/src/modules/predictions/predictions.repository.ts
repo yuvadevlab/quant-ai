@@ -45,6 +45,11 @@ export class PredictionsRepository {
         instrument: true,
         strategyVersion: { include: { strategy: true } },
         dataSnapshot: true,
+        events: {
+          where: { price: { not: null } },
+          orderBy: { eventAt: "asc" },
+          select: { eventType: true, eventAt: true, price: true },
+        },
       },
       orderBy: { publishedAt: "desc" },
       take: 100,
@@ -84,6 +89,13 @@ export class PredictionsRepository {
         publishedAt: row.publishedAt.toISOString(),
         freshness: row.dataSnapshot.freshness,
         resources,
+        priceHistory: row.events
+          .filter((ev) => ev.price !== null)
+          .map((ev) => ({
+            eventType: ev.eventType,
+            eventAt: ev.eventAt.toISOString(),
+            price: Number(ev.price),
+          })),
       };
     });
   }

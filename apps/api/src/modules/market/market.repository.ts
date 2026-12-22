@@ -1,6 +1,6 @@
 /**
  * @file apps/api/src/modules/market/market.repository.ts
- * @description Fetches delayed public benchmark index snapshots with honest unavailability fallback.
+ * @description Benchmark index snapshots and DB-tracked index catalog via MarketDataEngine.
  */
 
 import { Injectable } from "@nestjs/common";
@@ -15,14 +15,14 @@ import {
   type IndexSnapshot,
 } from "@quant-ai/shared-types";
 import { PrismaService } from "../../common/prisma.service";
-import { YahooDelayedAdapter } from "../market-data/yahoo-delayed.adapter";
+import { MarketDataEngine } from "../market-data/market-data.engine";
 
 const UNAVAILABLE_SOURCE_ID = "unavailable";
 
 @Injectable()
 export class MarketRepository {
   constructor(
-    private readonly yahooDelayedAdapter: YahooDelayedAdapter,
+    private readonly marketDataEngine: MarketDataEngine,
     private readonly prisma: PrismaService,
   ) {}
 
@@ -77,13 +77,9 @@ export class MarketRepository {
     indices: readonly IndexSnapshot[];
     sourceAvailable: boolean;
   }> {
-    try {
-      const delayed = await this.yahooDelayedAdapter.fetchIndexSnapshots();
-      if (delayed.length > 0) {
-        return { indices: delayed, sourceAvailable: true };
-      }
-    } catch {
-      // Fall through to explicit UNAVAILABLE below.
+    const result = await this.marketDataEngine.getIndexSnapshots();
+    if (result.indices.length > 0) {
+      return { indices: result.indices, sourceAvailable: result.sourceAvailable };
     }
 
     const tracked = await this.listTrackedIndices();
@@ -107,5 +103,9 @@ export class MarketRepository {
         },
       })),
     };
+  }
+
+  getProviderHealth() {
+    return this.marketDataEngine.getProviderHealth();
   }
 }

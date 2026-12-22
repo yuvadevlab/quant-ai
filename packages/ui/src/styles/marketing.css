@@ -1,0 +1,299 @@
+@layer dl-components {
+  .qa-mkt-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(
+        900px 420px at 14% -4%,
+        color-mix(in oklch, var(--primary) 13%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        760px 360px at 88% 4%,
+        color-mix(in oklch, var(--accent, var(--primary)) 11%, transparent),
+        transparent 60%
+      ),
+      var(--background);
+    color: var(--foreground);
+  }
+
+  .qa-mkt-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+    background: color-mix(in oklch, var(--background) 82%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .qa-mkt-header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.48rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-mkt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--foreground);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.02em;
+  }
+
+  .qa-mkt-mark {
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: calc(var(--radius) - 2px);
+    background: linear-gradient(
+      135deg,
+      var(--primary),
+      color-mix(in oklch, var(--primary) 72%, var(--foreground))
+    );
+    color: var(--primary-foreground);
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .qa-mkt-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-mkt-nav-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: calc(var(--radius) - 2px);
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .qa-mkt-nav-link:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+
+  .qa-mkt-nav-link-active {
+    color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 12%, transparent);
+    font-weight: 600;
+  }
+
+  .qa-mkt-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qa-mkt-theme-btn {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .qa-mkt-theme-btn:hover {
+    border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+    background: var(--muted);
+  }
+
+  .qa-mkt-main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.35rem;
+  }
+
+  .qa-mkt-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.05rem;
+    max-width: 790px;
+    padding: 1.25rem 0 0.5rem;
+  }
+
+  .qa-mkt-hero-title {
+    margin: 0;
+    font-size: clamp(2.05rem, 4.5vw, 3.15rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-weight: 750;
+  }
+
+  .qa-mkt-hero-sub {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--muted-foreground);
+    max-width: 66ch;
+  }
+
+  .qa-mkt-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    padding-top: 0.35rem;
+  }
+
+  .qa-mkt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .qa-mkt-card {
+    background: color-mix(in oklch, var(--card) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition:
+      border-color 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .qa-mkt-card:hover {
+    border-color: color-mix(in oklch, var(--primary) 38%, var(--border));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -20px color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+
+  .qa-mkt-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .qa-mkt-card-body {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--muted-foreground);
+  }
+  .qa-mkt-step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .qa-mkt-step {
+    background: color-mix(in oklch, var(--card) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition:
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .qa-mkt-step:hover {
+    border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+    transform: translateY(-2px);
+  }
+  .qa-mkt-step-num {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .qa-mkt-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .qa-mkt-section-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .qa-mkt-banner {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--primary) 10%, var(--card)),
+      color-mix(in oklch, var(--card) 96%, transparent)
+    );
+    border: 1px solid color-mix(in oklch, var(--primary) 26%, var(--border));
+    border-radius: calc(var(--radius) + 2px);
+    padding: 1.45rem 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .qa-mkt-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .qa-mkt-faq-item {
+    background: color-mix(in oklch, var(--card) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .qa-mkt-footer {
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 768px) {
+    .qa-mkt-grid,
+    .qa-mkt-step-grid {
+      grid-template-columns: 1fr;
+    }
+    .qa-mkt-nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+    .qa-mkt-main {
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  }
+}

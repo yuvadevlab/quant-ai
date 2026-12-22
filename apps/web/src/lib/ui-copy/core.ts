@@ -41,6 +41,7 @@ export const CORE_UI_COPY = {
   freshness: {
     [DataFreshness.LIVE]: "Live",
     [DataFreshness.DELAYED]: "Delayed",
+    [DataFreshness.EOD]: "EOD",
     [DataFreshness.HISTORICAL]: "Historical",
     [DataFreshness.STALE]: "Stale",
     [DataFreshness.ESTIMATED]: "Estimated",
@@ -55,6 +56,9 @@ export const CORE_UI_COPY = {
       "Public index source is currently unavailable. Zero synthetic or fabricated prices are rendered.",
     emptyValue: "—",
     chartHeading: "Index Price Chart",
+    chartModeNative: "Line",
+    chartModeCandles: "Candles",
+    chartOpenTradingView: "TradingView",
     chartUnavailable: "Historical index bars are temporarily unavailable.",
     chartLoading: "Loading chart data...",
     chartHighLabel: "High:",

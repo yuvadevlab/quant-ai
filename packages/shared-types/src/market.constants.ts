@@ -84,3 +84,31 @@ export const REMINDER_THRESHOLDS = {
   msPerDay: 86_400_000,
   msPerMinute: 60_000,
 } as const;
+
+/** Public TradingView chart link base URL and symbol mappings for external tab inspection. */
+export const TRADINGVIEW_EXTERNAL_CHART = {
+  baseUrl: "https://www.tradingview.com/chart/",
+  optionsChainBaseUrl: "https://in.tradingview.com/symbols/",
+  symbols: {
+    NIFTY: "NSE:NIFTY",
+    BANKNIFTY: "NSE:BANKNIFTY",
+    SENSEX: "BSE:SENSEX",
+    VIX: "NSE:INDIAVIX",
+    INDIAVIX: "NSE:INDIAVIX",
+  } as Readonly<Record<string, string>>,
+  optionsChainSlugs: {
+    NIFTY: "NSE-NIFTY",
+    BANKNIFTY: "NSE-BANKNIFTY",
+    SENSEX: "BSE-SENSEX",
+  } as Readonly<Record<string, string>>,
+} as const;
+
+/** Multi-tier stop-loss and target offsets relative to suggested entry. */
+export const RISK_LADDER_OFFSETS = {
+  slTightPct: 0.15,
+  slBalancedPct: 0.25,
+  slWidePct: 0.35,
+  targetSafePct: 0.3,
+  targetPrimaryPct: 0.5,
+  targetRunnerPct: 0.8,
+} as const;

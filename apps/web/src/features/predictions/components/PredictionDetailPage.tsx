@@ -8,16 +8,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import {
-  ApiRoute,
-  AppRoute,
-  DEFAULT_SERVICE_URLS,
-  QuantBadgeVariant,
-  ValueTone,
-} from "@quant-ai/shared-types";
+import { ApiRoute, AppRoute, DEFAULT_SERVICE_URLS, ValueTone } from "@quant-ai/shared-types";
 import {
   Heading,
-  QuantBadge,
   QuantButton,
   QuantCard,
   QuantCardGrid,
@@ -25,9 +18,10 @@ import {
   Text,
 } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { IndexChartCard } from "@/features/overview/components/IndexChartCard";
 import { PREDICTION_DETAIL_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
-import { formatHybridContract, formatOptionAction } from "../format-action";
+import { formatHybridContract } from "../format-action";
 import {
   computeBreakeven,
   computeLevelProgress,
@@ -36,9 +30,11 @@ import {
   parseContractMeta,
   ReminderSeverity,
 } from "../position-insights";
+import { PredictionContractChart, type ContractPricePoint } from "./PredictionContractChart";
 import { PredictionLtpForm } from "./PredictionLtpForm";
 import { PredictionProgressCard } from "./PredictionProgressCard";
 import { PredictionResources, type PredictionResourceItem } from "./PredictionResources";
+import { PredictionStatusBadges } from "./PredictionStatusBadges";
 
 interface PredictionDetail {
   readonly id: string;
@@ -61,6 +57,7 @@ interface PredictionDetail {
   readonly publishedAt: string;
   readonly freshness: string;
   readonly resources: readonly PredictionResourceItem[];
+  readonly priceHistory?: readonly ContractPricePoint[];
 }
 
 function formatPrice(value: number | null): string {
@@ -156,53 +153,16 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             </div>
           ) : null}
 
-          <div className="qa-row-actions">
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-              {formatOptionAction(item.symbol, item.direction)}
-            </QuantBadge>
-            {contract.subtext ? (
-              <QuantBadge>
-                {copy.detail.expiryLabel}: {contract.subtext}
-              </QuantBadge>
-            ) : null}
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>{item.status}</QuantBadge>
-            <QuantBadge>
-              {copy.detail.setupScoreLabel}:{" "}
-              <span
-                className={
-                  setupScore.tone === ValueTone.POSITIVE
-                    ? "qa-value-positive"
-                    : setupScore.tone === ValueTone.NEGATIVE
-                      ? "qa-value-negative"
-                      : "qa-value-neutral"
-                }
-              >
-                {setupScore.score}/100 · {setupScore.tier}
-              </span>
-            </QuantBadge>
-            <QuantBadge>
-              {copy.detail.freshnessLabel}: {item.freshness}
-            </QuantBadge>
-            <QuantBadge>
-              {copy.detail.riskRewardLabel}: {item.riskReward}R
-            </QuantBadge>
-            <QuantBadge>
-              {copy.detail.moveLabel}:{" "}
-              <span
-                className={
-                  item.moveFromEntryPct === null || item.moveFromEntryPct === 0
-                    ? "qa-value-neutral"
-                    : item.moveFromEntryPct > 0
-                      ? "qa-value-positive"
-                      : "qa-value-negative"
-                }
-              >
-                {item.moveFromEntryPct !== null
-                  ? `${item.moveFromEntryPct >= 0 ? "+" : ""}${item.moveFromEntryPct.toFixed(2)}%`
-                  : "—"}
-              </span>
-            </QuantBadge>
-          </div>
+          <PredictionStatusBadges
+            symbol={item.symbol}
+            direction={item.direction}
+            expirySubtext={contract.subtext}
+            status={item.status}
+            setupScore={setupScore}
+            freshness={item.freshness}
+            riskReward={item.riskReward}
+            moveFromEntryPct={item.moveFromEntryPct}
+          />
 
           <QuantCardGrid>
             <QuantCard label={copy.detail.entryLabel} value={formatPrice(item.suggestedEntry)} />
@@ -243,6 +203,19 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
           ) : null}
 
           <PredictionLtpForm<PredictionDetail> id={id} apiBase={apiBase} onUpdated={setItem} />
+
+          <PredictionContractChart
+            title={contract.primary}
+            freshness={item.freshness}
+            suggestedEntry={item.suggestedEntry}
+            currentPrice={item.currentPrice}
+            stopLoss={item.stopLoss}
+            target1={item.targets[0] ?? null}
+            publishedAt={item.publishedAt}
+            priceHistory={item.priceHistory ?? []}
+          />
+
+          <IndexChartCard defaultSymbol={meta.index} lockSymbol />
 
           <section className="qa-stack">
             <QuantCard>

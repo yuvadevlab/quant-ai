@@ -15,6 +15,7 @@ import { MarketController } from "./modules/market/market.controller";
 import { MarketService } from "./modules/market/market.service";
 import { MarketRepository } from "./modules/market/market.repository";
 import { YahooDelayedAdapter } from "./modules/market-data/yahoo-delayed.adapter";
+import { MarketDataEngine } from "./modules/market-data/market-data.engine";
 import { SourcesController } from "./modules/sources/sources.controller";
 import { SourcesService } from "./modules/sources/sources.service";
 import { SourcesRepository } from "./modules/sources/sources.repository";
@@ -74,6 +75,7 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     RealtimeEventsService,
     SchedulerService,
     YahooDelayedAdapter,
+    MarketDataEngine,
     SourcesRepository,
     SourcesService,
     MarketRepository,
