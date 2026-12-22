@@ -9,6 +9,7 @@ import { QuantBadgeVariant, ValueTone } from "@quant-ai/shared-types";
 import { QuantBadge } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatOptionAction } from "../format-action";
+import { formatPredictionStatus, getPredictionStatusVariant } from "../format-status";
 import type { SetupScoreResult } from "../position-insights";
 
 export interface PredictionStatusBadgesProps {
@@ -44,7 +45,9 @@ export function PredictionStatusBadges({
           {copy.expiryLabel}: {expirySubtext}
         </QuantBadge>
       ) : null}
-      <QuantBadge variant={QuantBadgeVariant.ACCENT}>{status}</QuantBadge>
+      <QuantBadge variant={getPredictionStatusVariant(status)}>
+        {formatPredictionStatus(status)}
+      </QuantBadge>
       <QuantBadge>
         {copy.setupScoreLabel}:{" "}
         <span

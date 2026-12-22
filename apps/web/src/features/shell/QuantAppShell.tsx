@@ -131,7 +131,7 @@ function AuthenticatedQuantShell({
       brandTagline={UI_COPY.brand.tagline}
       brandMark={<QuantLogo size={28} />}
       collapsed={collapsed}
-      fillViewport={pathname === AppRoute.ASSISTANT}
+      fillViewport={pathname === AppRoute.ASSISTANT || pathname === AppRoute.PREDICTIONS}
       onToggleCollapse={handleToggleCollapse}
       navItems={UI_COPY.nav.map((item) => ({
         href: item.route,

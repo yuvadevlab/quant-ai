@@ -374,22 +374,25 @@
   .qa-page-header {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.2rem;
+    flex: 1 1 0%;
+    min-width: 0;
   }
 
   .qa-page-title {
     margin: 0;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     font-weight: 650;
     letter-spacing: -0.025em;
+    line-height: 1.25;
   }
 
   .qa-page-subtitle {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: var(--muted-foreground);
-    max-width: 68ch;
-    line-height: 1.5;
+    line-height: 1.4;
+    overflow-wrap: break-word;
   }
 
   .qa-section-title {

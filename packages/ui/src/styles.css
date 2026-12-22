@@ -17,6 +17,8 @@
 @import "./styles/panels.css";
 @import "./styles/forms.css";
 @import "./styles/tables.css";
+@import "./styles/data-table.css";
+@import "./styles/toolbar.css";
 @import "./styles/dialogs.css";
 @import "./styles/marketing.css";
 

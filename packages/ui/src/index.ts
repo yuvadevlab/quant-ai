@@ -7,14 +7,18 @@ import "./styles.css";
 
 export * from "./components/QuantBadge";
 export * from "./components/QuantCard";
+export * from "./components/QuantDataTable";
+export * from "./components/QuantFilterChips";
 export * from "./components/QuantForm";
 export * from "./components/QuantInfoDialog";
 export * from "./components/QuantLogo";
 export * from "./components/QuantNotice";
 export * from "./components/QuantPageHeader";
+export * from "./components/QuantPagination";
 export * from "./components/QuantPanels";
 export * from "./components/QuantShell";
 export * from "./components/QuantTable";
+export * from "./components/QuantTablePageContainer";
 
 export {
   Alert,
@@ -29,6 +33,7 @@ export {
   CardHeader,
   CardTitle,
   CodeBlock,
+  DataTable,
   Dialog,
   DialogBody,
   DialogClose,
@@ -66,5 +71,12 @@ export {
   TooltipTrigger,
 } from "@yuva-devlab/ui";
 
-export { AgentChat, AgentChatLayout } from "@yuva-devlab/agent-ui";
-export type { AgentChatTransportConfig } from "@yuva-devlab/agent-ui";
+export { AgentChat, AgentChatLayout, AgentMessageRole } from "@yuva-devlab/agent-ui";
+export type {
+  AgentChatMessageItem,
+  AgentChatThread,
+  AgentChatTransportConfig,
+  AgentPersistedMessageMetadata,
+  AgentThreadAdapter,
+} from "@yuva-devlab/agent-ui";
+export type { DataTableColumn, DataTablePaginationConfig, DataTableProps } from "@yuva-devlab/ui";

@@ -5,9 +5,10 @@
  * @description Clickable prediction row showing hybrid contract metadata, reminders, action side, and move %.
  */
 
-import { PredictionStatus, QuantBadgeVariant } from "@quant-ai/shared-types";
+import { QuantBadgeVariant } from "@quant-ai/shared-types";
 import { QuantBadge, TableCell, TableRow } from "@quant-ai/ui";
 import { formatHybridContract, formatOptionAction } from "../format-action";
+import { formatPredictionStatus, getPredictionStatusVariant } from "../format-status";
 import {
   computeSetupScore,
   evaluatePositionReminder,
@@ -96,14 +97,8 @@ export function PredictionsTableRow({
       <TableCell>{formatPrice(row.stopLoss)}</TableCell>
       <TableCell>{formatPrice(row.targets[0] ?? null)}</TableCell>
       <TableCell>
-        <QuantBadge
-          variant={
-            row.status === PredictionStatus.TARGET_HIT || row.status === PredictionStatus.TRIGGERED
-              ? QuantBadgeVariant.ACCENT
-              : QuantBadgeVariant.DEFAULT
-          }
-        >
-          {row.status}
+        <QuantBadge variant={getPredictionStatusVariant(row.status)}>
+          {formatPredictionStatus(row.status)}
         </QuantBadge>
       </TableCell>
     </TableRow>

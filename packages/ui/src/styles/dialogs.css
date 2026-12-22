@@ -1,14 +1,33 @@
 @layer dl-components {
   .qa-page-header-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+
+  .qa-page-header-row > :last-child:not(.qa-page-header) {
+    flex-shrink: 0;
+  }
+
+  .qa-page-header-row .qa-row-actions {
+    margin-top: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 
   .qa-info-btn {
-    white-space: nowrap;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    color: var(--muted-foreground);
+  }
+
+  .qa-info-btn:hover {
+    color: var(--foreground);
   }
 
   .qa-dialog-body {

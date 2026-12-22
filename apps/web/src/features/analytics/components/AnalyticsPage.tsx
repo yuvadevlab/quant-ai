@@ -30,6 +30,10 @@ import {
 } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { formatHybridContract } from "@/features/predictions/format-action";
+import {
+  formatPredictionStatus,
+  getPredictionStatusVariant,
+} from "@/features/predictions/format-status";
 import { ANALYTICS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
@@ -216,7 +220,9 @@ export function AnalyticsPage() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <QuantBadge variant={QuantBadgeVariant.ACCENT}>{row.status}</QuantBadge>
+                    <QuantBadge variant={getPredictionStatusVariant(row.status)}>
+                      {formatPredictionStatus(row.status)}
+                    </QuantBadge>
                   </TableCell>
                   <TableCell>{formatPrice(row.suggestedEntry)}</TableCell>
                   <TableCell>{formatPrice(row.currentPrice)}</TableCell>

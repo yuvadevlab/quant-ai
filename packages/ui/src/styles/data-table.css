@@ -1,0 +1,235 @@
+/**
+ * @file packages/ui/src/styles/data-table.css
+ * @description Ledger table shell, sticky header, pagination footer, and viewport container matching FinAI.
+ */
+
+@layer dl-components {
+  .qa-table-page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .qa-table-page-container {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .qa-table-page-header {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .qa-table-page-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    padding-top: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .qa-table-page-body {
+      min-height: 0;
+    }
+  }
+
+  .qa-dt-shell {
+    background-color: var(--card);
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: var(--card-radius, 1rem);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .qa-dt-shell--fill {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .qa-dt-scroll-area {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .qa-dt {
+    width: 100%;
+    min-width: 35rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .qa-dt-thead {
+    background-color: var(--card);
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    line-height: 1.4285714;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .qa-dt-thead--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 0 0 var(--border);
+  }
+
+  .qa-dt-th {
+    padding-inline: 1rem;
+    padding-block: 0.75rem;
+  }
+
+  .qa-dt-tbody {
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  }
+
+  .qa-dt-tbody tr {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    transition: background-color 150ms ease;
+  }
+
+  .qa-dt-tbody tr:hover {
+    background-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+  }
+
+  .qa-dt-row--interactive {
+    cursor: pointer;
+  }
+
+  .qa-dt-td {
+    padding-inline: 1rem;
+    padding-block: 0.75rem;
+    font-weight: 500;
+  }
+
+  .qa-dt-empty {
+    padding-inline: 1.5rem;
+    padding-block: 2.5rem;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+
+  .qa-dt-cell--right {
+    text-align: right;
+  }
+
+  .qa-dt-cell--number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qa-dt-pagination-footer {
+    flex-shrink: 0;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    background-color: var(--card);
+  }
+
+  .qa-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    padding-block: 0.625rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (min-width: 640px) {
+    .qa-pagination {
+      gap: 1rem;
+      padding-inline: 1.5rem;
+      padding-block: 0.875rem;
+    }
+  }
+
+  .qa-pagination-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .qa-pagination-info {
+    font-weight: 500;
+  }
+
+  .qa-pagination-current {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .qa-pagination-items-total {
+    margin-left: 0.25rem;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .qa-pagination-size {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qa-pagination-size-label {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .qa-pagination-size-label {
+      display: inline;
+    }
+  }
+
+  .qa-pagination-size-trigger {
+    height: 2rem;
+    width: 4.375rem;
+    font-size: 0.75rem;
+  }
+
+  .qa-pagination-size-item {
+    font-size: 0.75rem;
+  }
+
+  .qa-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qa-pagination-btn {
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .qa-pagination-btn-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}

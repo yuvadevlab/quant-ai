@@ -38,6 +38,7 @@ import { NewsController } from "./modules/news/news.controller";
 import { NewsService } from "./modules/news/news.service";
 import { NewsRepository } from "./modules/news/news.repository";
 import { AssistantController } from "./modules/assistant/assistant.controller";
+import { AssistantRepository } from "./modules/assistant/assistant.repository";
 import { AssistantService } from "./modules/assistant/assistant.service";
 import { McpController } from "./modules/mcp/mcp.controller";
 import { AuthController } from "./modules/auth/auth.controller";
@@ -92,6 +93,7 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     StrategyLabService,
     NewsRepository,
     NewsService,
+    AssistantRepository,
     AssistantService,
     AuthService,
     ProfileRepository,

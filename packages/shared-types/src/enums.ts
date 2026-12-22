@@ -194,6 +194,10 @@ export enum RealtimeEventType {
 export enum QuantBadgeVariant {
   DEFAULT = "default",
   ACCENT = "accent",
+  INFO = "info",
+  WARNING = "warning",
+  SUCCESS = "success",
+  DANGER = "danger",
 }
 
 /** User display currency preference. */
