@@ -2,10 +2,10 @@
 
 /**
  * @file apps/web/src/features/predictions/components/PredictionsPage.tsx
- * @description Live predictions table with scan progress bar and navigation to /predictions/[id] detail pages.
+ * @description Live predictions ledger matching FinAI's TransactionsPage layout with pinned header/toolbar and docked pagination.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ApiRoute,
@@ -20,55 +20,39 @@ import {
   QuantBadge,
   QuantButton,
   QuantCard,
+  QuantDataTable,
   QuantPageHeader,
-  QuantTable,
-  TableCell,
-  TableRow,
+  QuantTablePageContainer,
   Text,
 } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { PREDICTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
-import { formatOptionAction } from "../format-action";
+import { buildPredictionColumns, type PredictionTableRow } from "./predictions-columns";
+import { PredictionsToolbar } from "./PredictionsToolbar";
 
-interface PredictionItem {
-  readonly id: string;
-  readonly symbol: string;
-  readonly name: string;
-  readonly direction: string;
-  readonly horizon: string;
-  readonly status: string;
-  readonly strategyName: string;
-  readonly strategyVersion: string;
-  readonly suggestedEntry: number;
-  readonly currentPrice: number | null;
-  readonly moveFromEntryPct: number | null;
-  readonly stopLoss: number;
-  readonly targets: readonly number[];
-  readonly riskReward: number;
-  readonly publishedAt: string;
-  readonly freshness: string;
-}
+const FILTER_ALL = "All";
+const DEFAULT_PAGE_SIZE = 20;
 
 function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 }
 
-function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
-  return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
-}
-
 export function PredictionsPage() {
   const copy = UI_COPY.predictions;
   const router = useRouter();
-  const [rows, setRows] = useState<readonly PredictionItem[]>([]);
+  const [rows, setRows] = useState<readonly PredictionTableRow[]>([]);
   const [scanning, setScanning] = useState(false);
   const [scanPct, setScanPct] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const [summary, setSummary] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [indexFilter, setIndexFilter] = useState(FILTER_ALL);
+  const [statusFilter, setStatusFilter] = useState(FILTER_ALL);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
   const loadPredictions = useCallback(async () => {
     try {
@@ -77,7 +61,7 @@ export function PredictionsPage() {
         setError(copy.errorLoad);
         return;
       }
-      setRows((await res.json()) as PredictionItem[]);
+      setRows((await res.json()) as PredictionTableRow[]);
       setError(null);
     } catch {
       setError(copy.errorLoad);
@@ -85,10 +69,41 @@ export function PredictionsPage() {
   }, [copy.errorLoad]);
 
   useEffect(() => {
-    void loadPredictions();
+    const id = window.setTimeout(() => {
+      void loadPredictions();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [loadPredictions]);
 
   useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadPredictions);
+
+  const columns = useMemo(() => buildPredictionColumns(copy.tableHeaders), [copy.tableHeaders]);
+
+  const filteredRows = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return rows.filter((row) => {
+      if (indexFilter !== FILTER_ALL && !row.symbol.toUpperCase().startsWith(indexFilter)) {
+        return false;
+      }
+      if (statusFilter !== FILTER_ALL && row.status !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        row.symbol.toLowerCase().includes(q) ||
+        row.name.toLowerCase().includes(q) ||
+        row.strategyName.toLowerCase().includes(q)
+      );
+    });
+  }, [rows, search, indexFilter, statusFilter]);
+
+  const totalItems = filteredRows.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const pagedRows = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredRows.slice(start, start + pageSize);
+  }, [filteredRows, safePage, pageSize]);
 
   const handleScan = async () => {
     setScanning(true);
@@ -145,115 +160,102 @@ export function PredictionsPage() {
   };
 
   return (
-    <>
-      <QuantPageHeader
-        title={copy.title}
-        subtitle={copy.subtitle}
-        action={<PageGuideButton guide={PREDICTIONS_GUIDE} />}
-      />
-
-      <section className="qa-stack">
-        <div className="qa-account-head">
-          <h2 className="qa-section-title">{copy.tableHeading}</h2>
-          <div className="qa-row-actions">
-            <QuantButton
-              variant="outline"
-              onClick={handleRefresh}
-              disabled={refreshing || rows.length === 0}
-            >
-              {refreshing ? copy.refreshingButton : copy.refreshButton}
-            </QuantButton>
-            <QuantButton onClick={handleScan} disabled={scanning}>
-              {scanning ? copy.scanningButton : copy.scanButton}
-            </QuantButton>
-          </div>
-        </div>
-
-        {scanning ? (
-          <QuantCard>
-            <div className="qa-progress-head">
-              <Text variant="body-sm" color="muted">
-                {copy.scanningStatus}
-              </Text>
-              <Text variant="body-sm" color="muted">
-                {scanPct}%
-              </Text>
-            </div>
-            <Progress value={scanPct} aria-label={copy.scanProgressAria} />
-          </QuantCard>
-        ) : null}
-
-        {summary ? (
-          <Text variant="body-sm" color="muted">
-            {summary}
-          </Text>
-        ) : null}
-
-        {rows.length > 0 ? (
-          <Text variant="body-sm" color="muted">
-            {copy.clickRowHint}
-          </Text>
-        ) : null}
-
-        {error ? (
-          <Text variant="body-sm" className="qa-error">
-            {error}
-          </Text>
-        ) : null}
-
-        <QuantTable headers={copy.tableHeaders}>
-          {rows.length > 0 ? (
-            rows.map((row) => {
-              const moveText =
-                row.moveFromEntryPct !== null
-                  ? `${row.moveFromEntryPct >= 0 ? "+" : ""}${row.moveFromEntryPct.toFixed(2)}%`
-                  : "—";
-              return (
-                <TableRow
-                  key={row.id}
-                  className="qa-table-row-clickable"
-                  onClick={() => router.push(`${AppRoute.PREDICTIONS}/${row.id}`)}
+    <QuantTablePageContainer
+      header={
+        <>
+          <QuantPageHeader
+            title={copy.title}
+            subtitle={copy.subtitle}
+            action={
+              <div className="qa-row-actions">
+                <QuantButton
+                  variant="outline"
+                  onClick={handleRefresh}
+                  disabled={refreshing || rows.length === 0}
                 >
-                  <TableCell>{row.symbol}</TableCell>
-                  <TableCell>
-                    <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-                      {formatOptionAction(row.symbol, row.direction)}
-                    </QuantBadge>
-                  </TableCell>
-                  <TableCell>{formatPrice(row.suggestedEntry)}</TableCell>
-                  <TableCell>{formatPrice(row.currentPrice)}</TableCell>
-                  <TableCell>{moveText}</TableCell>
-                  <TableCell>{formatPrice(row.stopLoss)}</TableCell>
-                  <TableCell>{formatPrice(row.targets[0] ?? null)}</TableCell>
-                  <TableCell>
-                    <QuantBadge
-                      variant={
-                        row.status === "TARGET_HIT" || row.status === "TRIGGERED"
-                          ? QuantBadgeVariant.ACCENT
-                          : QuantBadgeVariant.DEFAULT
-                      }
-                    >
-                      {row.status}
-                    </QuantBadge>
-                  </TableCell>
-                </TableRow>
-              );
-            })
-          ) : (
-            <TableRow>
-              <TableCell colSpan={copy.tableHeaders.length}>
-                <div className="qa-table-empty">
-                  <p className="qa-table-empty-title">{copy.emptyTitle}</p>
-                  <p className="qa-table-empty-desc">{copy.emptyDescription}</p>
-                  <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-                    {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
-                  </QuantBadge>
-                </div>
-              </TableCell>
-            </TableRow>
-          )}
-        </QuantTable>
-      </section>
-    </>
+                  {refreshing ? copy.refreshingButton : copy.refreshButton}
+                </QuantButton>
+                <QuantButton onClick={handleScan} disabled={scanning}>
+                  {scanning ? copy.scanningButton : copy.scanButton}
+                </QuantButton>
+                <PageGuideButton guide={PREDICTIONS_GUIDE} />
+              </div>
+            }
+          />
+
+          {scanning ? (
+            <QuantCard>
+              <div className="qa-progress-head">
+                <Text variant="body-sm" color="muted">
+                  {copy.scanningStatus}
+                </Text>
+                <Text variant="body-sm" color="muted">
+                  {scanPct}%
+                </Text>
+              </div>
+              <Progress value={scanPct} aria-label={copy.scanProgressAria} />
+            </QuantCard>
+          ) : null}
+
+          {summary ? (
+            <Text variant="body-sm" color="muted">
+              {summary}
+            </Text>
+          ) : null}
+
+          {error ? (
+            <Text variant="body-sm" className="qa-error">
+              {error}
+            </Text>
+          ) : null}
+
+          <PredictionsToolbar
+            search={search}
+            onSearchChange={(val) => {
+              setSearch(val);
+              setPage(1);
+            }}
+            indexFilter={indexFilter}
+            onIndexFilterChange={(val) => {
+              setIndexFilter(val);
+              setPage(1);
+            }}
+            statusFilter={statusFilter}
+            onStatusFilterChange={(val) => {
+              setStatusFilter(val);
+              setPage(1);
+            }}
+          />
+        </>
+      }
+    >
+      <QuantDataTable<PredictionTableRow>
+        fillViewport
+        data={pagedRows}
+        columns={columns}
+        rowKey={(row) => row.id}
+        onRowClick={(row) => router.push(`${AppRoute.PREDICTIONS}/${row.id}`)}
+        emptyState={
+          <div className="qa-table-empty">
+            <p className="qa-table-empty-title">{copy.emptyTitle}</p>
+            <p className="qa-table-empty-desc">{copy.emptyDescription}</p>
+            <QuantBadge variant={QuantBadgeVariant.ACCENT}>
+              {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
+            </QuantBadge>
+          </div>
+        }
+        pagination={{
+          currentPage: safePage,
+          totalPages,
+          pageSize,
+          totalItems,
+          onPageChange: (nextPage) => setPage(nextPage),
+          onPageSizeChange: (nextSize) => {
+            setPageSize(nextSize);
+            setPage(1);
+          },
+        }}
+      />
+    </QuantTablePageContainer>
   );
 }

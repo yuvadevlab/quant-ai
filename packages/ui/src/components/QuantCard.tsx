@@ -6,31 +6,57 @@
 import type { ReactNode } from "react";
 import { Card } from "@yuva-devlab/ui";
 
+export type QuantValueTone = "positive" | "negative" | "neutral";
+
 export interface QuantCardProps {
   label?: string;
   value?: string;
+  valueTone?: QuantValueTone;
   meta?: string;
+  metaTone?: QuantValueTone;
   hint?: string;
   badge?: ReactNode;
   children?: ReactNode;
 }
 
-export function QuantCard({ label, value, meta, hint, badge, children }: QuantCardProps) {
+function toneClass(tone?: QuantValueTone): string {
+  if (tone === "positive") return " qa-value-positive";
+  if (tone === "negative") return " qa-value-negative";
+  if (tone === "neutral") return " qa-value-neutral";
+  return "";
+}
+
+export function QuantCard({
+  label,
+  value,
+  valueTone,
+  meta,
+  metaTone,
+  hint,
+  badge,
+  children,
+}: QuantCardProps) {
   return (
     <Card className="qa-card">
       {badge !== undefined ? (
         <div className="qa-card-head">
           <div className="qa-card-titles">
             {label !== undefined ? <span className="qa-card-label">{label}</span> : null}
-            {meta !== undefined ? <span className="qa-card-meta">{meta}</span> : null}
+            {meta !== undefined ? (
+              <span className={`qa-card-meta${toneClass(metaTone)}`}>{meta}</span>
+            ) : null}
           </div>
           {badge}
         </div>
       ) : (
         <>
           {label !== undefined ? <span className="qa-card-label">{label}</span> : null}
-          {value !== undefined ? <span className="qa-card-value">{value}</span> : null}
-          {meta !== undefined ? <span className="qa-card-meta">{meta}</span> : null}
+          {value !== undefined ? (
+            <span className={`qa-card-value${toneClass(valueTone)}`}>{value}</span>
+          ) : null}
+          {meta !== undefined ? (
+            <span className={`qa-card-meta${toneClass(metaTone)}`}>{meta}</span>
+          ) : null}
         </>
       )}
       {hint !== undefined ? <span className="qa-hint">{hint}</span> : null}

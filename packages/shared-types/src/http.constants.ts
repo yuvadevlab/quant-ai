@@ -15,9 +15,14 @@ export const DEFAULT_SERVICE_URLS = {
 export const DEFAULT_HTTP_TIMEOUTS = {
   MARKET_DATA_MS: 8_000,
   QUANT_ENGINE_MS: 5_000,
+  QUANT_SCAN_MS: 25_000,
+  QUANT_REPRICE_MS: 15_000,
   HEALTH_PROBE_MS: 3_000,
   AI_GATEWAY_MS: 30_000,
 } as const;
+
+/** Canonical HTTP content-type value for JSON payloads. */
+export const CONTENT_TYPE_JSON = "application/json";
 
 /** DevLab AI Studio Gateway integration defaults and env keys. */
 export const AI_STUDIO_CONFIG = {

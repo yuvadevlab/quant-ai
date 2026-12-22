@@ -23,6 +23,34 @@
     border-color: color-mix(in oklch, var(--primary) 24%, transparent);
   }
 
+  .qa-badge.qa-badge-info,
+  .dl-badge.qa-badge.qa-badge-info {
+    background: color-mix(in oklch, var(--info, var(--primary)) 14%, transparent);
+    color: var(--info, var(--primary));
+    border-color: color-mix(in oklch, var(--info, var(--primary)) 32%, transparent);
+  }
+
+  .qa-badge.qa-badge-warning,
+  .dl-badge.qa-badge.qa-badge-warning {
+    background: color-mix(in oklch, var(--warning) 16%, transparent);
+    color: color-mix(in oklch, var(--warning) 85%, var(--foreground));
+    border-color: color-mix(in oklch, var(--warning) 36%, transparent);
+  }
+
+  .qa-badge.qa-badge-success,
+  .dl-badge.qa-badge.qa-badge-success {
+    background: color-mix(in oklch, var(--success) 15%, transparent);
+    color: var(--success);
+    border-color: color-mix(in oklch, var(--success) 34%, transparent);
+  }
+
+  .qa-badge.qa-badge-danger,
+  .dl-badge.qa-badge.qa-badge-danger {
+    background: color-mix(in oklch, var(--destructive) 14%, transparent);
+    color: var(--destructive);
+    border-color: color-mix(in oklch, var(--destructive) 34%, transparent);
+  }
+
   .qa-table-empty .qa-badge,
   .qa-table-empty .dl-badge.qa-badge {
     align-self: center;

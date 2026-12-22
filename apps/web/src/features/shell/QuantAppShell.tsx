@@ -2,7 +2,7 @@
 
 /**
  * @file apps/web/src/features/shell/QuantAppShell.tsx
- * @description Client shell adapter binding Next.js routing, profile link, and live data status.
+ * @description Client shell adapter routing public SEO pages without authenticated shell or API polling.
  */
 
 import { useEffect, useState, type ReactNode } from "react";
@@ -17,8 +17,8 @@ import {
   Sigma,
   Target,
 } from "lucide-react";
-import { AppRoute, DataFreshness, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { Avatar, AvatarFallback, QuantBadge, QuantShell } from "@quant-ai/ui";
+import { AppRoute, DataFreshness, PublicRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
+import { Avatar, AvatarFallback, QuantBadge, QuantLogo, QuantShell } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
@@ -29,6 +29,7 @@ import {
 } from "./market-session";
 
 const SIDEBAR_STORAGE_KEY = "quantai-sidebar-collapsed";
+const PUBLIC_ROUTE_SET = new Set<string>(Object.values(PublicRoute));
 
 const NAV_ICONS: Record<AppRoute, ReactNode> = {
   [AppRoute.HOME]: <Activity size={16} aria-hidden="true" />,
@@ -59,6 +60,20 @@ function getInitials(name: string): string {
 
 export function QuantAppShell({ children }: QuantAppShellProps) {
   const pathname = usePathname();
+  // Return early so public SEO pages never trigger useLiveStatus() polling or auth shell hooks.
+  if (PUBLIC_ROUTE_SET.has(pathname)) {
+    return <>{children}</>;
+  }
+  return <AuthenticatedQuantShell pathname={pathname}>{children}</AuthenticatedQuantShell>;
+}
+
+function AuthenticatedQuantShell({
+  pathname,
+  children,
+}: {
+  readonly pathname: string;
+  readonly children: ReactNode;
+}) {
   const { user } = useAuth();
   const live = useLiveStatus();
   const [collapsed, setCollapsed] = useState(false);
@@ -67,14 +82,17 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
   const [pauseExpiry, setPauseExpiry] = useState(false);
 
   useEffect(() => {
-    if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true") {
-      setCollapsed(true);
-    }
-    setSession(getMarketSessionSnapshot());
+    const initTimer = window.setTimeout(() => {
+      if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true") {
+        setCollapsed(true);
+      }
+      setSession(getMarketSessionSnapshot());
+    }, 0);
     const clockTimer = window.setInterval(() => {
       setSession(getMarketSessionSnapshot());
     }, 30_000);
     return () => {
+      window.clearTimeout(initTimer);
       window.clearInterval(clockTimer);
     };
   }, []);
@@ -111,9 +129,9 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
     <QuantShell
       brandName={UI_COPY.brand.name}
       brandTagline={UI_COPY.brand.tagline}
-      brandMark="Q"
+      brandMark={<QuantLogo size={28} />}
       collapsed={collapsed}
-      fillViewport={pathname === AppRoute.ASSISTANT}
+      fillViewport={pathname === AppRoute.ASSISTANT || pathname === AppRoute.PREDICTIONS}
       onToggleCollapse={handleToggleCollapse}
       navItems={UI_COPY.nav.map((item) => ({
         href: item.route,

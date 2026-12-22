@@ -4,6 +4,7 @@
  */
 
 import "reflect-metadata";
+import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { ApiRoute } from "@quant-ai/shared-types";
 import { AppModule } from "./app.module";
@@ -24,7 +25,7 @@ async function bootstrap(): Promise<void> {
 
   const port = Number(process.env.API_PORT ?? process.env.PORT ?? 4003);
   await app.listen(port);
-  console.log(`QuantAI API listening on http://localhost:${port}`);
+  new Logger("Bootstrap").log(`QuantAI API listening on http://localhost:${port}`);
 }
 
 void bootstrap();

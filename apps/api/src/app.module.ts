@@ -15,6 +15,7 @@ import { MarketController } from "./modules/market/market.controller";
 import { MarketService } from "./modules/market/market.service";
 import { MarketRepository } from "./modules/market/market.repository";
 import { YahooDelayedAdapter } from "./modules/market-data/yahoo-delayed.adapter";
+import { MarketDataEngine } from "./modules/market-data/market-data.engine";
 import { SourcesController } from "./modules/sources/sources.controller";
 import { SourcesService } from "./modules/sources/sources.service";
 import { SourcesRepository } from "./modules/sources/sources.repository";
@@ -37,6 +38,7 @@ import { NewsController } from "./modules/news/news.controller";
 import { NewsService } from "./modules/news/news.service";
 import { NewsRepository } from "./modules/news/news.repository";
 import { AssistantController } from "./modules/assistant/assistant.controller";
+import { AssistantRepository } from "./modules/assistant/assistant.repository";
 import { AssistantService } from "./modules/assistant/assistant.service";
 import { McpController } from "./modules/mcp/mcp.controller";
 import { AuthController } from "./modules/auth/auth.controller";
@@ -74,6 +76,7 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     RealtimeEventsService,
     SchedulerService,
     YahooDelayedAdapter,
+    MarketDataEngine,
     SourcesRepository,
     SourcesService,
     MarketRepository,
@@ -90,6 +93,7 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     StrategyLabService,
     NewsRepository,
     NewsService,
+    AssistantRepository,
     AssistantService,
     AuthService,
     ProfileRepository,

@@ -32,9 +32,16 @@ export interface QuantInfoButtonProps {
 
 export function QuantInfoButton({ label, onClick }: QuantInfoButtonProps) {
   return (
-    <Button type="button" variant="outline" size="sm" className="qa-info-btn" onClick={onClick}>
-      <Info size={14} aria-hidden="true" />
-      <span>{label}</span>
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className="qa-info-btn"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+    >
+      <Info size={16} aria-hidden="true" />
     </Button>
   );
 }

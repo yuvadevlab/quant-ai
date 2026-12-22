@@ -25,18 +25,16 @@ import { ASSISTANT_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
+import { createQuantThreadAdapter } from "../assistant-thread-adapter";
 
 export function AssistantChatPage() {
   const copy = UI_COPY.modules.assistant;
   const { token } = useAuth();
   const status = useLiveStatus();
 
-  const transport = useMemo<AgentChatTransportConfig>(() => {
-    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
-      /\/+$/,
-      "",
-    );
+  const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
 
+  const transport = useMemo<AgentChatTransportConfig>(() => {
     return {
       streamUrl: `${apiBase}${ApiRoute.ASSISTANT_CHAT}`,
       appSlug: AI_STUDIO_CONFIG.DEFAULT_APP_SLUG,
@@ -48,7 +46,9 @@ export function AssistantChatPage() {
         modelId,
       }),
     };
-  }, [token]);
+  }, [apiBase, token]);
+
+  const threadAdapter = useMemo(() => createQuantThreadAdapter(apiBase, token), [apiBase, token]);
 
   const badgeLabel = status.aiConfigured
     ? copy.gatewayReadyBadge
@@ -80,8 +80,10 @@ export function AssistantChatPage() {
       <div className="qa-chat-frame">
         <AgentChat
           transport={transport}
+          threadAdapter={threadAdapter}
           layout={AgentChatLayout.FULL}
-          showSidebar={false}
+          showSidebar
+          defaultSidebarOpen
           showTraceInspector={false}
           starterPrompts={[...copy.starterPrompts]}
         />

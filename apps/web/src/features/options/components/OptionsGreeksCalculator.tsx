@@ -5,9 +5,8 @@
  * @description Interactive Black-76 Greeks and IV solver calling /api/v1/options/greeks.
  */
 
-import { useState, type FormEvent } from "react";
-import { DEFAULT_SERVICE_URLS } from "@quant-ai/shared-types";
-import { ApiRoute } from "@quant-ai/shared-types";
+import { useState, type SyntheticEvent } from "react";
+import { ApiRoute, DEFAULT_SERVICE_URLS, OptionSide } from "@quant-ai/shared-types";
 import {
   QuantButton,
   QuantCard,
@@ -29,8 +28,8 @@ interface GreeksResult {
 }
 
 const OPTION_SIDES = {
-  CALL: "CE",
-  PUT: "PE",
+  CALL: OptionSide.CALL,
+  PUT: OptionSide.PUT,
 } as const;
 
 type OptionSideValue = (typeof OPTION_SIDES)[keyof typeof OPTION_SIDES];
@@ -49,7 +48,7 @@ export function OptionsGreeksCalculator() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<GreeksResult | null>(null);
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
 

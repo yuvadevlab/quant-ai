@@ -3,6 +3,8 @@
  * @description Barrel export for client theme and auth providers.
  */
 
-export { AuthProvider, useAuth } from "./auth/AuthProvider";
+export { AuthProvider } from "./auth/AuthProvider";
+export { useAuth } from "./auth/use-auth";
 export type { AuthContextValue, AuthUser } from "./auth/auth-context";
-export { ThemeMode, ThemeProvider, useTheme, type ThemeContextValue } from "./theme/ThemeProvider";
+export { ThemeProvider } from "./theme/ThemeProvider";
+export { ThemeMode, useTheme, type ThemeContextValue } from "./theme/theme-context";

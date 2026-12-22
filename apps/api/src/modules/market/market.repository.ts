@@ -1,23 +1,46 @@
 /**
  * @file apps/api/src/modules/market/market.repository.ts
- * @description Fetches delayed public benchmark index snapshots with honest unavailability fallback.
+ * @description Benchmark index snapshots and DB-tracked index catalog via MarketDataEngine.
  */
 
 import { Injectable } from "@nestjs/common";
 import {
   CORE_INDICES,
+  ChartRange,
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
   DataFreshness,
+  InstrumentSegment,
+  QuantEngineRoute,
   type IndexSnapshot,
 } from "@quant-ai/shared-types";
-import { YahooDelayedAdapter } from "../market-data/yahoo-delayed.adapter";
+import { PrismaService } from "../../common/prisma.service";
+import { MarketDataEngine } from "../market-data/market-data.engine";
 
 const UNAVAILABLE_SOURCE_ID = "unavailable";
 
 @Injectable()
 export class MarketRepository {
-  constructor(private readonly yahooDelayedAdapter: YahooDelayedAdapter) {}
+  constructor(
+    private readonly marketDataEngine: MarketDataEngine,
+    private readonly prisma: PrismaService,
+  ) {}
+
+  async listTrackedIndices(): Promise<
+    readonly { readonly symbol: string; readonly name: string }[]
+  > {
+    try {
+      const rows = await this.prisma.instrument.findMany({
+        where: { segment: InstrumentSegment.INDEX, isActive: true },
+        orderBy: { symbol: "asc" },
+        select: { symbol: true, name: true },
+      });
+      if (rows.length > 0) return rows;
+    } catch {
+      // Fall back to canonical seed definitions if DB is temporarily unreachable.
+    }
+    return CORE_INDICES;
+  }
 
   async fetchIndexHistory(symbol: string, days: number, range?: string, interval?: string) {
     const engineUrl = (process.env.QUANT_ENGINE_URL ?? DEFAULT_SERVICE_URLS.QUANT_ENGINE).replace(
@@ -31,7 +54,7 @@ export class MarketRepository {
 
     try {
       const res = await fetch(
-        `${engineUrl}/market/index-history?symbol=${safeSymbol}&days=${safeDays}${rangeParam}${intervalParam}`,
+        `${engineUrl}${QuantEngineRoute.MARKET_INDEX_HISTORY}?symbol=${safeSymbol}&days=${safeDays}${rangeParam}${intervalParam}`,
         { signal: AbortSignal.timeout(DEFAULT_HTTP_TIMEOUTS.MARKET_DATA_MS) },
       );
       if (res.ok) {
@@ -43,7 +66,7 @@ export class MarketRepository {
 
     return {
       symbol: symbol.toUpperCase(),
-      range: (range ?? "3M").toUpperCase(),
+      range: (range ?? ChartRange.M3).toUpperCase(),
       interval: interval ?? null,
       freshness: DataFreshness.UNAVAILABLE,
       points: [],
@@ -54,19 +77,16 @@ export class MarketRepository {
     indices: readonly IndexSnapshot[];
     sourceAvailable: boolean;
   }> {
-    try {
-      const delayed = await this.yahooDelayedAdapter.fetchIndexSnapshots();
-      if (delayed.length > 0) {
-        return { indices: delayed, sourceAvailable: true };
-      }
-    } catch {
-      // Fall through to explicit UNAVAILABLE below.
+    const result = await this.marketDataEngine.getIndexSnapshots();
+    if (result.indices.length > 0) {
+      return { indices: result.indices, sourceAvailable: result.sourceAvailable };
     }
 
+    const tracked = await this.listTrackedIndices();
     const now = new Date().toISOString();
     return {
       sourceAvailable: false,
-      indices: CORE_INDICES.map((item) => ({
+      indices: tracked.map((item) => ({
         symbol: item.symbol,
         name: item.name,
         last: null,
@@ -83,5 +103,9 @@ export class MarketRepository {
         },
       })),
     };
+  }
+
+  getProviderHealth() {
+    return this.marketDataEngine.getProviderHealth();
   }
 }

@@ -8,6 +8,7 @@ import { QuantBadge, QuantEmptyState, QuantPageHeader } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { OPTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
+import { EstimatedOptionChain } from "./EstimatedOptionChain";
 import { OptionsGreeksCalculator } from "./OptionsGreeksCalculator";
 
 export function OptionsPage() {
@@ -19,6 +20,7 @@ export function OptionsPage() {
         subtitle={copy.subtitle}
         action={<PageGuideButton guide={OPTIONS_GUIDE} />}
       />
+      <EstimatedOptionChain />
       <OptionsGreeksCalculator />
       <QuantEmptyState
         title={copy.emptyTitle}

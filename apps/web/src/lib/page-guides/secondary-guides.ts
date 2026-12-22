@@ -1,33 +1,34 @@
 /**
  * @file apps/web/src/lib/page-guides/secondary-guides.ts
- * @description Plain-English guides for Assistant and Config pages.
+ * @description Plain-English guides for Assistant, Config, and Profile pages.
  */
 
 import type { PageGuideContent } from "./types";
 
 export const ASSISTANT_GUIDE: PageGuideContent = {
   title: "Using the AI Research Assistant",
-  description: "How to ask grounded research questions while keeping every number deterministic.",
+  description:
+    "Ask plain-English questions about trends, option Greeks, calls, and news — backed by deterministic tools.",
   items: [
     {
-      term: "What to Ask",
+      term: "What to Ask (Newbie to Pro)",
       tag: "How to Use",
       explanation:
-        "Once connected, ask the assistant to summarize recent announcements, explain why a call hit stop-loss or target, compare strategy drawdowns, or walk through option Greeks for a strike.",
+        "Ask to explain any chart term, walk through an option call's risk/reward, compare expiry theta decay, or summarize crawled RBI/SEBI and market headlines.",
       example:
-        '"Summarize today\'s corporate filings affecting NIFTY BANK and explain current data freshness."',
+        '"Explain why a 1-day expiry NIFTY CE loses value fast if the market stays sideways."',
     },
     {
       term: "DevLab AI Studio Gateway",
       tag: "Centralized AI",
       explanation:
-        "All model routing, fallbacks, and usage tracking run through DevLab AI Studio Gateway. QuantAI never stores duplicate LLM keys.",
+        "All LLM routing, fallbacks, and usage tracking run securely through DevLab AI Studio Gateway.",
     },
     {
-      term: "Deterministic Read-Only Tools (MCP)",
-      tag: "No Hallucinated Math",
+      term: "No Hallucinated Math",
+      tag: "Safety",
       explanation:
-        "Prices, Greeks, freshness, and predictions are fetched via deterministic tools. The AI explains the evidence — it does not invent numbers.",
+        "Prices, Greeks, freshness, and predictions come from QuantAI's deterministic engine and database. The assistant explains evidence — it should never invent live prices.",
     },
   ],
 };
@@ -35,31 +36,25 @@ export const ASSISTANT_GUIDE: PageGuideContent = {
 export const CONFIG_GUIDE: PageGuideContent = {
   title: "Configuration Console Guide",
   description:
-    "What each setting controls, when to change it, and why every update is versioned safely.",
+    "Manage public crawl sources, monitor live ingestion progress, and review versioned research defaults.",
   items: [
     {
-      term: "How to Use This Page",
-      tag: "Step by Step",
+      term: "Configured Public Sources & Run Crawl Job",
+      tag: "Live Ingestion",
       explanation:
-        "Review the active baseline settings for each group below. This view is currently read-only; once connected to storage, edits create a new version (v2, v3, …) with instant rollback instead of overwriting history.",
+        "Shows approved HTTPS RSS feeds and regulatory portals (Economic Times, LiveMint, RBI, SEBI). Click 'Run Crawl Job' to queue an asynchronous refresh — the live progress bar tracks Total, Completed, Skipped, and Failed items in real time.",
     },
     {
-      term: "Intelligence Sources & Freshness",
-      tag: "What to Change",
+      term: "Why Crawling Respects Permissions",
+      tag: "Safety",
       explanation:
-        "Manage approved public RSS feeds, regulatory circulars, and research URLs under INTELLIGENCE_SOURCES. Tune REFRESH_AND_FRESHNESS thresholds to control when quotes and articles are labeled Delayed, Historical, or Stale.",
+        "Sources check robots.txt, block unsafe internal URLs, and deduplicate headlines automatically. Anti-bot gated sites are never scraped.",
     },
     {
-      term: "Indicators, Strategy, Options & Risk",
-      tag: "Why It Matters",
+      term: "Versioned Defaults (v1 Active)",
+      tag: "Auditability",
       explanation:
-        "Tune INDICATOR_PERIODS, STRATEGY_PARAMETERS, OPTIONS_THRESHOLDS, and RISK_AND_COSTS only when testing a new methodology. Past predictions stay permanently linked to the exact snapshot version used when they were published.",
-    },
-    {
-      term: "Protected Credentials",
-      tag: "Security",
-      explanation:
-        "Sensitive credentials are never displayed or edited here, and custom scripts cannot be run from this console.",
+        "Strategy, freshness, indicator, and risk thresholds are versioned so every past prediction stays tied to the exact baseline used when it was published.",
     },
   ],
 };
@@ -67,19 +62,25 @@ export const CONFIG_GUIDE: PageGuideContent = {
 export const PROFILE_GUIDE: PageGuideContent = {
   title: "Profile & Preferences Guide",
   description:
-    "Manage your DevLab Portal single sign-on session and appearance settings in one place.",
+    "Manage your DevLab Portal sign-in session, Light/Dark theme, and default research preferences.",
   items: [
     {
       term: "DevLab Portal SSO",
       tag: "Account",
       explanation:
-        "QuantAI delegates authentication to DevLab Portal RS256 SSO instead of storing separate passwords. Sign in once at Portal to unlock all DevLab apps.",
+        "QuantAI uses DevLab Portal single sign-on (RS256) so you never maintain separate passwords across ecosystem apps.",
     },
     {
-      term: "Light & Dark Theme",
-      tag: "Appearance",
+      term: "Appearance (Light & Dark Theme)",
+      tag: "Comfort",
       explanation:
-        "Your theme choice is stored locally in this browser and applies immediately across every page, table, code block, and dialog.",
+        "Switch between the crisp slate-blue Light theme and calm charcoal-slate Dark theme. Applied instantly across every chart, table, and dialog.",
+    },
+    {
+      term: "Default Research Preferences",
+      tag: "Personalization",
+      explanation:
+        "Save your preferred currency (INR/USD), exchange (NSE/BSE), call horizon, and instrument focus (such as Options Chain) synced to your profile.",
     },
   ],
 };

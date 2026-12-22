@@ -14,8 +14,11 @@
   }
 
   .qa-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     text-align: left;
-    padding: 0.6rem 0.62rem;
+    padding: 0.48rem 0.62rem;
     font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -27,7 +30,7 @@
   }
 
   .qa-table td {
-    padding: 0.6rem 0.62rem;
+    padding: 0.48rem 0.62rem;
     border-bottom: 1px solid var(--border);
     font-family: var(--font-mono, "JetBrains Mono", monospace);
     color: var(--foreground);
@@ -74,6 +77,211 @@
 
   .qa-table-row-clickable:hover {
     background: var(--accent);
+  }
+
+  .qa-contract-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    white-space: nowrap;
+  }
+
+  .qa-contract-primary {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .qa-contract-sub {
+    font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+  }
+
+  .qa-reminder-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 0.1rem 0.42rem;
+    margin-top: 0.15rem;
+    border-radius: 999px;
+    font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+  }
+
+  .qa-reminder-critical {
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+    border-color: color-mix(in srgb, var(--destructive) 28%, transparent);
+  }
+
+  .qa-reminder-warning {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  }
+
+  .qa-reminder-positive {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    border-color: color-mix(in srgb, var(--success) 28%, transparent);
+  }
+
+  .qa-reminder-info {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 12%, transparent);
+    border-color: color-mix(in srgb, var(--info) 28%, transparent);
+  }
+
+  .qa-reminder-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .qa-reminder-banner-main {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-level-track {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--muted);
+    margin: 0.65rem 0 0.45rem;
+    overflow: visible;
+  }
+
+  .qa-level-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+
+  .qa-level-fill-positive {
+    background: var(--success);
+  }
+
+  .qa-level-fill-negative {
+    background: var(--destructive);
+  }
+
+  .qa-level-entry-tick {
+    position: absolute;
+    top: -0.2rem;
+    bottom: -0.2rem;
+    width: 2px;
+    background: var(--foreground);
+    opacity: 0.55;
+    transform: translateX(-50%);
+  }
+
+  .qa-level-labels {
+    position: relative;
+    height: 1.25rem;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.72rem;
+    color: var(--muted-foreground);
+  }
+
+  .qa-level-label-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .qa-level-label-entry {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .qa-level-label-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .qa-value-positive,
+  .qa-table td.qa-value-positive {
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  .qa-value-negative,
+  .qa-table td.qa-value-negative {
+    color: var(--destructive);
+    font-weight: 600;
+  }
+
+  .qa-value-neutral,
+  .qa-table td.qa-value-neutral {
+    color: var(--muted-foreground);
+  }
+
+  .qa-dt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-dt-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .qa-dt-search {
+    width: 15rem;
+    max-width: 100%;
+    height: 2.1rem;
+  }
+
+  .qa-dt-select {
+    width: 9.5rem;
+    height: 2.1rem;
+  }
+
+  .qa-dt-pagesize {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .qa-dt-pagesize-label {
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+  }
+
+  .qa-dt-select-sm {
+    width: 4.5rem;
+    height: 2.1rem;
   }
 
   .qa-textarea {

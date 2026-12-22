@@ -5,7 +5,7 @@
 
 /** Canonical frontend route paths. */
 export enum AppRoute {
-  HOME = "/",
+  HOME = "/dashboard",
   PREDICTIONS = "/predictions",
   ANALYTICS = "/analytics",
   ASSISTANT = "/assistant",
@@ -13,6 +13,15 @@ export enum AppRoute {
   OPTIONS = "/options",
   STRATEGY_LAB = "/strategy-lab",
   PROFILE = "/profile",
+}
+
+/** Public unauthenticated SEO landing & documentation routes. */
+export enum PublicRoute {
+  WELCOME = "/",
+  FEATURES = "/features",
+  OPTIONS_GUIDE = "/options-guide",
+  ARCHITECTURE = "/architecture",
+  ABOUT = "/about",
 }
 
 /** Canonical backend API route prefixes (under /api/v1). */
@@ -24,6 +33,8 @@ export enum ApiRoute {
   MARKET_OVERVIEW = "/api/v1/market/overview",
   MARKET_STATUS = "/api/v1/market/status",
   MARKET_HISTORY = "/api/v1/market/history",
+  MARKET_INDICES = "/api/v1/market/indices",
+  MARKET_PROVIDERS = "/api/v1/market/providers",
   FRESHNESS_SOURCES = "/api/v1/freshness/sources",
   SOURCES = "/api/v1/sources",
   SOURCES_CRAWL = "/api/v1/sources/crawl",
@@ -59,6 +70,8 @@ export enum QuantEngineRoute {
   OPTIONS_CHAIN_SUMMARY = "/compute/options/chain-summary",
   BACKTEST = "/compute/backtest",
   SCAN = "/compute/scan",
+  ESTIMATE_OPTION_PRICES = "/compute/estimate-option-prices",
+  MARKET_INDEX_HISTORY = "/market/index-history",
 }
 
 /** Centralized URL query parameter keys. */
@@ -76,8 +89,23 @@ export enum QueryParamKey {
 /** Centralized HTTP header names. */
 export enum HttpHeaderKey {
   AUTHORIZATION = "authorization",
+  CONTENT_TYPE = "content-type",
   REQUEST_ID = "x-request-id",
   INTERNAL_ENGINE_KEY = "x-quant-engine-key",
+}
+
+/** Centralized DOM attribute names for theming and brand scoping. */
+export enum DomAttribute {
+  DATA_BRAND = "data-brand",
+  DATA_THEME = "data-theme",
+}
+
+/** Canonical application brand identifier for CSS data attributes. */
+export const APP_BRAND_ID = "quantai";
+
+/** Formats the root `data-theme` attribute value for a given mode. */
+export function formatThemeAttr(mode: string): string {
+  return `${APP_BRAND_ID}-${mode}`;
 }
 
 /** Centralized browser storage keys. */

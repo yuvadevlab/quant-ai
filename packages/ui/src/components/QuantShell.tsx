@@ -18,7 +18,7 @@ export interface QuantNavItem {
 export interface QuantShellProps {
   brandName: string;
   brandTagline: string;
-  brandMark: string;
+  brandMark: ReactNode;
   navItems: readonly QuantNavItem[];
   activePath: string;
   collapsed?: boolean;
@@ -65,7 +65,9 @@ export function QuantShell({
 
         <nav className="qa-nav" aria-label={brandName}>
           {navItems.map((item) => {
-            const active = activePath === item.href;
+            const active =
+              activePath === item.href ||
+              (item.href !== "/" && activePath.startsWith(`${item.href}/`));
             const className = active ? "qa-nav-link qa-nav-link-active" : "qa-nav-link";
             return <div key={item.href}>{renderNavLink(item, className)}</div>;
           })}

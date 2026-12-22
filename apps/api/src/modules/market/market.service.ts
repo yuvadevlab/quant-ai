@@ -36,6 +36,14 @@ export class MarketService {
     };
   }
 
+  listIndices() {
+    return this.repository.listTrackedIndices();
+  }
+
+  getProviders() {
+    return this.repository.getProviderHealth();
+  }
+
   getHistory(symbol: string, days: number, range?: string, interval?: string) {
     return this.repository.fetchIndexHistory(symbol, days, range, interval);
   }

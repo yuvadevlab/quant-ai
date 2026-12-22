@@ -5,10 +5,11 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { APP_BRAND_ID, formatThemeAttr } from "@quant-ai/shared-types";
 import "@quant-ai/ui/styles.css";
 import { QuantAppShell } from "@/features/shell/QuantAppShell";
 import { UI_COPY } from "@/lib/ui-copy";
-import { AuthProvider, ThemeProvider } from "@/providers";
+import { AuthProvider, ThemeMode, ThemeProvider } from "@/providers";
 
 export const metadata: Metadata = {
   title: UI_COPY.brand.name,
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-brand="quantai" data-theme="quantai-light">
+    <html lang="en" data-brand={APP_BRAND_ID} data-theme={formatThemeAttr(ThemeMode.LIGHT)}>
       <body>
         <ThemeProvider>
           <AuthProvider>

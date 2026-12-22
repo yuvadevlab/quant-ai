@@ -5,7 +5,7 @@
  * @description Client SSO session provider reading DevLab Portal JWT cookies/storage.
  */
 
-import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DevLabAuthProvider } from "@yuva-devlab/auth-client";
 import {
   APP_ID,
@@ -56,30 +56,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
-    const stored =
-      window.localStorage.getItem(AuthStorageKey.ACCESS_TOKEN) ??
-      window.localStorage.getItem(AuthStorageKey.AUTH_TOKEN) ??
-      readCookieToken();
+    const timer = window.setTimeout(() => {
+      const stored =
+        window.localStorage.getItem(AuthStorageKey.ACCESS_TOKEN) ??
+        window.localStorage.getItem(AuthStorageKey.AUTH_TOKEN) ??
+        readCookieToken();
 
-    if (stored) {
-      window.localStorage.setItem(AuthStorageKey.ACCESS_TOKEN, stored);
-      setToken(stored);
-      const parsed = extractUser(stored);
-      if (parsed) {
-        window.localStorage.setItem(AuthStorageKey.AUTH_USER, JSON.stringify(parsed));
-        setUser(parsed);
-        return;
+      if (stored) {
+        window.localStorage.setItem(AuthStorageKey.ACCESS_TOKEN, stored);
+        setToken(stored);
+        const parsed = extractUser(stored);
+        if (parsed) {
+          window.localStorage.setItem(AuthStorageKey.AUTH_USER, JSON.stringify(parsed));
+          setUser(parsed);
+          return;
+        }
       }
-    }
 
-    const storedUser = window.localStorage.getItem(AuthStorageKey.AUTH_USER);
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser) as AuthUser);
-      } catch {
-        // Ignore malformed local cache
+      const storedUser = window.localStorage.getItem(AuthStorageKey.AUTH_USER);
+      if (storedUser) {
+        try {
+          setUser(JSON.parse(storedUser) as AuthUser);
+        } catch {
+          // Ignore malformed local cache
+        }
       }
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const signInWithPortal = useCallback(() => {
@@ -124,12 +127,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
     </DevLabAuthProvider>
   );
-}
-
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
-  return ctx;
 }

@@ -1,0 +1,335 @@
+@layer dl-components {
+  @keyframes qa-mkt-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes qa-mkt-float {
+    0%,
+    100% {
+      background-position:
+        0% 0%,
+        100% 10%,
+        50% 100%,
+        0 0;
+    }
+    50% {
+      background-position:
+        6% 8%,
+        92% 2%,
+        46% 94%,
+        0 0;
+    }
+  }
+
+  .qa-mkt-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(
+        780px 420px at 10% 4%,
+        color-mix(in oklch, var(--primary) 20%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        720px 380px at 90% 8%,
+        color-mix(in oklch, #0ea5e9 14%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        680px 360px at 50% 96%,
+        color-mix(in oklch, var(--primary) 13%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 1px);
+    background-size:
+      120% 120%,
+      120% 120%,
+      120% 120%,
+      24px 24px;
+    animation: qa-mkt-float 18s ease-in-out infinite;
+    color: var(--foreground);
+  }
+
+  .qa-mkt-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 10%, var(--border));
+    background: color-mix(in oklch, var(--card) 68%, transparent);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 4px 20px -16px color-mix(in oklch, var(--foreground) 28%, transparent);
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .qa-mkt-header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.5rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .qa-mkt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--foreground);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.02em;
+  }
+  .qa-mkt-brand-name {
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  .qa-mkt-mark {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: calc(var(--radius) - 2px);
+    background: linear-gradient(
+      135deg,
+      var(--primary),
+      color-mix(in oklch, var(--primary) 68%, var(--foreground))
+    );
+    color: var(--primary-foreground);
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px -6px color-mix(in oklch, var(--primary) 60%, transparent);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .qa-mkt-brand:hover .qa-mkt-mark {
+    transform: scale(1.06) rotate(-3deg);
+  }
+
+  .qa-mkt-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .qa-mkt-nav-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    padding: 0.32rem 0.65rem;
+    border-radius: calc(var(--radius) - 2px);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+  .qa-mkt-nav-link:hover {
+    color: var(--foreground);
+    background: color-mix(in oklch, var(--foreground) 7%, transparent);
+  }
+  .qa-mkt-nav-link-active {
+    color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 13%, transparent);
+    font-weight: 600;
+  }
+  .qa-mkt-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qa-mkt-main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .qa-mkt-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 790px;
+    padding: 1.2rem 0 0.5rem;
+    animation: qa-mkt-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .qa-mkt-hero-title {
+    margin: 0;
+    letter-spacing: -0.03em;
+  }
+  .qa-mkt-hero-sub {
+    margin: 0;
+    max-width: 66ch;
+    line-height: 1.62;
+  }
+  .qa-mkt-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    padding-top: 0.35rem;
+  }
+  .qa-mkt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .qa-mkt-step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .qa-mkt-card,
+  .qa-mkt-step,
+  .qa-mkt-faq-item {
+    background: color-mix(in oklch, var(--card) 66%, transparent);
+    border: 1px solid color-mix(in oklch, var(--foreground) 11%, var(--border));
+    border-radius: calc(var(--radius) + 3px);
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    backdrop-filter: blur(18px) saturate(155%);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, #ffffff 45%, transparent),
+      0 14px 32px -20px color-mix(in oklch, var(--foreground) 32%, transparent),
+      0 2px 6px -2px color-mix(in oklch, var(--foreground) 8%, transparent);
+    animation: qa-mkt-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition:
+      border-color 200ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      background-color 200ms ease;
+  }
+
+  .qa-mkt-card:nth-child(2),
+  .qa-mkt-step:nth-child(2),
+  .qa-mkt-faq-item:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .qa-mkt-card:nth-child(3),
+  .qa-mkt-step:nth-child(3),
+  .qa-mkt-faq-item:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .qa-mkt-card:nth-child(4),
+  .qa-mkt-faq-item:nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .qa-mkt-card:hover,
+  .qa-mkt-step:hover,
+  .qa-mkt-faq-item:hover {
+    border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+    background: color-mix(in oklch, var(--card) 82%, transparent);
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, #ffffff 60%, transparent),
+      0 20px 38px -20px color-mix(in oklch, var(--primary) 34%, transparent),
+      0 4px 10px -4px color-mix(in oklch, var(--foreground) 12%, transparent);
+  }
+
+  .qa-mkt-banner {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--primary) 16%, color-mix(in oklch, var(--card) 68%, transparent)),
+      color-mix(in oklch, var(--card) 60%, transparent)
+    );
+    border: 1px solid color-mix(in oklch, var(--primary) 34%, transparent);
+    border-radius: calc(var(--radius) + 3px);
+    padding: 1.45rem 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, #ffffff 40%, transparent),
+      0 14px 32px -22px color-mix(in oklch, var(--primary) 38%, transparent);
+    animation: qa-mkt-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .qa-mkt-card-title {
+    margin: 0;
+  }
+  .qa-mkt-card-body {
+    margin: 0;
+    line-height: 1.58;
+  }
+  .qa-mkt-step-num {
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .qa-mkt-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .qa-mkt-section-title {
+    margin: 0;
+    letter-spacing: -0.025em;
+  }
+  .qa-mkt-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .qa-mkt-footer {
+    border-top: 1px solid color-mix(in oklch, var(--foreground) 10%, var(--border));
+    background: color-mix(in oklch, var(--card) 58%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qa-mkt-shell,
+    .qa-mkt-hero,
+    .qa-mkt-card,
+    .qa-mkt-step,
+    .qa-mkt-faq-item,
+    .qa-mkt-banner {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .qa-mkt-grid,
+    .qa-mkt-step-grid {
+      grid-template-columns: 1fr;
+    }
+    .qa-mkt-nav {
+      order: 3;
+      width: 100%;
+    }
+    .qa-mkt-main {
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  }
+}
