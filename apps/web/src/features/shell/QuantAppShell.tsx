@@ -18,7 +18,7 @@ import {
   Target,
 } from "lucide-react";
 import { AppRoute, DataFreshness, PublicRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { Avatar, AvatarFallback, QuantBadge, QuantShell } from "@quant-ai/ui";
+import { Avatar, AvatarFallback, QuantBadge, QuantLogo, QuantShell } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
@@ -129,7 +129,7 @@ function AuthenticatedQuantShell({
     <QuantShell
       brandName={UI_COPY.brand.name}
       brandTagline={UI_COPY.brand.tagline}
-      brandMark="Q"
+      brandMark={<QuantLogo size={28} />}
       collapsed={collapsed}
       fillViewport={pathname === AppRoute.ASSISTANT}
       onToggleCollapse={handleToggleCollapse}

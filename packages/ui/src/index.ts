@@ -9,6 +9,7 @@ export * from "./components/QuantBadge";
 export * from "./components/QuantCard";
 export * from "./components/QuantForm";
 export * from "./components/QuantInfoDialog";
+export * from "./components/QuantLogo";
 export * from "./components/QuantNotice";
 export * from "./components/QuantPageHeader";
 export * from "./components/QuantPanels";

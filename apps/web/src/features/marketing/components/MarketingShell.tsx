@@ -10,7 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { AppRoute, PublicRoute } from "@quant-ai/shared-types";
-import { QuantButton, Text } from "@quant-ai/ui";
+import { QuantButton, QuantLogo, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { ThemeMode, useTheme } from "@/providers";
 
@@ -25,9 +25,7 @@ export function MarketingShell({ children }: { readonly children: ReactNode }) {
       <header className="qa-mkt-header" role="banner">
         <div className="qa-mkt-header-inner">
           <Link href={PublicRoute.WELCOME} className="qa-mkt-brand">
-            <span className="qa-mkt-mark" aria-hidden="true">
-              Q
-            </span>
+            <QuantLogo size={26} />
             <Text variant="body-sm" className="qa-mkt-brand-name">
               {UI_COPY.brand.name}
             </Text>
