@@ -580,3 +580,32 @@ model AiResearchMessage {
   @@index([threadId, createdAt])
   @@map("ai_research_messages")
 }
+
+// ── Watchlist & Market Breadth ───────────────────────────────────────────────
+
+model WatchlistItem {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  symbol    String
+  company   String
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, symbol])
+  @@index([userId])
+  @@map("watchlist_items")
+}
+
+model MarketBreadthSnapshot {
+  id           String   @id @default(uuid())
+  advancers    Int
+  decliners    Int
+  adRatio      Float    @map("ad_ratio")
+  vix          Float?
+  vixChangePct Float?   @map("vix_change_pct")
+  sectorsJson  Json     @map("sectors_json")
+  capturedAt   DateTime @default(now()) @map("captured_at")
+
+  @@index([capturedAt(sort: Desc)])
+  @@map("market_breadth_snapshots")
+}

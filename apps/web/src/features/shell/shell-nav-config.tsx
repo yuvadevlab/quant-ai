@@ -1,38 +1,47 @@
 /**
  * @file apps/web/src/features/shell/shell-nav-config.tsx
- * @description Navigation icons, group ordering, and builders for QuantAppShell.
+ * @description Navigation icons, group ordering, and builders matching the QuantAI workspace structure.
  */
 
 import type { ReactNode } from "react";
 import {
   Activity,
   BarChart3,
-  FlaskConical,
+  Check,
+  Compass,
+  LayoutDashboard,
+  LineChart,
   MessageSquare,
+  Newspaper,
   Settings,
-  Sigma,
+  SlidersHorizontal,
   Target,
+  Zap,
 } from "lucide-react";
 import { AppRoute, NavGroupKey } from "@quant-ai/shared-types";
 import type { QuantNavGroup, QuantNavItem } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export const NAV_ICONS: Record<AppRoute, ReactNode> = {
-  [AppRoute.HOME]: <Activity size={16} aria-hidden="true" />,
-  [AppRoute.PREDICTIONS]: <Target size={16} aria-hidden="true" />,
-  [AppRoute.ANALYTICS]: <BarChart3 size={16} aria-hidden="true" />,
+  [AppRoute.HOME]: <LayoutDashboard size={16} aria-hidden="true" />,
+  [AppRoute.MARKET_INTELLIGENCE]: <Activity size={16} aria-hidden="true" />,
+  [AppRoute.TRADING_CALLS]: <Target size={16} aria-hidden="true" />,
+  [AppRoute.OPTIONS]: <BarChart3 size={16} aria-hidden="true" />,
+  [AppRoute.NEWS_INTELLIGENCE]: <Newspaper size={16} aria-hidden="true" />,
+  [AppRoute.STOCK_RESEARCH]: <Compass size={16} aria-hidden="true" />,
   [AppRoute.ASSISTANT]: <MessageSquare size={16} aria-hidden="true" />,
-  [AppRoute.CONFIG]: <Settings size={16} aria-hidden="true" />,
-  [AppRoute.OPTIONS]: <Sigma size={16} aria-hidden="true" />,
-  [AppRoute.STRATEGY_LAB]: <FlaskConical size={16} aria-hidden="true" />,
-  [AppRoute.PROFILE]: null,
+  [AppRoute.STRATEGY_LAB]: <Zap size={16} aria-hidden="true" />,
+  [AppRoute.PREDICTIONS]: <Check size={16} aria-hidden="true" />,
+  [AppRoute.ANALYTICS]: <LineChart size={16} aria-hidden="true" />,
+  [AppRoute.PROFILE]: <Settings size={16} aria-hidden="true" />,
+  [AppRoute.CONFIG]: <SlidersHorizontal size={16} aria-hidden="true" />,
 };
 
 const MOBILE_ROUTE_ORDER: readonly AppRoute[] = [
   AppRoute.HOME,
-  AppRoute.PREDICTIONS,
+  AppRoute.MARKET_INTELLIGENCE,
+  AppRoute.TRADING_CALLS,
   AppRoute.OPTIONS,
-  AppRoute.ASSISTANT,
   AppRoute.ANALYTICS,
 ];
 

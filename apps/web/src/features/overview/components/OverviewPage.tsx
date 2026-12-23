@@ -178,9 +178,29 @@ export function OverviewPage() {
         />
       </div>
 
+      <OverviewActiveCalls calls={calls} />
+
       <div className="qa-grid-2">
-        <OverviewActiveCalls calls={calls} />
         <OverviewBreadthCard />
+        <section className="qa-stack">
+          <h2 className="qa-section-title">{copy.freshnessLabel}</h2>
+          <QuantCard>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Market quotes</span>
+              <QuantBadge variant={QuantBadgeVariant.ACCENT}>{statusBadge}</QuantBadge>
+            </div>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Volatility regime</span>
+              <span className="qa-card-meta">{vixRegime ?? copy.insightMetaUnavailable}</span>
+            </div>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Open calls tracked</span>
+              <span className="qa-card-meta">
+                {summary ? String(summary.opportunityMetrics.totalPublished) : copy.emptyValue}
+              </span>
+            </div>
+          </QuantCard>
+        </section>
       </div>
 
       <section className="qa-stack">

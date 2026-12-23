@@ -3,16 +3,20 @@
  * @description Centralized API routes, web routes, query keys, headers, and storage keys.
  */
 
-/** Canonical frontend route paths. */
+/** Canonical frontend route paths matching the QuantAI workspace structure. */
 export enum AppRoute {
   HOME = "/dashboard",
-  PREDICTIONS = "/predictions",
-  ANALYTICS = "/analytics",
+  MARKET_INTELLIGENCE = "/market-intelligence",
+  TRADING_CALLS = "/trading-calls",
+  OPTIONS = "/options-intelligence",
+  NEWS_INTELLIGENCE = "/news-intelligence",
+  STOCK_RESEARCH = "/stock-research",
   ASSISTANT = "/assistant",
-  CONFIG = "/config",
-  OPTIONS = "/options",
   STRATEGY_LAB = "/strategy-lab",
-  PROFILE = "/profile",
+  PREDICTIONS = "/prediction-tracker",
+  ANALYTICS = "/performance-analytics",
+  PROFILE = "/settings",
+  CONFIG = "/config",
 }
 
 /** Public unauthenticated SEO landing & documentation routes. */
@@ -34,6 +38,8 @@ export enum ApiRoute {
   MARKET_STATUS = "/api/v1/market/status",
   MARKET_HISTORY = "/api/v1/market/history",
   MARKET_INDICES = "/api/v1/market/indices",
+  MARKET_BREADTH = "/api/v1/market/breadth",
+  MARKET_INSIGHT = "/api/v1/market/insight",
   MARKET_PROVIDERS = "/api/v1/market/providers",
   FRESHNESS_SOURCES = "/api/v1/freshness/sources",
   SOURCES = "/api/v1/sources",

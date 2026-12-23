@@ -1,16 +1,16 @@
 @layer dl-components {
   .qa-shell {
     display: grid;
-    grid-template-columns: 252px 1fr;
+    grid-template-columns: var(--sidebar-width) 1fr;
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
     background: var(--background);
-    transition: grid-template-columns 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: grid-template-columns var(--transition-shell);
   }
 
   .qa-shell-collapsed {
-    grid-template-columns: 68px 1fr;
+    grid-template-columns: var(--sidebar-width-collapsed) 1fr;
   }
 
   .qa-shell-collapsed .qa-brand {
@@ -76,7 +76,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 25px 16px 18px;
+    padding: var(--sidebar-padding-top) var(--sidebar-padding-x) var(--sidebar-padding-bottom);
     gap: 0;
     background: var(--sidebar, var(--card));
     border-right: 1px solid var(--sidebar-border, var(--border));
@@ -100,7 +100,7 @@
   }
 
   .qa-brand-title {
-    font-size: 17px;
+    font-size: var(--text-wordmark);
     font-weight: 720;
     line-height: 1.2;
     letter-spacing: -0.035em;
@@ -131,8 +131,8 @@
   }
 
   .qa-nav-group-label {
-    padding: 16px 11px 6px;
-    font-size: 10.5px;
+    padding: 1rem 0.6875rem 0.375rem;
+    font-size: var(--text-eyebrow);
     font-weight: 720;
     letter-spacing: 0.11em;
     text-transform: uppercase;
@@ -143,11 +143,11 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 11px;
-    min-height: 39px;
-    padding: 0 11px;
-    border-radius: 9px;
-    font-size: 13px;
+    gap: 0.6875rem;
+    min-height: var(--nav-item-height);
+    padding: 0 0.6875rem;
+    border-radius: var(--nav-item-radius);
+    font-size: var(--text-sm);
     font-weight: 540;
     line-height: 1;
     color: var(--muted-foreground);
@@ -156,8 +156,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     transition:
-      background-color 140ms ease,
-      color 140ms ease;
+      background-color var(--transition-ui),
+      color var(--transition-ui);
   }
 
   .qa-nav-link svg {
@@ -392,11 +392,12 @@
   }
 
   .qa-page-eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
+    font-size: var(--text-eyebrow);
+    font-weight: 760;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--primary);
+    margin-bottom: 2px;
   }
 
   .qa-page-header-end {
@@ -415,26 +416,28 @@
 
   .qa-page-title {
     margin: 0;
-    font-size: 1.4rem;
-    font-weight: 650;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    font-size: var(--text-page-title);
+    font-weight: 690;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    color: var(--foreground);
   }
 
   .qa-page-subtitle {
-    margin: 0;
-    font-size: 0.84rem;
+    margin: 0.375rem 0 0;
+    max-width: 38.125rem;
+    font-size: var(--text-sm);
     color: var(--muted-foreground);
-    line-height: 1.4;
+    line-height: 1.5;
     overflow-wrap: break-word;
   }
 
   .qa-section-title {
-    margin: 0 0 0.75rem 0;
-    font-size: 0.82rem;
-    font-weight: 600;
+    margin: 0 0 0.65rem 0;
+    font-size: var(--text-label);
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     color: var(--muted-foreground);
   }
 

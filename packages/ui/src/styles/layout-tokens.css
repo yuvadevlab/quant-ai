@@ -1,0 +1,55 @@
+/**
+ * @file packages/ui/src/styles/layout-tokens.css
+ * @description Centralized typography, spacing, radius, shell, and surface tokens governed under @layer dl-tokens.
+ */
+
+@layer dl-tokens {
+  :root,
+  [data-brand="quantai"],
+  [data-theme="quantai"],
+  [data-theme="quantai-light"],
+  [data-theme="quantai-dark"] {
+    /* ── Typography Scale ─────────────────────────────────────────────────── */
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --text-eyebrow: 0.625rem; /* 10px */
+    --text-label: 0.6875rem; /* 11px */
+    --text-xs: 0.72rem; /* ~11.5px */
+    --text-sm: 0.78rem; /* ~12.5px */
+    --text-base: 0.875rem; /* 14px */
+    --text-wordmark: 1.0625rem; /* 17px */
+    --text-insight-title: clamp(1.125rem, 1.9vw, 1.375rem);
+    --text-kpi: clamp(1.25rem, 2vw, 1.5625rem);
+    --text-page-title: clamp(1.5rem, 2.4vw, 1.9375rem);
+
+    /* ── Shell & Sidebar Dimensions ───────────────────────────────────────── */
+    --sidebar-width: 15.75rem; /* 252px */
+    --sidebar-width-collapsed: 4.25rem; /* 68px */
+    --sidebar-padding-top: 1.5625rem; /* 25px */
+    --sidebar-padding-x: 1rem; /* 16px */
+    --sidebar-padding-bottom: 1.125rem; /* 18px */
+    --nav-item-height: 2.4375rem; /* 39px */
+    --nav-item-radius: 0.5625rem; /* 9px */
+    --nav-gap: 0.3125rem; /* 5px */
+    --topbar-height: 3.5rem; /* 56px */
+
+    /* ── Container, Card & Grid Spacing ───────────────────────────────────── */
+    --page-max-width: 97.5rem; /* 1560px */
+    --page-padding-x: clamp(1rem, 2.5vw, 1.5rem);
+    --page-padding-y: clamp(1rem, 2vw, 1.35rem);
+    --panel-gap: 0.875rem; /* 14px */
+    --section-gap: 1rem; /* 16px */
+    --card-padding-y: 1rem; /* 16px */
+    --card-padding-x: 1.125rem; /* 18px */
+    --card-gap: 0.375rem; /* 6px */
+    --card-radius: 0.8125rem; /* 13px */
+
+    /* ── Elevation & Motion ───────────────────────────────────────────────── */
+    --shadow-panel: 0 4px 16px color-mix(in oklch, var(--foreground) 3%, transparent);
+    --transition-ui: 140ms ease;
+    --transition-shell: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ── Safe Areas ───────────────────────────────────────────────────────── */
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
