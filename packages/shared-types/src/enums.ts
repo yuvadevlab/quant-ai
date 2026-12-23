@@ -309,3 +309,11 @@ export enum CircuitState {
   OPEN = "OPEN",
   HALF_OPEN = "HALF_OPEN",
 }
+
+/** Grouped sidebar navigation section keys. */
+export enum NavGroupKey {
+  OVERVIEW = "OVERVIEW",
+  RESEARCH = "RESEARCH",
+  PERFORMANCE = "PERFORMANCE",
+  WORKSPACE = "WORKSPACE",
+}

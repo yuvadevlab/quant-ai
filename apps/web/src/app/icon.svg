@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#0a0a0a" />
-  <circle cx="15" cy="15" r="7.2" stroke="#fafafa" stroke-width="2.6" />
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+  <rect
+    x="0.5"
+    y="0.5"
+    width="33"
+    height="33"
+    rx="10.5"
+    fill="#dfeee8"
+    stroke="#1c735f"
+    stroke-opacity="0.28"
+  />
   <path
-    d="M11 16.5l2.7-2.7 2.2 2.1 4.1-4.3"
-    stroke="#fafafa"
+    d="M25.5 17h-2.1a1.7 1.7 0 0 0-1.6 1.2l-2 6a.25.25 0 0 1-.48 0l-3.64-14.4a.25.25 0 0 0-.48 0l-2 6a1.7 1.7 0 0 1-1.6 1.2H8.5"
+    stroke="#1c735f"
     stroke-width="2.1"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <path d="M19.8 19.8L24.5 24.5" stroke="#fafafa" stroke-width="2.6" stroke-linecap="round" />
 </svg>

@@ -16,6 +16,7 @@ export interface QuantCardProps {
   metaTone?: QuantValueTone;
   hint?: string;
   badge?: ReactNode;
+  trailing?: ReactNode;
   children?: ReactNode;
 }
 
@@ -34,6 +35,7 @@ export function QuantCard({
   metaTone,
   hint,
   badge,
+  trailing,
   children,
 }: QuantCardProps) {
   return (
@@ -48,6 +50,21 @@ export function QuantCard({
           </div>
           {badge}
         </div>
+      ) : trailing !== undefined ? (
+        <>
+          <div className="qa-card-top">
+            {label !== undefined ? <span className="qa-card-label">{label}</span> : null}
+            {trailing}
+          </div>
+          <div className="qa-card-value-row">
+            {value !== undefined ? (
+              <span className={`qa-card-value${toneClass(valueTone)}`}>{value}</span>
+            ) : null}
+            {meta !== undefined ? (
+              <span className={`qa-card-meta${toneClass(metaTone)}`}>{meta}</span>
+            ) : null}
+          </div>
+        </>
       ) : (
         <>
           {label !== undefined ? <span className="qa-card-label">{label}</span> : null}

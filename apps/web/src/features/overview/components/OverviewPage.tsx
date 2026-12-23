@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import {
   ApiRoute,
   AppRoute,
@@ -19,7 +20,14 @@ import {
   ValueTone,
   type PerformanceSummaryResponse,
 } from "@quant-ai/shared-types";
-import { QuantBadge, QuantCard, QuantCardGrid, QuantNotice, QuantPageHeader } from "@quant-ai/ui";
+import {
+  QuantBadge,
+  QuantCard,
+  QuantCardGrid,
+  QuantInsightCard,
+  QuantNotice,
+  QuantPageHeader,
+} from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { LIVE_ANALYSIS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
@@ -31,6 +39,7 @@ import {
   OverviewAttentionStrip,
   type ActivePredictionCard,
 } from "./OverviewActiveCalls";
+import { OverviewBreadthCard } from "./OverviewBreadthCard";
 
 function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
@@ -90,9 +99,12 @@ export function OverviewPage() {
           ? copy.vixNormal
           : copy.vixElevated;
 
+  const isFeedLive = live.apiReachable && live.freshness !== DataFreshness.UNAVAILABLE;
+
   return (
     <>
       <QuantPageHeader
+        eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
         action={<PageGuideButton guide={LIVE_ANALYSIS_GUIDE} />}
@@ -146,9 +158,30 @@ export function OverviewPage() {
         </QuantCardGrid>
       </section>
 
-      <IndexChartCard />
+      <div className="qa-panel-split">
+        <IndexChartCard />
+        <QuantInsightCard
+          kicker={copy.insightKicker}
+          kickerIcon={<Sparkles aria-hidden="true" />}
+          title={isFeedLive ? copy.insightTitleLive : copy.insightTitleOffline}
+          body={isFeedLive ? copy.insightBodyLive : copy.insightBodyOffline}
+          meta={[
+            {
+              label: copy.insightMetaRegimeLabel,
+              value: vixRegime ?? copy.insightMetaUnavailable,
+            },
+            {
+              label: copy.insightMetaFreshnessLabel,
+              value: statusBadge,
+            },
+          ]}
+        />
+      </div>
 
-      <OverviewActiveCalls calls={calls} />
+      <div className="qa-grid-2">
+        <OverviewActiveCalls calls={calls} />
+        <OverviewBreadthCard />
+      </div>
 
       <section className="qa-stack">
         <div className="qa-account-head">

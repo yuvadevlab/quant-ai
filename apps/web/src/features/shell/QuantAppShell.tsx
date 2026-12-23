@@ -2,45 +2,34 @@
 
 /**
  * @file apps/web/src/features/shell/QuantAppShell.tsx
- * @description Client shell adapter routing public SEO pages without authenticated shell or API polling.
+ * @description Client shell adapter with grouped sidebar, mobile bottom nav, and early exit on public SEO routes.
  */
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Activity,
-  BarChart3,
-  FlaskConical,
-  MessageSquare,
-  Settings,
-  Sigma,
-  Target,
-} from "lucide-react";
+import { Moon, Settings, Sun } from "lucide-react";
 import { AppRoute, DataFreshness, PublicRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { Avatar, AvatarFallback, QuantBadge, QuantLogo, QuantShell } from "@quant-ai/ui";
+import {
+  Avatar,
+  AvatarFallback,
+  QuantBadge,
+  QuantButton,
+  QuantLogo,
+  QuantShell,
+} from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
-import { useAuth } from "@/providers";
+import { ThemeMode, useAuth, useTheme } from "@/providers";
 import {
   getMarketSessionSnapshot,
   MarketSessionStatus,
   type MarketSessionSnapshot,
 } from "./market-session";
+import { buildMobileNavItems, buildNavGroups, buildNavItems } from "./shell-nav-config";
 
 const SIDEBAR_STORAGE_KEY = "quantai-sidebar-collapsed";
 const PUBLIC_ROUTE_SET = new Set<string>(Object.values(PublicRoute));
-
-const NAV_ICONS: Record<AppRoute, ReactNode> = {
-  [AppRoute.HOME]: <Activity size={16} aria-hidden="true" />,
-  [AppRoute.PREDICTIONS]: <Target size={16} aria-hidden="true" />,
-  [AppRoute.ANALYTICS]: <BarChart3 size={16} aria-hidden="true" />,
-  [AppRoute.ASSISTANT]: <MessageSquare size={16} aria-hidden="true" />,
-  [AppRoute.CONFIG]: <Settings size={16} aria-hidden="true" />,
-  [AppRoute.OPTIONS]: <Sigma size={16} aria-hidden="true" />,
-  [AppRoute.STRATEGY_LAB]: <FlaskConical size={16} aria-hidden="true" />,
-  [AppRoute.PROFILE]: null,
-};
 
 export interface QuantAppShellProps {
   children: ReactNode;
@@ -75,6 +64,7 @@ function AuthenticatedQuantShell({
   readonly children: ReactNode;
 }) {
   const { user } = useAuth();
+  const { mode, toggleMode } = useTheme();
   const live = useLiveStatus();
   const [collapsed, setCollapsed] = useState(false);
   const [session, setSession] = useState<MarketSessionSnapshot | null>(null);
@@ -133,16 +123,44 @@ function AuthenticatedQuantShell({
       collapsed={collapsed}
       fillViewport={pathname === AppRoute.ASSISTANT || pathname === AppRoute.PREDICTIONS}
       onToggleCollapse={handleToggleCollapse}
-      navItems={UI_COPY.nav.map((item) => ({
-        href: item.route,
-        label: item.label,
-        icon: NAV_ICONS[item.route],
-      }))}
+      navItems={buildNavItems()}
+      navGroups={buildNavGroups()}
+      mobileNavItems={buildMobileNavItems()}
+      mobileHeaderActions={
+        <>
+          <QuantButton
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={toggleMode}
+            aria-label={
+              mode === ThemeMode.LIGHT ? UI_COPY.theme.toggleToDark : UI_COPY.theme.toggleToLight
+            }
+          >
+            {mode === ThemeMode.LIGHT ? (
+              <Moon size={16} aria-hidden="true" />
+            ) : (
+              <Sun size={16} aria-hidden="true" />
+            )}
+          </QuantButton>
+          <QuantButton type="button" variant="ghost" size="icon" asChild>
+            <Link href={AppRoute.PROFILE} aria-label={UI_COPY.profile.sidebarLabel}>
+              <Settings size={16} aria-hidden="true" />
+            </Link>
+          </QuantButton>
+        </>
+      }
       activePath={pathname}
       renderNavLink={(item, className) => (
         <Link href={item.href} className={className} title={collapsed ? item.label : undefined}>
           {item.icon}
           {!collapsed ? <span>{item.label}</span> : null}
+        </Link>
+      )}
+      renderMobileNavLink={(item, className) => (
+        <Link href={item.href} className={className}>
+          {item.icon}
+          <span>{item.shortLabel ?? item.label}</span>
         </Link>
       )}
       sidebarFooter={

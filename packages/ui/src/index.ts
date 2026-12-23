@@ -11,12 +11,16 @@ export * from "./components/QuantDataTable";
 export * from "./components/QuantFilterChips";
 export * from "./components/QuantForm";
 export * from "./components/QuantInfoDialog";
+export * from "./components/QuantInsightCard";
 export * from "./components/QuantLogo";
+export * from "./components/QuantMeterBar";
 export * from "./components/QuantNotice";
 export * from "./components/QuantPageHeader";
 export * from "./components/QuantPagination";
 export * from "./components/QuantPanels";
+export * from "./components/QuantSegmentedTabs";
 export * from "./components/QuantShell";
+export * from "./components/QuantSparkline";
 export * from "./components/QuantTable";
 export * from "./components/QuantTablePageContainer";
 
