@@ -101,6 +101,16 @@ export class AssistantController {
           prompt: body.message ?? "",
         }),
       });
+      if (!upstream.ok) {
+        const failedUpstream = upstream.status >= 500;
+        res.status(failedUpstream ? 502 : upstream.status).json({
+          error: failedUpstream
+            ? "The AI service is temporarily unavailable. Check the DevLab AI Studio Gateway and try again."
+            : "The AI gateway rejected this request. Check the model configuration or contact your administrator.",
+          code: failedUpstream ? "AI_GATEWAY_UNAVAILABLE" : "AI_GATEWAY_REQUEST_REJECTED",
+        });
+        return;
+      }
 
       res.status(upstream.status);
       const contentType = upstream.headers.get("content-type");
@@ -111,7 +121,9 @@ export class AssistantController {
       res.send(text);
     } catch {
       res.status(502).json({
-        error: "Unable to reach DevLab AI Studio Gateway.",
+        error:
+          "QuantAI could not reach the DevLab AI Studio Gateway. Check gateway health and try again, or contact your administrator.",
+        code: "AI_GATEWAY_UNREACHABLE",
         configured: true,
         gatewayUrl: status.gatewayUrl,
       });

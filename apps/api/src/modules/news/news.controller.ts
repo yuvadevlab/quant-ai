@@ -4,6 +4,7 @@
  */
 
 import { Controller, Get } from "@nestjs/common";
+import type { NewsFeedResponse } from "@quant-ai/shared-types";
 import { NewsService } from "./news.service";
 
 @Controller("news")
@@ -11,7 +12,7 @@ export class NewsController {
   constructor(private readonly newsService: NewsService) {}
 
   @Get()
-  listNews() {
+  listNews(): Promise<NewsFeedResponse> {
     return this.newsService.listNews();
   }
 }

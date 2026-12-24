@@ -192,12 +192,22 @@ export const CORE_UI_COPY = {
     targetPrefix: "T1",
   },
   liveStatus: {
+    checking: "Checking status…",
     apiOffline: "API Offline",
+    apiOfflineNotice:
+      "QuantAI API is not responding. Check that the API service is running and try again; live values may be unavailable.",
+    retryConnection: "Retry connection",
     providerNotConnected: "No Feed Connected",
     connected: "Connected",
+    requestFailed:
+      "This data could not be loaded from the QuantAI API. Check the service connection and retry.",
+    loadingValue: "Loading…",
+  },
+  dataStatus: {
+    unavailable: "—",
   },
   footer: {
     disclaimer:
-      "Not a SEBI-registered investment advisor. For educational and research purposes only — not financial advice.",
+      "QuantAI is not registered with SEBI as an Investment Adviser or Research Analyst. It provides general information and education, not personalized investment advice or a recommendation to buy or sell securities. QuantAI does not execute trades or hold client assets. Market data may be delayed, incomplete, or unavailable. Consult a SEBI-registered professional before making investment decisions.",
   },
 } as const;

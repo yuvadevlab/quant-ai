@@ -84,7 +84,7 @@ export const MARKETING_UI_COPY = {
       },
       {
         q: "Why does the Options Lab leave OI and Bid/Ask blank?",
-        a: "Real-time exchange Open Interest and order-book depth require an authorized NSE/BSE vendor feed. QuantAI leaves unavailable fields blank (—) instead of inventing numbers.",
+        a: "Real-time exchange Open Interest and order-book depth require an authorized NSE/BSE vendor feed. QuantAI marks unsupported fields as unavailable rather than inventing numbers.",
       },
       {
         q: "Do public landing pages make background API calls?",
@@ -124,7 +124,7 @@ export const MARKETING_UI_COPY = {
         tag: "/options",
         title: "Options Lab & Sensibull-Style Chain",
         description:
-          "Color-coded ITM, ATM, and OTM strike matrix showing CE/PE Gamma, Vega, Theta, Delta, IV, theoretical price, Spot, India VIX, ATM strike, 7/14/30 DTE selector, honest blanks (—) for unlicensed exchange fields, and the interactive Black-76 Greeks & IV solver.",
+          "Color-coded ITM, ATM, and OTM strike matrix showing CE/PE Gamma, Vega, Theta, Delta, IV, theoretical price, Spot, India VIX, ATM strike, 7/14/30 DTE selector, clearly unavailable unlicensed exchange fields, and the interactive Black-76 Greeks & IV solver.",
       },
       {
         tag: "/strategy-lab",
@@ -221,7 +221,7 @@ export const MARKETING_UI_COPY = {
       },
       {
         heading: "Educational Purpose Only",
-        body: "QuantAI is not a SEBI-registered investment advisor. All charts, models, scores, and calculations are strictly for educational and research purposes — never financial advice or automated execution.",
+        body: "QuantAI is not registered with SEBI as an Investment Adviser or Research Analyst. Content is for general information and education only, not personalized investment advice or a recommendation to buy or sell securities. Consult a SEBI-registered professional before making investment decisions.",
       },
     ],
   },

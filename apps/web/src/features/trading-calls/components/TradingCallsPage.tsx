@@ -17,9 +17,11 @@ import {
 } from "@quant-ai/shared-types";
 import {
   QuantBadge,
+  QuantButton,
   QuantCard,
   QuantEmptyState,
   QuantPageHeader,
+  QuantNotice,
   QuantSegmentedTabs,
   QuantTable,
   TableCell,
@@ -31,6 +33,7 @@ import {
   getPredictionStatusVariant,
 } from "@/features/predictions/format-status";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
+import { UI_COPY } from "@/lib/ui-copy";
 
 interface TradingCallRow {
   readonly id: string;
@@ -51,28 +54,38 @@ enum CallFilterTab {
 }
 
 const FILTER_OPTIONS = [
-  { value: CallFilterTab.ALL, label: "All" },
-  { value: CallFilterTab.INTRADAY, label: "Intraday" },
-  { value: CallFilterTab.SWING, label: "Swing" },
+  { value: CallFilterTab.ALL, label: UI_COPY.tradingCalls.filters.all },
+  { value: CallFilterTab.INTRADAY, label: UI_COPY.tradingCalls.filters.intraday },
+  { value: CallFilterTab.SWING, label: UI_COPY.tradingCalls.filters.swing },
 ] as const;
 
 export function TradingCallsPage() {
+  const copy = UI_COPY.tradingCalls;
   const router = useRouter();
   const [calls, setCalls] = useState<readonly TradingCallRow[]>([]);
   const [filter, setFilter] = useState<CallFilterTab>(CallFilterTab.ALL);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const loadCalls = useCallback(async () => {
+    setLoading(true);
+    setError(false);
     const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
       /\/+$/,
       "",
     );
     try {
       const res = await fetch(`${apiBase}${ApiRoute.PREDICTIONS}`);
-      if (res.ok) {
-        setCalls((await res.json()) as TradingCallRow[]);
+      if (!res.ok) {
+        setError(true);
+        return;
       }
+      const data = (await res.json()) as TradingCallRow[];
+      setCalls(data);
     } catch {
-      // Keep honest empty state when API is unreachable
+      setError(true);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -98,9 +111,9 @@ export function TradingCallsPage() {
   return (
     <>
       <QuantPageHeader
-        eyebrow="Curated opportunities"
-        title="Trading calls"
-        subtitle="A transparent view of live setups with entry triggers, stop levels, and invalidation conditions."
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        subtitle={copy.subtitle}
         meta={`${filtered.length} calls`}
       />
 
@@ -109,12 +122,25 @@ export function TradingCallsPage() {
           options={FILTER_OPTIONS}
           value={filter}
           onChange={setFilter}
-          ariaLabel="Filter calls by horizon"
+          ariaLabel={copy.filters.ariaLabel}
         />
       </div>
 
-      {filtered.length > 0 ? (
-        <QuantTable headers={["Instrument", "Strategy", "Entry", "Stop-loss", "Target", "Status"]}>
+      {error ? (
+        <QuantNotice
+          message={copy.error}
+          role="alert"
+          severity="error"
+          trailing={
+            <QuantButton variant="outline" onClick={() => void loadCalls()}>
+              {copy.retry}
+            </QuantButton>
+          }
+        />
+      ) : loading ? (
+        <QuantEmptyState title={copy.loadingTitle} description={copy.loadingDescription} />
+      ) : filtered.length > 0 ? (
+        <QuantTable headers={copy.headers}>
           {filtered.map((call) => {
             const contract = formatHybridContract(call.symbol, call.name);
             return (
@@ -134,7 +160,9 @@ export function TradingCallsPage() {
                 <TableCell>{call.strategyName}</TableCell>
                 <TableCell>{call.suggestedEntry.toFixed(2)}</TableCell>
                 <TableCell>{call.stopLoss.toFixed(2)}</TableCell>
-                <TableCell>{call.targets[0]?.toFixed(2) ?? "—"}</TableCell>
+                <TableCell>
+                  {call.targets[0]?.toFixed(2) ?? UI_COPY.dataStatus.unavailable}
+                </TableCell>
                 <TableCell>
                   <QuantBadge variant={getPredictionStatusVariant(call.status)}>
                     {formatPredictionStatus(call.status)}
@@ -145,21 +173,12 @@ export function TradingCallsPage() {
           })}
         </QuantTable>
       ) : (
-        <QuantEmptyState
-          title="No trading calls published"
-          description="Published opportunities appear here automatically from the scanner. Click Prediction tracker to run a live scan."
-        />
+        <QuantEmptyState title={copy.emptyTitle} description={copy.emptyDescription} />
       )}
 
       <div className="qa-grid-2">
-        <QuantCard
-          label="How to read a call"
-          meta="Every setup states an entry trigger, stop-loss, and target. Click any row to open its full lifecycle detail view."
-        />
-        <QuantCard
-          label="Risk reminder"
-          meta="Not financial advice. Signal-quality scores describe deterministic ruleset alignment, not probability of profit."
-        />
+        <QuantCard label={copy.howToReadLabel} meta={copy.howToReadDescription} />
+        <QuantCard label={copy.riskLabel} meta={copy.riskDescription} />
       </div>
     </>
   );

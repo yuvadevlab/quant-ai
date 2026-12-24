@@ -99,7 +99,9 @@ export function EstimatedOptionChain() {
             <span>
               {copy.spotLabel}:{" "}
               <strong>
-                {spot !== null ? spot.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "—"}
+                {spot !== null
+                  ? spot.toLocaleString("en-IN", { maximumFractionDigits: 2 })
+                  : copy.unavailableMetric}
               </strong>
             </span>
             <span>

@@ -1,19 +1,19 @@
 @layer dl-components {
   .qa-page-header-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
 
   .qa-page-header-row > :last-child:not(.qa-page-header) {
-    flex-shrink: 0;
+    flex-shrink: 1;
   }
 
   .qa-page-header-row .qa-row-actions {
     margin-top: 0;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.5rem;
   }
@@ -77,10 +77,28 @@
     line-height: 1.5;
   }
 
+  .qa-guide-detail {
+    margin: 0;
+    font-size: 0.77rem;
+    color: var(--muted-foreground);
+    line-height: 1.45;
+  }
+
   .qa-guide-example {
     margin: 0;
     font-size: 0.76rem;
     color: var(--muted-foreground);
     line-height: 1.45;
+  }
+
+  @media (max-width: 768px) {
+    .qa-page-header-end {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .qa-page-header-row .qa-row-actions {
+      justify-content: flex-start;
+    }
   }
 }

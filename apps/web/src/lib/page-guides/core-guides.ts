@@ -17,38 +17,47 @@ const BOOK_PARTIAL_PCT = Math.round(REMINDER_THRESHOLDS.bookPartialFraction * 10
 export const LIVE_ANALYSIS_GUIDE: PageGuideContent = {
   title: "How to Read Live Analysis",
   description:
-    "Your single screen for Indian market pulse, price history, urgent expiry/risk alerts, and open index option setups.",
+    "A plain-language tour of the market overview, charts, alerts, and data-quality labels on this page.",
   items: [
     {
       term: "NIFTY 50, BANKNIFTY & SENSEX",
       tag: "Market Pulse",
       explanation:
-        "Benchmark baskets tracking India's largest companies and banks. Green (+) means up from yesterday's close; red (−) means down.",
-      example: "NIFTY down −1.2% usually signals broad selling pressure across large-cap stocks.",
+        "NIFTY 50 and SENSEX track broad groups of Indian companies; BANKNIFTY focuses on banks. The daily change compares the index with its previous close.",
+      example:
+        "A −1% change means the index is down about 1% from the previous close; it does not mean every stock fell 1%.",
     },
     {
       term: "INDIA VIX (Fear Gauge)",
       tag: "Volatility",
-      explanation: `Expected 30-day market swing in percent. Below ${VIX_REGIME_THRESHOLDS.calmMax} is calm (smaller moves), ${VIX_REGIME_THRESHOLDS.calmMax}–${VIX_REGIME_THRESHOLDS.normalMax} is normal, and above ${VIX_REGIME_THRESHOLDS.normalMax} means sharp swings where option premiums become expensive.`,
-      example: `VIX 13.8 = Calm Regime; sudden spikes above ${VIX_REGIME_THRESHOLDS.normalMax} require tighter position sizing.`,
+      explanation: `India VIX is an options-derived estimate of expected NIFTY volatility over the next 30 days. Higher readings mean larger moves are being priced in, not that the market must fall.`,
+      detail: `Calm, Normal, and Elevated use QuantAI display bands (${VIX_REGIME_THRESHOLDS.calmMax} and ${VIX_REGIME_THRESHOLDS.normalMax}); they are not exchange standards.`,
+      example:
+        "A rising VIX can make option premiums more sensitive even when the index has barely moved.",
     },
     {
       term: "Index Price Chart (Ranges & Intervals)",
       tag: "Price Action",
       explanation:
-        "Use bottom-right tabs (1D–ALL) to choose the total lookback window and the top-right dropdown (1m–1D) to pick candle spacing. Hover anywhere for exact price and IST timestamp.",
+        "Choose a range to change how much history is shown, then choose an interval to change the spacing between candles. Hover over the chart for a point's price and time.",
+      detail:
+        "Range is the lookback window; interval is the sampling period. They are different controls and can change the chart's shape.",
     },
     {
       term: "Attention Needed Strip",
       tag: "Action Alerts",
       explanation:
-        "Appears only when an open call triggers a Critical or Warning reminder (for example, expiring today, high theta decay, or nearing stop-loss). Quiet when all positions are healthy.",
+        "Highlights an open call when a configured reminder condition is met, such as nearing expiry or a stop level. No alert does not mean a position is risk-free.",
+      detail:
+        "Alerts are deterministic checks against stored call data and thresholds; they are not personalized advice or instructions to trade.",
     },
     {
       term: "Data Status & Market Session Clock",
       tag: "Honesty Badge",
       explanation:
-        "Top-left shows the live IST session (Pre-Open / Open / Closed). Top-right rotates the soonest weekly expiry and shows true quote freshness — QuantAI never disguises old data as live.",
+        "The session clock uses India time. Freshness labels tell you whether data is live, delayed, stale, estimated, or unavailable; check them before interpreting a value.",
+      detail:
+        "A missing value is shown as — and explained separately. A freshness badge describes the feed state, not the quality or direction of a setup.",
     },
   ],
 };
@@ -56,45 +65,54 @@ export const LIVE_ANALYSIS_GUIDE: PageGuideContent = {
 export const PREDICTIONS_GUIDE: PageGuideContent = {
   title: "Understanding Predictions & Live Tracking",
   description:
-    "Complete guide to contract names, weekly vs monthly expiries, BUY/SELL badges, Setup Score, reminders, and live tracking.",
+    "Learn what each contract label and price level means, how reminders are triggered, and what the displayed status can—and cannot—tell you.",
   items: [
     {
       term: "Contract Name & Expiry Label (W vs Monthly)",
       tag: "Contract Format",
       explanation:
-        "Top line uses standard option-chain terminal notation so you can search fast. Subline spells out the exact expiry date, weekday, and whether it is a Weekly ('W') or Monthly contract.",
+        "A contract identifies the index, expiry, strike price, and option type. CE means Call, PE means Put; the page also spells out the expiry date so you can verify the contract.",
       example:
-        "NIFTY 22nd W DEC 25450 CE = Weekly expiry Tue 22 Dec 2026, Strike 25,450, Call (CE). Monthly expiries drop 'W' (e.g., NIFTY DEC 25450 CE).",
+        "NIFTY 25,450 CE is a NIFTY Call with a 25,450 strike. Use the displayed expiry date; exchange calendars can change.",
     },
     {
-      term: "Which Expiry Does the Scanner Pick?",
-      tag: "Expiry Rules",
+      term: "Expiry Date & Days to Expiry",
+      tag: "Contract Timing",
       explanation:
-        "NIFTY & BANKNIFTY pick the nearest upcoming Tuesday expiry; SENSEX picks the nearest upcoming Thursday expiry (always at least 1 day away).",
+        "Expiry is the contract's final date. Days to expiry (DTE) is a time-to-expiry indicator, not a guarantee that the option will keep its value until then.",
+      detail:
+        "Always verify the contract's displayed date against the exchange contract specification; expiry schedules may change.",
     },
     {
       term: "BUY CALL (CE) vs BUY PUT (PE)",
       tag: "Side Badge",
       explanation:
-        "BUY CALL (CE) profits when the index goes UP. BUY PUT (PE) profits when the index goes DOWN. SELL variants collect premium when price stays away from the strike (higher margin & risk).",
+        "A Call generally gains value when its underlying rises; a Put generally gains value when it falls. Both can lose value from time decay or changing volatility, even if the direction is right.",
+      detail:
+        "Option value also depends on strike, time to expiry, volatility, and rates. QuantAI does not place or execute orders.",
     },
     {
       term: "Entry, Stop-Loss, Targets & Move (%)",
       tag: "Trade Plan",
       explanation:
-        "Entry is the trigger premium. Stop-Loss (−25%) caps downside. Target 1 (+50%) and Target 2 (+80%) give a 2:1 reward-to-risk ratio. Move % shows live progress: Green = profit direction, Red = loss direction.",
-      example: "Entry ₹180.00 → Current ₹198.00 = +10.00% (green).",
+        "Entry is the reference premium; stop-loss and targets are scenario levels. Move % compares the current displayed premium with entry—check the pricing basis before treating it as a market quote.",
+      detail:
+        "Levels are model or research values, not exchange orders. Gaps, spread, and execution costs can make actual results differ.",
+      example: "Entry ₹180 and displayed premium ₹198 gives a +10% move from entry, before costs.",
     },
     {
       term: "Expiry & Risk Reminders (Row Pills)",
       tag: "Quick React",
-      explanation: `Exit Today · Expiry = 0 DTE after 14:00 IST (fast decay before 15:30 close). High Theta = <${REMINDER_THRESHOLDS.highThetaDays} DTE and flat. Near Stop-Loss = within ${NEAR_SL_PCT}% of SL. Book Partial = ${BOOK_PARTIAL_PCT}%+ of Target 1 reached.`,
+      explanation: `Reminders flag conditions such as expiry day, short time remaining, proximity to stop-loss, or progress toward Target 1. They summarize a rule; they do not tell you what action to take.`,
+      detail: `Current rules use configured thresholds, including ${REMINDER_THRESHOLDS.highThetaDays} DTE, ${NEAR_SL_PCT}% from stop-loss, and ${BOOK_PARTIAL_PCT}% of Target 1.`,
     },
     {
       term: "Auto-Refresh & Call Lifecycle",
       tag: "Immutable Ledger",
       explanation:
-        "During IST market hours (09:15–15:30 Mon–Fri), ESTIMATED rows re-price every 5 minutes using delayed spot, India VIX, and remaining time to expiry. Status moves permanently: PUBLISHED → TRIGGERED → TARGET_HIT / STOP_HIT.",
+        "The lifecycle records whether a call is published, triggered, or closed by a target, stop, or expiry. The record is research history—not a broker order or proof of a fill.",
+      detail:
+        "Estimated values depend on available market inputs and model assumptions; verify freshness and pricing basis on each row.",
     },
   ],
 };
@@ -102,43 +120,51 @@ export const PREDICTIONS_GUIDE: PageGuideContent = {
 export const PREDICTION_DETAIL_GUIDE: PageGuideContent = {
   title: "Reading a Prediction Detail Report",
   description:
-    "How to use the reminder banner, breakeven, Setup Score, SL–Target progress bar, and manual exact LTP updates.",
+    "Understand the report's risk levels, score, price basis, and evidence before drawing conclusions from a prediction.",
   items: [
     {
       term: "Action Reminder Banner",
       tag: "Urgency",
       explanation:
-        "Highlights the single most important risk action right now (e.g., Exit Today on expiry afternoon with countdown to 15:30 IST, Near Stop-Loss, or Book Partial near Target 1).",
+        "Summarizes a rule-based condition that may deserve review, such as limited time to expiry or proximity to a stop level. It is not a command to buy, sell, or hold.",
     },
     {
       term: "Setup Score (0–100)",
       tag: "Conviction",
-      explanation: `Deterministic score combining trend qualification, live move vs entry, remaining days to expiry (theta cushion), and pricing basis. ${SetupScoreTier.STRONG} (${SETUP_SCORE_THRESHOLDS.strongMin}–${SETUP_SCORE_THRESHOLDS.max}), ${SetupScoreTier.MODERATE} (${SETUP_SCORE_THRESHOLDS.moderateMin}–${SETUP_SCORE_THRESHOLDS.strongMin - 1}), ${SetupScoreTier.WEAKENING} (<${SETUP_SCORE_THRESHOLDS.moderateMin}). It is NOT a guaranteed win percentage.`,
+      explanation: `A rule-based snapshot from 0 to 100—not the chance of winning. The labels are ${SetupScoreTier.STRONG}, ${SetupScoreTier.MODERATE}, and ${SetupScoreTier.WEAKENING}.`,
+      detail:
+        "Active scores use move from entry, days to expiry, and data freshness; terminal outcomes apply fixed scores. Thresholds are app rules, not probabilities.",
+      example: `${SetupScoreTier.STRONG} starts at ${SETUP_SCORE_THRESHOLDS.strongMin}; a higher score does not guarantee a profitable outcome.`,
     },
     {
       term: "Breakeven (at Expiry)",
       tag: "Key Level",
       explanation:
-        "Index price where the option finishes at zero profit/loss on expiry day: Strike + Entry for CE (Call), Strike − Entry for PE (Put).",
-      example: "NIFTY 25300 CE bought at ₹180 needs NIFTY above 25,480 at expiry to break even.",
+        "The underlying price where a bought option's expiry payoff equals its premium cost: strike plus premium for a Call, or strike minus premium for a Put.",
+      detail:
+        "This simple breakeven excludes fees and assumes the option is held to expiry; it is not the breakeven for an early exit.",
+      example:
+        "A 25,300 Call bought for ₹180 has a simple expiry breakeven of 25,480, before costs.",
     },
     {
       term: "Risk–Reward Progress Bar",
       tag: "Visual Check",
       explanation:
-        "Shows where the current price sits between Stop-Loss (left edge) and Target 1 (right edge). The vertical tick marks Entry so you can react in half a second.",
+        "Shows the displayed premium relative to the entry, stop-loss, and first target. Read the numeric levels too; the visual is a summary, not a prediction.",
     },
     {
       term: "ESTIMATED (Black-76) vs LIVE (Exact LTP)",
       tag: "Pricing Basis",
       explanation:
-        "ESTIMATED uses delayed spot, VIX, and time to expiry. When you enter the exact terminal LTP below, the row upgrades to LIVE and automatic Black-76 refreshes will never overwrite it.",
+        "Estimated is a model value. Exact LTP is a price you manually observe and enter; it is not automatically verified against an exchange feed.",
+      detail:
+        "A manual observation records a user-provided input. Check its timestamp and source before comparing it with a later quote.",
     },
     {
       term: "Linked Evidence & Resources",
       tag: "Event Risk",
       explanation:
-        "Crawled headlines and official RBI/SEBI updates matched to this index appear below so you can spot macro event risk before acting.",
+        "Related headlines and regulatory updates provide context. A matching story does not prove that it caused a price move or validates a prediction.",
     },
   ],
 };
@@ -146,93 +172,41 @@ export const PREDICTION_DETAIL_GUIDE: PageGuideContent = {
 export const ANALYTICS_GUIDE: PageGuideContent = {
   title: "How to Read Accuracy & Analytics",
   description:
-    "QuantAI separates idea-level opportunity metrics from actual triggered trade outcomes so performance stays honest.",
+    "Learn what each performance metric counts, how results are normalized, and why historical results are not forecasts.",
   items: [
     {
       term: "Published vs Triggered Calls",
       tag: "Opportunity Metrics",
       explanation:
-        "Published = every call ever logged. Triggered = calls that actually started moving away from entry. Missed Entry Rate = calls that expired without triggering.",
+        "Published counts recorded calls; Triggered counts calls whose entry condition was reached. Missed Entry Rate tracks calls that ended without triggering, using the page's displayed denominator.",
+      detail:
+        "These are opportunity counts, not completed trades or evidence that an order could have been filled.",
     },
     {
       term: "Win Ratio / Accuracy",
       tag: "Hit Rate",
       explanation:
-        "Percentage of closed trades that finished profitable. A 40% win rate can still make money when winners average 2×–3× larger than losers.",
+        "The share of closed trades recorded as profitable. It describes this history only; it is not the probability that the next call will win.",
+      example: "4 profitable trades out of 10 closed trades is a 40% historical win ratio.",
     },
     {
       term: "Average R & Profit Factor",
       tag: "Edge Quality",
       explanation:
-        "1R is your initial risk per trade (Entry − Stop-Loss). Green (+) Avg R means positive expectancy; Red (−) means losing expectancy. Profit Factor = gross wins ÷ gross losses (>1.5 is healthy).",
-      example: "Risk ₹1,000 and make ₹2,000 = +2.0R. Stopping out at full SL = −1.0R.",
+        "R expresses a result in units of planned initial risk. Profit Factor compares total winning amount with total losing amount; values above 1 mean wins exceeded losses in this sample.",
+      detail:
+        "Average R is the mean of per-trade R results. Always check the sample size, costs, and drawdown; neither metric predicts future returns.",
+      example: "If planned risk is ₹1,000, a ₹2,000 gain is +2R and a ₹1,000 loss is −1R.",
     },
     {
       term: "Max Drawdown (R)",
       tag: "Worst Dip",
       explanation:
-        "Largest peak-to-trough losing streak measured in R units — always shown in red when above 0 so you understand real downside risk.",
+        "The largest fall from a previous peak in cumulative results, measured in R. It helps show how deep a historical decline became.",
+      detail:
+        "Drawdown is not the same as the largest single-trade loss; review the underlying sequence and sample period.",
     },
   ],
 };
 
-export const OPTIONS_GUIDE: PageGuideContent = {
-  title: "Options & Greeks Made Simple",
-  description: "How to use the Black-76 calculator, pick inputs, and read Greeks in plain English.",
-  items: [
-    {
-      term: "How to Use This Calculator",
-      tag: "Step by Step",
-      explanation:
-        "Pick CE (Call) or PE (Put), enter Forward Price, Strike Price, Days to Expiry, and Risk-Free Rate. Enter Implied Volatility (%) for theoretical price + Greeks, OR enter Market Price to solve the market's real IV.",
-      example:
-        "Leave Market Price blank to test 'what if VIX drops 2%?' — fill it to check if a live option looks overpriced.",
-    },
-    {
-      term: "CE (Call) & PE (Put)",
-      tag: "Option Side",
-      explanation:
-        "Calls gain value when the index moves UP; Puts gain value when the index moves DOWN.",
-    },
-    {
-      term: "Implied Volatility (IV %)",
-      tag: "Expected Swing",
-      explanation:
-        "How big a move the market expects before expiry. Higher IV inflates both Call and Put premiums (even if price doesn't move).",
-    },
-    {
-      term: "Delta / Gamma / Theta / Vega",
-      tag: "The Greeks",
-      explanation:
-        "Delta = ₹ change per ₹1 index move. Gamma = how fast Delta speeds up. Theta = ₹ lost per day to time decay (hurts buyers!). Vega = ₹ move per 1% IV change.",
-      example:
-        "Call Delta 0.50 gains ~₹5 if NIFTY rises 10 points; Theta −12 loses ~₹12/day if flat.",
-    },
-  ],
-};
-
-export const STRATEGY_LAB_GUIDE: PageGuideContent = {
-  title: "How to Use Strategy Lab",
-  description:
-    "Test strategy ideas net of realistic Indian statutory charges using conservative fill assumptions.",
-  items: [
-    {
-      term: "How to Run a Backtest",
-      tag: "Step by Step",
-      explanation:
-        "1) Choose Intraday (MIS) or Delivery (CNC). 2) Enter Notional (INR). 3) Paste OHLC Bars & Signals JSON. 4) Click Run Backtest to inspect Net R, Win Rate, Drawdown, and individual trade rows.",
-    },
-    {
-      term: "STOP_FIRST & Gap-Through-Stop",
-      tag: "Conservative Fills",
-      explanation:
-        "If one candle touches both stop-loss and target, QuantAI assumes the stop hit first (worst case). Gaps beyond stop-loss fill at the worse open price.",
-    },
-    {
-      term: "Reading R Colors in Trades",
-      tag: "Metrics",
-      explanation:
-        "Green (+) Net R means a winning trade after costs; Red (−) means a loss after costs. Always evaluate Drawdown alongside Total R.",
-    },
-  ],
-};
+export { OPTIONS_GUIDE, STRATEGY_LAB_GUIDE } from "./options-strategy-guides";

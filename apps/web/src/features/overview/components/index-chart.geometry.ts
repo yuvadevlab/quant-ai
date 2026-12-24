@@ -3,6 +3,8 @@
  * @description Pure SVG geometry, tick generation, and number formatting helpers for IndexChartCard.
  */
 
+import { UI_COPY } from "@/lib/ui-copy";
+
 export interface HistoryPoint {
   readonly date: string;
   readonly open?: number;
@@ -10,7 +12,6 @@ export interface HistoryPoint {
   readonly low?: number;
   readonly close: number;
 }
-
 export interface IndexSummaryStats {
   readonly open: number;
   readonly prevClose: number;
@@ -37,7 +38,9 @@ export interface ChartGeometry {
 }
 
 export function formatChartNum(value: number | null | undefined): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return UI_COPY.dataStatus.unavailable;
+  }
   return value.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 

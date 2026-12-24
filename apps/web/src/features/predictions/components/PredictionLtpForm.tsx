@@ -7,7 +7,16 @@
 
 import { useState, type SyntheticEvent } from "react";
 import { ApiRoute } from "@quant-ai/shared-types";
-import { Heading, QuantButton, QuantCard, QuantField, QuantInput, Text } from "@quant-ai/ui";
+import {
+  Checkbox,
+  Heading,
+  Label,
+  QuantButton,
+  QuantCard,
+  QuantField,
+  QuantInput,
+  Text,
+} from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export interface PredictionLtpFormProps<T> {
@@ -72,6 +81,8 @@ export function PredictionLtpForm<T>({ id, apiBase, onUpdated }: PredictionLtpFo
           <QuantField id="exact-ltp-input" label={copy.inputLabel}>
             <QuantInput
               id="exact-ltp-input"
+              name="exact-ltp"
+              autoComplete="off"
               type="number"
               step="0.01"
               min="0.01"
@@ -85,19 +96,18 @@ export function PredictionLtpForm<T>({ id, apiBase, onUpdated }: PredictionLtpFo
             {saving ? copy.savingLabel : copy.submitLabel}
           </QuantButton>
         </div>
-        <label className="qa-checkbox-row">
-          <input
-            type="checkbox"
+        <div className="qa-checkbox-row">
+          <Checkbox
+            id="ltp-set-entry"
+            className="qa-checkbox"
             checked={setAsEntry}
-            onChange={(event) => setSetAsEntry(event.target.checked)}
+            onCheckedChange={(checked) => setSetAsEntry(checked === true)}
           />
-          <Text variant="body-sm" color="muted">
-            {copy.setAsEntryLabel}
-          </Text>
-        </label>
+          <Label htmlFor="ltp-set-entry">{copy.setAsEntryLabel}</Label>
+        </div>
         {ltpFeedback ? <Text variant="body-sm">{ltpFeedback}</Text> : null}
         {ltpError ? (
-          <Text variant="body-sm" color="muted">
+          <Text variant="body-sm" color="muted" role="alert">
             {ltpError}
           </Text>
         ) : null}

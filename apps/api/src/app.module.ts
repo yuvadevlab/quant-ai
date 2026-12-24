@@ -46,6 +46,9 @@ import { AuthService } from "./modules/auth/auth.service";
 import { ProfileController } from "./modules/profile/profile.controller";
 import { ProfileService } from "./modules/profile/profile.service";
 import { ProfileRepository } from "./modules/profile/profile.repository";
+import { ResearchController } from "./modules/research/research.controller";
+import { ResearchRepository } from "./modules/research/research.repository";
+import { ResearchService } from "./modules/research/research.service";
 
 @Module({
   imports: [
@@ -69,6 +72,7 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     AssistantController,
     AuthController,
     ProfileController,
+    ResearchController,
     McpController,
   ],
   providers: [
@@ -98,6 +102,8 @@ import { ProfileRepository } from "./modules/profile/profile.repository";
     AuthService,
     ProfileRepository,
     ProfileService,
+    ResearchRepository,
+    ResearchService,
   ],
 })
 export class AppModule {}

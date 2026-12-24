@@ -24,6 +24,7 @@ export function PageGuideButton({ guide }: PageGuideButtonProps) {
         onClose={() => setOpen(false)}
         title={guide.title}
         description={guide.description}
+        detailPrefix={GUIDE_CHROME_COPY.detailPrefix}
         examplePrefix={GUIDE_CHROME_COPY.examplePrefix}
         closeLabel={GUIDE_CHROME_COPY.closeLabel}
         footer={GUIDE_CHROME_COPY.footer}

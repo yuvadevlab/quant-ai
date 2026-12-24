@@ -7,6 +7,7 @@ import { QuantPageHeader } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { STRATEGY_LAB_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
+import { StrategyCatalog } from "./StrategyCatalog";
 import { StrategyLabRunner } from "./StrategyLabRunner";
 
 export function StrategyLabPage() {
@@ -18,6 +19,7 @@ export function StrategyLabPage() {
         subtitle={copy.subtitle}
         action={<PageGuideButton guide={STRATEGY_LAB_GUIDE} />}
       />
+      <StrategyCatalog />
       <StrategyLabRunner />
     </>
   );

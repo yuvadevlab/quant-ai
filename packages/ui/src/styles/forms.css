@@ -87,11 +87,19 @@
     cursor: pointer;
   }
 
-  .qa-checkbox-row input[type="checkbox"] {
+  .qa-checkbox-row .qa-checkbox {
     width: 0.95rem;
     height: 0.95rem;
-    accent-color: var(--primary);
     cursor: pointer;
+  }
+
+  .qa-checkbox-row label {
+    cursor: pointer;
+  }
+
+  .qa-checkbox-row .qa-checkbox:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
   .qa-error {

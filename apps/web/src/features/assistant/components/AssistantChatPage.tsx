@@ -15,9 +15,12 @@ import {
 import {
   AgentChat,
   AgentChatLayout,
+  AgentChatSlot,
+  AgentStreamViewMode,
   QuantBadge,
   QuantNotice,
   QuantPageHeader,
+  type AgentChatFeaturesConfig,
   type AgentChatTransportConfig,
 } from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
@@ -26,6 +29,22 @@ import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { useAuth } from "@/providers";
 import { createQuantThreadAdapter } from "../assistant-thread-adapter";
+
+const ASSISTANT_CHAT_FEATURES: AgentChatFeaturesConfig = {
+  streamViewMode: AgentStreamViewMode.COMPACT,
+  showReasoning: true,
+  showTimeline: true,
+  showToolDetails: true,
+  showUsage: true,
+  showLiveTokens: true,
+  showFinalUsage: false,
+  showCost: false,
+  showContextInspector: false,
+  showFollowUps: true,
+  allowParamEdit: true,
+  allowBackgroundRecovery: true,
+  showDiagnostics: false,
+};
 
 export function AssistantChatPage() {
   const copy = UI_COPY.modules.assistant;
@@ -52,15 +71,16 @@ export function AssistantChatPage() {
 
   const badgeLabel = status.aiConfigured
     ? copy.gatewayReadyBadge
-    : status.apiReachable
+    : status.aiStatusAvailable
       ? copy.gatewayUnconfiguredBadge
-      : copy.gatewayOfflineBadge;
+      : copy.gatewayStatusUnavailableBadge;
 
-  const noticeText = status.aiConfigured
-    ? null
-    : status.apiReachable
-      ? copy.gatewayUnconfiguredNotice
-      : copy.gatewayOfflineNotice;
+  const noticeText =
+    status.apiReachable && !status.aiStatusAvailable
+      ? copy.gatewayStatusUnavailableNotice
+      : status.apiReachable && !status.aiConfigured
+        ? copy.gatewayUnconfiguredNotice
+        : null;
 
   return (
     <>
@@ -73,18 +93,25 @@ export function AssistantChatPage() {
       {noticeText ? (
         <QuantNotice
           message={noticeText}
-          trailing={<QuantBadge variant={QuantBadgeVariant.ACCENT}>{badgeLabel}</QuantBadge>}
+          severity="warning"
+          trailing={<QuantBadge variant={QuantBadgeVariant.WARNING}>{badgeLabel}</QuantBadge>}
         />
       ) : null}
 
-      <div className="qa-chat-frame">
+      <div className="qa-chat-frame qa-assistant-chat-frame">
         <AgentChat
           transport={transport}
           threadAdapter={threadAdapter}
-          layout={AgentChatLayout.FULL}
+          layout={AgentChatLayout.EMBEDDED}
           showSidebar
-          defaultSidebarOpen
-          showTraceInspector={false}
+          defaultSidebarOpen={false}
+          showTraceInspector
+          features={ASSISTANT_CHAT_FEATURES}
+          classNames={{ [AgentChatSlot.ROOT]: "qa-assistant-chat-root" }}
+          copy={{
+            streamErrorFallback: copy.streamErrorFallback,
+            retryLabel: copy.retryLabel,
+          }}
           starterPrompts={[...copy.starterPrompts]}
         />
       </div>

@@ -4,7 +4,7 @@
  */
 
 import type { ReactNode } from "react";
-import { Card } from "@yuva-devlab/ui";
+import { Card, cn } from "@yuva-devlab/ui";
 
 export type QuantValueTone = "positive" | "negative" | "neutral";
 
@@ -18,6 +18,7 @@ export interface QuantCardProps {
   badge?: ReactNode;
   trailing?: ReactNode;
   children?: ReactNode;
+  className?: string;
 }
 
 function toneClass(tone?: QuantValueTone): string {
@@ -37,9 +38,10 @@ export function QuantCard({
   badge,
   trailing,
   children,
+  className,
 }: QuantCardProps) {
   return (
-    <Card className="qa-card">
+    <Card className={cn("qa-card", className)}>
       {badge !== undefined ? (
         <div className="qa-card-head">
           <div className="qa-card-titles">

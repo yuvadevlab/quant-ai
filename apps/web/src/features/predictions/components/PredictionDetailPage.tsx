@@ -61,7 +61,7 @@ interface PredictionDetail {
 }
 
 function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
@@ -174,7 +174,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             />
             <QuantCard
               label={copy.detail.breakevenLabel}
-              value={breakeven !== null ? formatPrice(breakeven) : "—"}
+              value={breakeven !== null ? formatPrice(breakeven) : UI_COPY.dataStatus.unavailable}
             />
             <QuantCard
               label={copy.detail.dteLabel}
@@ -183,7 +183,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
                   ? meta.daysToExpiry <= 0
                     ? "0d (Today)"
                     : `${meta.daysToExpiry}d`
-                  : "—"
+                  : UI_COPY.dataStatus.unavailable
               }
               valueTone={
                 meta.daysToExpiry !== null && meta.daysToExpiry <= 1
