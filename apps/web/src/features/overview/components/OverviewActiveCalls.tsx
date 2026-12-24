@@ -11,6 +11,10 @@ import { QuantBadge, QuantCard, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatHybridContract, formatOptionAction } from "@/features/predictions/format-action";
 import {
+  formatPredictionStatus,
+  getPredictionStatusVariant,
+} from "@/features/predictions/format-status";
+import {
   evaluatePositionReminder,
   ReminderSeverity,
 } from "@/features/predictions/position-insights";
@@ -117,7 +121,9 @@ export function OverviewActiveCalls({
                     <QuantBadge variant={QuantBadgeVariant.ACCENT}>
                       {formatOptionAction(call.symbol, call.direction)}
                     </QuantBadge>
-                    <QuantBadge>{call.status}</QuantBadge>
+                    <QuantBadge variant={getPredictionStatusVariant(call.status)}>
+                      {formatPredictionStatus(call.status)}
+                    </QuantBadge>
                     <span
                       className={
                         call.moveFromEntryPct === null || call.moveFromEntryPct === 0

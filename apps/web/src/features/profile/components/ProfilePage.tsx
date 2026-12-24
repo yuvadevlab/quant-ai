@@ -119,73 +119,77 @@ export function ProfilePage() {
         action={<PageGuideButton guide={PROFILE_GUIDE} />}
       />
 
-      <section className="qa-stack">
-        <h2 className="qa-section-title">{copy.accountHeading}</h2>
-        <QuantCard>
-          <div className="qa-account-head">
-            <div className="qa-account-identity">
-              <Avatar className="qa-account-avatar">
-                <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
-              </Avatar>
+      <div className="qa-split-7-5">
+        <div className="qa-stack">
+          <section className="qa-stack">
+            <h2 className="qa-section-title">{copy.accountHeading}</h2>
+            <QuantCard>
+              <div className="qa-account-head">
+                <div className="qa-account-identity">
+                  <Avatar className="qa-account-avatar">
+                    <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
+                  </Avatar>
+                  <div className="qa-account-titles">
+                    <Heading as="h3" size="h4" className="qa-account-name">
+                      {displayName}
+                    </Heading>
+                    {displayEmail ? (
+                      <Text variant="body-sm" color="muted">
+                        {displayEmail}
+                      </Text>
+                    ) : null}
+                  </div>
+                </div>
+                <QuantBadge variant={QuantBadgeVariant.ACCENT}>{copy.signedInBadge}</QuantBadge>
+              </div>
+
+              <div className="qa-row-actions">
+                <QuantButton variant="outline" onClick={logout}>
+                  <LogOut size={14} aria-hidden="true" />
+                  <span>{copy.signOutLabel}</span>
+                </QuantButton>
+              </div>
+            </QuantCard>
+          </section>
+
+          <section className="qa-stack">
+            <h2 className="qa-section-title">{copy.appearanceHeading}</h2>
+            <QuantCard>
               <div className="qa-account-titles">
                 <Heading as="h3" size="h4" className="qa-account-name">
-                  {displayName}
+                  {copy.appearanceLabel}
                 </Heading>
-                {displayEmail ? (
-                  <Text variant="body-sm" color="muted">
-                    {displayEmail}
-                  </Text>
-                ) : null}
+                <Text variant="body-sm" color="muted">
+                  {copy.appearanceDescription}
+                </Text>
               </div>
-            </div>
-            <QuantBadge variant={QuantBadgeVariant.ACCENT}>{copy.signedInBadge}</QuantBadge>
-          </div>
+              <div className="qa-row-actions">
+                <QuantButton
+                  variant={mode === ThemeMode.LIGHT ? "default" : "outline"}
+                  onClick={() => setMode(ThemeMode.LIGHT)}
+                >
+                  <Sun size={14} aria-hidden="true" />
+                  <span>{copy.lightModeLabel}</span>
+                </QuantButton>
+                <QuantButton
+                  variant={mode === ThemeMode.DARK ? "default" : "outline"}
+                  onClick={() => setMode(ThemeMode.DARK)}
+                >
+                  <Moon size={14} aria-hidden="true" />
+                  <span>{copy.darkModeLabel}</span>
+                </QuantButton>
+              </div>
+            </QuantCard>
+          </section>
+        </div>
 
-          <div className="qa-row-actions">
-            <QuantButton variant="outline" onClick={logout}>
-              <LogOut size={14} aria-hidden="true" />
-              <span>{copy.signOutLabel}</span>
-            </QuantButton>
-          </div>
-        </QuantCard>
-      </section>
-
-      <section className="qa-stack">
-        <h2 className="qa-section-title">{copy.appearanceHeading}</h2>
-        <QuantCard>
-          <div className="qa-account-titles">
-            <Heading as="h3" size="h4" className="qa-account-name">
-              {copy.appearanceLabel}
-            </Heading>
-            <Text variant="body-sm" color="muted">
-              {copy.appearanceDescription}
-            </Text>
-          </div>
-          <div className="qa-row-actions">
-            <QuantButton
-              variant={mode === ThemeMode.LIGHT ? "default" : "outline"}
-              onClick={() => setMode(ThemeMode.LIGHT)}
-            >
-              <Sun size={14} aria-hidden="true" />
-              <span>{copy.lightModeLabel}</span>
-            </QuantButton>
-            <QuantButton
-              variant={mode === ThemeMode.DARK ? "default" : "outline"}
-              onClick={() => setMode(ThemeMode.DARK)}
-            >
-              <Moon size={14} aria-hidden="true" />
-              <span>{copy.darkModeLabel}</span>
-            </QuantButton>
-          </div>
-        </QuantCard>
-      </section>
-
-      <ProfilePreferencesCard
-        prefs={prefs}
-        savedNotice={savedNotice}
-        onChange={setPrefs}
-        onSave={handleSavePreferences}
-      />
+        <ProfilePreferencesCard
+          prefs={prefs}
+          savedNotice={savedNotice}
+          onChange={setPrefs}
+          onSave={handleSavePreferences}
+        />
+      </div>
     </>
   );
 }

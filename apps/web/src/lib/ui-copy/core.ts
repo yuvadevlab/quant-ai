@@ -8,6 +8,7 @@ import {
   ChartInterval,
   ChartRange,
   DataFreshness,
+  NavGroupKey,
   VIX_REGIME_THRESHOLDS,
 } from "@quant-ai/shared-types";
 
@@ -24,14 +25,85 @@ export const CORE_UI_COPY = {
     expiryToday: "Today",
   },
   nav: [
-    { route: AppRoute.HOME, label: "Live Analysis" },
-    { route: AppRoute.PREDICTIONS, label: "Predictions" },
-    { route: AppRoute.ANALYTICS, label: "Analytics" },
-    { route: AppRoute.ASSISTANT, label: "Assistant" },
-    { route: AppRoute.CONFIG, label: "Config" },
-    { route: AppRoute.OPTIONS, label: "Options Lab" },
-    { route: AppRoute.STRATEGY_LAB, label: "Strategy Lab" },
+    {
+      route: AppRoute.HOME,
+      label: "Overview",
+      shortLabel: "Overview",
+      group: NavGroupKey.OVERVIEW,
+    },
+    {
+      route: AppRoute.MARKET_INTELLIGENCE,
+      label: "Market intelligence",
+      shortLabel: "Market",
+      group: NavGroupKey.OVERVIEW,
+    },
+    {
+      route: AppRoute.TRADING_CALLS,
+      label: "Trading calls",
+      shortLabel: "Calls",
+      group: NavGroupKey.RESEARCH,
+    },
+    {
+      route: AppRoute.OPTIONS,
+      label: "Options intelligence",
+      shortLabel: "Options",
+      group: NavGroupKey.RESEARCH,
+    },
+    {
+      route: AppRoute.NEWS_INTELLIGENCE,
+      label: "News intelligence",
+      shortLabel: "News",
+      group: NavGroupKey.RESEARCH,
+    },
+    {
+      route: AppRoute.STOCK_RESEARCH,
+      label: "Stock research",
+      shortLabel: "Research",
+      group: NavGroupKey.RESEARCH,
+    },
+    {
+      route: AppRoute.ASSISTANT,
+      label: "Research assistant",
+      shortLabel: "Assistant",
+      group: NavGroupKey.RESEARCH,
+    },
+    {
+      route: AppRoute.STRATEGY_LAB,
+      label: "Strategy lab",
+      shortLabel: "Lab",
+      group: NavGroupKey.PERFORMANCE,
+    },
+    {
+      route: AppRoute.PREDICTIONS,
+      label: "Prediction tracker",
+      shortLabel: "Tracker",
+      group: NavGroupKey.PERFORMANCE,
+    },
+    {
+      route: AppRoute.ANALYTICS,
+      label: "Performance analytics",
+      shortLabel: "More",
+      group: NavGroupKey.PERFORMANCE,
+    },
+    {
+      route: AppRoute.PROFILE,
+      label: "Settings",
+      shortLabel: "Settings",
+      group: NavGroupKey.WORKSPACE,
+    },
+    {
+      route: AppRoute.CONFIG,
+      label: "Config console",
+      shortLabel: "Config",
+      group: NavGroupKey.WORKSPACE,
+    },
   ],
+  navGroups: {
+    [NavGroupKey.OVERVIEW]: "Overview",
+    [NavGroupKey.RESEARCH]: "Research",
+    [NavGroupKey.PERFORMANCE]: "Performance",
+    [NavGroupKey.WORKSPACE]: "Workspace",
+  },
   theme: {
     toggleToDark: "Switch to dark theme",
     toggleToLight: "Switch to light theme",
@@ -48,8 +120,23 @@ export const CORE_UI_COPY = {
     [DataFreshness.UNAVAILABLE]: "Unavailable",
   },
   liveAnalysis: {
+    eyebrow: "Daily brief",
     title: "Live Analysis",
     subtitle: "Market pulse and real-time data freshness in one calm workspace.",
+    insightKicker: "Market brief",
+    insightTitleLive: "Live data connected — stay disciplined on risk levels.",
+    insightTitleOffline: "Awaiting live market feed connection.",
+    insightBodyLive:
+      "Track benchmark indices alongside active option calls and verified performance metrics. Avoid chasing extended moves outside stated entry triggers.",
+    insightBodyOffline:
+      "Connect your market data provider to populate real-time index ticks, option Greeks, and breadth signals. No synthetic prices are shown.",
+    insightMetaRegimeLabel: "Volatility regime",
+    insightMetaFreshnessLabel: "Data status",
+    insightMetaUnavailable: "Awaiting feed",
+    breadthHeading: "Market Breadth & Leadership",
+    breadthEmptyTitle: "Breadth feed not connected",
+    breadthEmptyDescription:
+      "Advancers, decliners, and sector rotation bars appear automatically once the market-breadth feed is enabled.",
     indicesHeading: "Benchmark Indices",
     freshnessLabel: "Data Status",
     providerNotice:

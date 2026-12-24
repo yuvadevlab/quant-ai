@@ -30,6 +30,7 @@ import { PREDICTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
 import { buildPredictionColumns, type PredictionTableRow } from "./predictions-columns";
+import { PredictionsKpiStrip } from "./PredictionsKpiStrip";
 import { PredictionsToolbar } from "./PredictionsToolbar";
 
 const FILTER_ALL = "All";
@@ -208,6 +209,8 @@ export function PredictionsPage() {
               {error}
             </Text>
           ) : null}
+
+          <PredictionsKpiStrip rows={rows} />
 
           <PredictionsToolbar
             search={search}

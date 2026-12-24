@@ -1,6 +1,6 @@
 /**
  * @file packages/ui/src/components/QuantLogo.tsx
- * @description Reusable monochrome QuantAI geometric Q + trend pulse SVG brand mark.
+ * @description QuantAI brand mark matching the soft-emerald rounded Activity pulse icon.
  */
 
 export interface QuantLogoProps {
@@ -8,31 +8,33 @@ export interface QuantLogoProps {
   readonly className?: string;
 }
 
-export function QuantLogo({ size = 28, className }: QuantLogoProps) {
+export function QuantLogo({ size = 34, className }: QuantLogoProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 34 34"
       fill="none"
       className={className}
       aria-hidden="true"
     >
-      <rect width="32" height="32" rx="8" fill="var(--primary)" />
-      <circle cx="15" cy="15" r="7.2" stroke="var(--primary-foreground)" strokeWidth="2.6" />
+      <rect
+        x="0.5"
+        y="0.5"
+        width="33"
+        height="33"
+        rx="10.5"
+        fill="var(--accent)"
+        stroke="var(--primary)"
+        strokeOpacity="0.26"
+      />
       <path
-        d="M11 16.5l2.7-2.7 2.2 2.1 4.1-4.3"
-        stroke="var(--primary-foreground)"
+        d="M25.5 17h-2.1a1.7 1.7 0 0 0-1.6 1.2l-2 6a.25.25 0 0 1-.48 0l-3.64-14.4a.25.25 0 0 0-.48 0l-2 6a1.7 1.7 0 0 1-1.6 1.2H8.5"
+        stroke="var(--primary)"
         strokeWidth="2.1"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <path
-        d="M19.8 19.8L24.5 24.5"
-        stroke="var(--primary-foreground)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
       />
     </svg>
   );

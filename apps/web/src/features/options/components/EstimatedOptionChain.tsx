@@ -25,6 +25,7 @@ import {
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 import { buildEstimatedOptionChain } from "../estimated-chain.util";
+import { OptionChainMobileList } from "./OptionChainMobileList";
 
 const CHAIN_SYMBOLS = [
   { symbol: "NIFTY", label: "NIFTY 50" },
@@ -137,50 +138,62 @@ export function EstimatedOptionChain() {
         </Text>
 
         {rows.length > 0 ? (
-          <QuantTable headers={copy.headers}>
-            {rows.map((row) => {
-              const isCeItm = atmStrike !== null && row.strike < atmStrike;
-              const isPeItm = atmStrike !== null && row.strike > atmStrike;
-              const ceClass = row.isAtm ? "qa-oc-atm-cell" : isCeItm ? "qa-oc-itm" : undefined;
-              const peClass = row.isAtm ? "qa-oc-atm-cell" : isPeItm ? "qa-oc-itm" : undefined;
-              return (
-                <TableRow key={row.strike}>
-                  <TableCell className={ceClass}>{row.call.gamma.toFixed(4)}</TableCell>
-                  <TableCell className={ceClass}>{row.call.vega.toFixed(2)}</TableCell>
-                  <TableCell className={`${ceClass ?? ""} qa-value-negative`}>
-                    {row.call.theta.toFixed(2)}
-                  </TableCell>
-                  <TableCell className={ceClass}>{row.call.delta.toFixed(2)}</TableCell>
-                  <TableCell className={ceClass}>{row.call.iv.toFixed(1)}%</TableCell>
-                  <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={`${ceClass ?? ""} qa-value-positive`}>
-                    ₹{row.call.price.toFixed(2)}
-                  </TableCell>
-                  <TableCell className={row.isAtm ? "qa-oc-atm-cell" : "qa-oc-strike-cell"}>
-                    <strong>{row.strike}</strong>{" "}
-                    {row.isAtm ? (
-                      <QuantBadge variant={QuantBadgeVariant.ACCENT}>{copy.atmLabel}</QuantBadge>
-                    ) : null}
-                  </TableCell>
-                  <TableCell className={`${peClass ?? ""} qa-value-positive`}>
-                    ₹{row.put.price.toFixed(2)}
-                  </TableCell>
-                  <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
-                  <TableCell className={peClass}>{row.put.iv.toFixed(1)}%</TableCell>
-                  <TableCell className={peClass}>{row.put.delta.toFixed(2)}</TableCell>
-                  <TableCell className={`${peClass ?? ""} qa-value-negative`}>
-                    {row.put.theta.toFixed(2)}
-                  </TableCell>
-                  <TableCell className={peClass}>{row.put.vega.toFixed(2)}</TableCell>
-                  <TableCell className={peClass}>{row.put.gamma.toFixed(4)}</TableCell>
-                </TableRow>
-              );
-            })}
-          </QuantTable>
+          <>
+            <div className="qa-oc-desktop-table">
+              <QuantTable headers={copy.headers}>
+                {rows.map((row) => {
+                  const isCeItm = atmStrike !== null && row.strike < atmStrike;
+                  const isPeItm = atmStrike !== null && row.strike > atmStrike;
+                  const ceClass = row.isAtm ? "qa-oc-atm-cell" : isCeItm ? "qa-oc-itm" : undefined;
+                  const peClass = row.isAtm ? "qa-oc-atm-cell" : isPeItm ? "qa-oc-itm" : undefined;
+                  return (
+                    <TableRow key={row.strike}>
+                      <TableCell className={ceClass}>{row.call.gamma.toFixed(4)}</TableCell>
+                      <TableCell className={ceClass}>{row.call.vega.toFixed(2)}</TableCell>
+                      <TableCell className={`${ceClass ?? ""} qa-value-negative`}>
+                        {row.call.theta.toFixed(2)}
+                      </TableCell>
+                      <TableCell className={ceClass}>{row.call.delta.toFixed(2)}</TableCell>
+                      <TableCell className={ceClass}>{row.call.iv.toFixed(1)}%</TableCell>
+                      <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={ceClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={`${ceClass ?? ""} qa-value-positive`}>
+                        ₹{row.call.price.toFixed(2)}
+                      </TableCell>
+                      <TableCell className={row.isAtm ? "qa-oc-atm-cell" : "qa-oc-strike-cell"}>
+                        <strong>{row.strike}</strong>{" "}
+                        {row.isAtm ? (
+                          <QuantBadge variant={QuantBadgeVariant.ACCENT}>
+                            {copy.atmLabel}
+                          </QuantBadge>
+                        ) : null}
+                      </TableCell>
+                      <TableCell className={`${peClass ?? ""} qa-value-positive`}>
+                        ₹{row.put.price.toFixed(2)}
+                      </TableCell>
+                      <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={peClass}>{copy.unavailableMetric}</TableCell>
+                      <TableCell className={peClass}>{row.put.iv.toFixed(1)}%</TableCell>
+                      <TableCell className={peClass}>{row.put.delta.toFixed(2)}</TableCell>
+                      <TableCell className={`${peClass ?? ""} qa-value-negative`}>
+                        {row.put.theta.toFixed(2)}
+                      </TableCell>
+                      <TableCell className={peClass}>{row.put.vega.toFixed(2)}</TableCell>
+                      <TableCell className={peClass}>{row.put.gamma.toFixed(4)}</TableCell>
+                    </TableRow>
+                  );
+                })}
+              </QuantTable>
+            </div>
+            <OptionChainMobileList
+              rows={rows}
+              atmLabel={copy.atmLabel}
+              callLabel="CALL"
+              putLabel="PUT"
+            />
+          </>
         ) : (
           <Text variant="body-sm" color="muted">
             {copy.unavailableSpot}

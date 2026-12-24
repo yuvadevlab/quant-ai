@@ -1,0 +1,134 @@
+/**
+ * @file packages/ui/src/styles/mobile-nav.css
+ * @description Responsive mobile header and fixed 5-tab bottom navigation bar.
+ */
+
+@layer dl-components {
+  .qa-mobile-header,
+  .qa-mobile-nav {
+    display: none;
+  }
+
+  .qa-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .qa-mobile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 850px) {
+    .qa-shell,
+    .qa-shell-collapsed {
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+
+    .qa-sidebar {
+      display: none;
+    }
+
+    .qa-main {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+
+    .qa-main-fill {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .qa-collapse-btn {
+      display: none;
+    }
+
+    .qa-mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.35rem;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklch, var(--card) 94%, transparent);
+      backdrop-filter: blur(14px);
+    }
+
+    .qa-topbar {
+      min-height: 2.75rem;
+      padding: 0.35rem 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .qa-content {
+      padding: 1rem 1rem calc(5.25rem + env(safe-area-inset-bottom));
+      overflow-y: visible;
+    }
+
+    .qa-content-fill {
+      padding: 0.75rem 0.75rem calc(4.75rem + env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    .qa-footer {
+      padding-bottom: calc(4.9rem + env(safe-area-inset-bottom));
+    }
+
+    .qa-mobile-nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: 3.9rem;
+      padding: 0.4rem 0.5rem max(0.45rem, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: color-mix(in oklch, var(--card) 96%, transparent);
+      backdrop-filter: blur(14px);
+    }
+
+    .qa-mobile-nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      min-height: 2.85rem;
+      border-radius: calc(var(--radius) - 0.125rem);
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease;
+    }
+
+    .qa-mobile-nav-link svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .qa-mobile-nav-link-active {
+      color: var(--primary);
+      background: var(--accent);
+      font-weight: 660;
+    }
+  }
+}

@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import {
   ApiRoute,
   AppRoute,
@@ -19,7 +20,14 @@ import {
   ValueTone,
   type PerformanceSummaryResponse,
 } from "@quant-ai/shared-types";
-import { QuantBadge, QuantCard, QuantCardGrid, QuantNotice, QuantPageHeader } from "@quant-ai/ui";
+import {
+  QuantBadge,
+  QuantCard,
+  QuantCardGrid,
+  QuantInsightCard,
+  QuantNotice,
+  QuantPageHeader,
+} from "@quant-ai/ui";
 import { PageGuideButton } from "@/features/shared/PageGuideButton";
 import { LIVE_ANALYSIS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
@@ -31,6 +39,7 @@ import {
   OverviewAttentionStrip,
   type ActivePredictionCard,
 } from "./OverviewActiveCalls";
+import { OverviewBreadthCard } from "./OverviewBreadthCard";
 
 function getApiBase(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
@@ -90,9 +99,12 @@ export function OverviewPage() {
           ? copy.vixNormal
           : copy.vixElevated;
 
+  const isFeedLive = live.apiReachable && live.freshness !== DataFreshness.UNAVAILABLE;
+
   return (
     <>
       <QuantPageHeader
+        eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
         action={<PageGuideButton guide={LIVE_ANALYSIS_GUIDE} />}
@@ -146,9 +158,50 @@ export function OverviewPage() {
         </QuantCardGrid>
       </section>
 
-      <IndexChartCard />
+      <div className="qa-panel-split">
+        <IndexChartCard />
+        <QuantInsightCard
+          kicker={copy.insightKicker}
+          kickerIcon={<Sparkles aria-hidden="true" />}
+          title={isFeedLive ? copy.insightTitleLive : copy.insightTitleOffline}
+          body={isFeedLive ? copy.insightBodyLive : copy.insightBodyOffline}
+          meta={[
+            {
+              label: copy.insightMetaRegimeLabel,
+              value: vixRegime ?? copy.insightMetaUnavailable,
+            },
+            {
+              label: copy.insightMetaFreshnessLabel,
+              value: statusBadge,
+            },
+          ]}
+        />
+      </div>
 
       <OverviewActiveCalls calls={calls} />
+
+      <div className="qa-grid-2">
+        <OverviewBreadthCard />
+        <section className="qa-stack">
+          <h2 className="qa-section-title">{copy.freshnessLabel}</h2>
+          <QuantCard>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Market quotes</span>
+              <QuantBadge variant={QuantBadgeVariant.ACCENT}>{statusBadge}</QuantBadge>
+            </div>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Volatility regime</span>
+              <span className="qa-card-meta">{vixRegime ?? copy.insightMetaUnavailable}</span>
+            </div>
+            <div className="qa-card-top">
+              <span className="qa-card-label">Open calls tracked</span>
+              <span className="qa-card-meta">
+                {summary ? String(summary.opportunityMetrics.totalPublished) : copy.emptyValue}
+              </span>
+            </div>
+          </QuantCard>
+        </section>
+      </div>
 
       <section className="qa-stack">
         <div className="qa-account-head">

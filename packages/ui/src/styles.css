@@ -11,8 +11,11 @@
 @import "@yuva-devlab/agent-ui/styles.css";
 @import "@yuva-devlab/tokens/themes/quantai.css";
 @import "./styles/reset.css";
+@import "./styles/layout-tokens.css";
 @import "./styles/shell.css";
+@import "./styles/mobile-nav.css";
 @import "./styles/cards.css";
+@import "./styles/widgets.css";
 @import "./styles/badges.css";
 @import "./styles/panels.css";
 @import "./styles/forms.css";

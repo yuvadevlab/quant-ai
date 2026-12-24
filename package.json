@@ -16,6 +16,7 @@
   },
   "scripts": {
     "dev": "turbo dev",
+    "dev:infisical": "turbo dev:infisical",
     "dev:web": "pnpm --filter @quant-ai/web dev",
     "dev:api": "pnpm --filter @quant-ai/api dev",
     "dev:api:infisical": "infisical run --env=dev --path=/api -- pnpm --filter @quant-ai/api dev",

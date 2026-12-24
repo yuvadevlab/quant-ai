@@ -309,3 +309,26 @@ export enum CircuitState {
   OPEN = "OPEN",
   HALF_OPEN = "HALF_OPEN",
 }
+
+/** Grouped sidebar navigation section keys. */
+export enum NavGroupKey {
+  OVERVIEW = "OVERVIEW",
+  RESEARCH = "RESEARCH",
+  PERFORMANCE = "PERFORMANCE",
+  WORKSPACE = "WORKSPACE",
+}
+
+/** News desk filter categories for /news-intelligence. */
+export enum NewsFeedType {
+  ALL = "ALL",
+  MARKET = "MARKET",
+  MACRO = "MACRO",
+  STOCKS = "STOCKS",
+}
+
+/** Editorial relevance classification for ingested market news. */
+export enum NewsRelevanceLevel {
+  HIGH = "HIGH",
+  MEDIUM = "MEDIUM",
+  LOW = "LOW",
+}
