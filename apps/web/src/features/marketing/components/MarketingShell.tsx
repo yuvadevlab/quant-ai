@@ -10,7 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { AppRoute, PublicRoute } from "@quant-ai/shared-types";
-import { QuantButton, QuantLogo, Text } from "@quant-ai/ui";
+import { QuantButton, QuantLegalFooter, QuantLogo, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { ThemeMode, useTheme } from "@/providers";
 
@@ -70,11 +70,11 @@ export function MarketingShell({ children }: { readonly children: ReactNode }) {
         </div>
       </header>
       <main className="qa-mkt-main">{children}</main>
-      <footer className="qa-mkt-footer">
-        <Text variant="body-sm" color="muted">
-          {UI_COPY.footer.disclaimer}
-        </Text>
-      </footer>
+      <QuantLegalFooter
+        appName={UI_COPY.brand.name}
+        disclaimer={UI_COPY.footer.disclaimer}
+        className="qa-mkt-footer"
+      />
     </div>
   );
 }

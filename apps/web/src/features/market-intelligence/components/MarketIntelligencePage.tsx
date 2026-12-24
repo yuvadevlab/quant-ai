@@ -13,8 +13,7 @@ import {
   ValueTone,
 } from "@quant-ai/shared-types";
 import { QuantCard, QuantCardGrid, QuantInsightCard, QuantPageHeader } from "@quant-ai/ui";
-import { IndexChartCard } from "@/features/overview/components/IndexChartCard";
-import { OverviewBreadthCard } from "@/features/overview/components/OverviewBreadthCard";
+import { IndexChartCard, OverviewBreadthCard } from "@/features/overview";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
 

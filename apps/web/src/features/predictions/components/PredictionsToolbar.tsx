@@ -9,6 +9,7 @@ import { Search, X } from "lucide-react";
 import { PredictionStatus } from "@quant-ai/shared-types";
 import {
   Input,
+  QuantButton,
   QuantFilterChips,
   Select,
   SelectContent,
@@ -16,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@quant-ai/ui";
+import { UI_COPY } from "@/lib/ui-copy";
 
 import { PREDICTION_STATUS_LABEL } from "../format-status";
 
@@ -56,37 +58,42 @@ export function PredictionsToolbar({
   statusFilter,
   onStatusFilterChange,
 }: PredictionsToolbarProps) {
+  const copy = UI_COPY.predictions.toolbar;
   return (
     <div className="qa-ledger-toolbar">
       <div className="qa-toolbar-search-wrap">
         <Input
           type="search"
+          name="prediction-search"
+          autoComplete="off"
           startIcon={<Search className="qa-toolbar-search-icon" aria-hidden="true" />}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search contract or strategy…"
+          placeholder={copy.searchPlaceholder}
           className="qa-toolbar-search-input"
-          aria-label="Search predictions"
+          aria-label={copy.searchLabel}
         />
         {search ? (
-          <button
+          <QuantButton
             type="button"
             onClick={() => onSearchChange("")}
             className="qa-toolbar-search-clear"
-            aria-label="Clear search"
+            aria-label={copy.clearSearch}
+            variant="ghost"
+            size="icon"
           >
             <X className="qa-toolbar-clear-icon" aria-hidden="true" />
-          </button>
+          </QuantButton>
         ) : null}
       </div>
 
       <div className="qa-toolbar-actions">
         <Select value={indexFilter} onValueChange={onIndexFilterChange}>
-          <SelectTrigger className="qa-toolbar-index-select" aria-label="Filter by index">
-            <SelectValue placeholder="All indices" />
+          <SelectTrigger className="qa-toolbar-index-select" aria-label={copy.filterByIndex}>
+            <SelectValue placeholder={copy.allIndices} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={FILTER_ALL}>All indices</SelectItem>
+            <SelectItem value={FILTER_ALL}>{copy.allIndices}</SelectItem>
             {INDEX_OPTIONS.map((idx) => (
               <SelectItem key={idx} value={idx}>
                 {idx}

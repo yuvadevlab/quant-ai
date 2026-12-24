@@ -6,6 +6,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Radar, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   ApiRoute,
@@ -25,7 +26,7 @@ import {
   QuantTablePageContainer,
   Text,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { PREDICTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
@@ -174,9 +175,11 @@ export function PredictionsPage() {
                   onClick={handleRefresh}
                   disabled={refreshing || rows.length === 0}
                 >
+                  <RefreshCw size={15} aria-hidden="true" />
                   {refreshing ? copy.refreshingButton : copy.refreshButton}
                 </QuantButton>
                 <QuantButton onClick={handleScan} disabled={scanning}>
+                  <Radar size={15} aria-hidden="true" />
                   {scanning ? copy.scanningButton : copy.scanButton}
                 </QuantButton>
                 <PageGuideButton guide={PREDICTIONS_GUIDE} />

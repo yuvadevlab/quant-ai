@@ -81,7 +81,7 @@ export function PredictionStatusBadges({
         >
           {moveFromEntryPct !== null
             ? `${moveFromEntryPct >= 0 ? "+" : ""}${moveFromEntryPct.toFixed(2)}%`
-            : "—"}
+            : UI_COPY.dataStatus.unavailable}
         </span>
       </QuantBadge>
     </div>

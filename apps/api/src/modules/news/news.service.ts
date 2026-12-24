@@ -4,6 +4,7 @@
  */
 
 import { Injectable } from "@nestjs/common";
+import type { NewsFeedResponse } from "@quant-ai/shared-types";
 import { NewsRepository } from "./news.repository";
 import { isSafeExternalHttpsUrl } from "./ssrf-guard.util";
 
@@ -11,7 +12,7 @@ import { isSafeExternalHttpsUrl } from "./ssrf-guard.util";
 export class NewsService {
   constructor(private readonly repository: NewsRepository) {}
 
-  listNews() {
+  listNews(): Promise<NewsFeedResponse> {
     return this.repository.findLatest();
   }
 

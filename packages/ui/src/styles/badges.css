@@ -70,6 +70,24 @@
     color: var(--muted-foreground);
   }
 
+  .qa-notice-info {
+    border-color: color-mix(in oklch, var(--info, var(--primary)) 36%, var(--border));
+    background: color-mix(in oklch, var(--info, var(--primary)) 8%, var(--card));
+    color: var(--foreground);
+  }
+
+  .qa-notice-warning {
+    border-color: color-mix(in oklch, var(--warning) 42%, var(--border));
+    background: color-mix(in oklch, var(--warning) 10%, var(--card));
+    color: var(--foreground);
+  }
+
+  .qa-notice-error {
+    border-color: color-mix(in oklch, var(--destructive) 38%, var(--border));
+    background: color-mix(in oklch, var(--destructive) 8%, var(--card));
+    color: var(--foreground);
+  }
+
   .qa-hint {
     font-size: 0.72rem;
     color: var(--muted-foreground);

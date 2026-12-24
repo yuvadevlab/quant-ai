@@ -8,6 +8,7 @@
 import type { ReactNode } from "react";
 import { PanelLeft } from "lucide-react";
 import { Button } from "@yuva-devlab/ui";
+import { QuantLegalFooter } from "./QuantLegalFooter";
 
 export interface QuantNavItem {
   readonly href: string;
@@ -136,7 +137,7 @@ export function QuantShell({
           {children}
         </main>
 
-        {!fillViewport ? <footer className="qa-footer">{footerText}</footer> : null}
+        <QuantLegalFooter appName={brandName} disclaimer={footerText} />
       </div>
 
       {mobileItems.length > 0 && renderMobileNavLink ? (

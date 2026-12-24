@@ -11,7 +11,7 @@ import { UI_COPY } from "@/lib/ui-copy";
 import type { LevelProgressResult } from "../position-insights";
 
 function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 

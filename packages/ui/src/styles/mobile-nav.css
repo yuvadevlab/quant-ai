@@ -25,6 +25,8 @@
   @media (max-width: 850px) {
     .qa-shell,
     .qa-shell-collapsed {
+      position: relative;
+      inset: auto;
       grid-template-columns: 1fr;
       height: auto;
       min-height: 100vh;
@@ -82,6 +84,16 @@
     .qa-content-fill {
       padding: 0.75rem 0.75rem calc(4.75rem + env(safe-area-inset-bottom));
       overflow: hidden;
+    }
+
+    .qa-main-fill:has(.qa-assistant-chat-frame) .qa-content-fill {
+      padding-bottom: 0.75rem;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .qa-main-fill:has(.qa-assistant-chat-frame) .qa-assistant-chat-frame {
+      min-height: 20rem;
     }
 
     .qa-footer {

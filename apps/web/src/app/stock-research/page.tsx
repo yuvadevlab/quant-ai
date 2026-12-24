@@ -3,7 +3,7 @@
  * @description Stock research route entry.
  */
 
-import { StockResearchPage } from "@/features/stock-research/components/StockResearchPage";
+import { StockResearchPage } from "@/features/stock-research";
 
 export default function StockResearchRoutePage() {
   return <StockResearchPage />;

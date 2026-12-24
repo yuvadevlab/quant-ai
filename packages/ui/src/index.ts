@@ -11,6 +11,7 @@ export * from "./components/QuantDataTable";
 export * from "./components/QuantFilterChips";
 export * from "./components/QuantForm";
 export * from "./components/QuantInfoDialog";
+export * from "./components/QuantLegalFooter";
 export * from "./components/QuantInsightCard";
 export * from "./components/QuantLogo";
 export * from "./components/QuantMeterBar";
@@ -36,6 +37,7 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
   CodeBlock,
   DataTable,
   Dialog,
@@ -50,6 +52,7 @@ export {
   Heading,
   Input,
   Label,
+  LegalFooter,
   Progress,
   Select,
   SelectContent,
@@ -75,8 +78,15 @@ export {
   TooltipTrigger,
 } from "@yuva-devlab/ui";
 
-export { AgentChat, AgentChatLayout, AgentMessageRole } from "@yuva-devlab/agent-ui";
+export {
+  AgentChat,
+  AgentChatLayout,
+  AgentChatSlot,
+  AgentMessageRole,
+  AgentStreamViewMode,
+} from "@yuva-devlab/agent-ui";
 export type {
+  AgentChatFeaturesConfig,
   AgentChatMessageItem,
   AgentChatThread,
   AgentChatTransportConfig,

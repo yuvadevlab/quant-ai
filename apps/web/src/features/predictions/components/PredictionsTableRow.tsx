@@ -7,6 +7,7 @@
 
 import { QuantBadgeVariant } from "@quant-ai/shared-types";
 import { QuantBadge, TableCell, TableRow } from "@quant-ai/ui";
+import { UI_COPY } from "@/lib/ui-copy";
 import { formatHybridContract, formatOptionAction } from "../format-action";
 import { formatPredictionStatus, getPredictionStatusVariant } from "../format-status";
 import {
@@ -35,7 +36,7 @@ export interface PredictionItem {
 }
 
 function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
@@ -49,7 +50,7 @@ export function PredictionsTableRow({
   const moveText =
     row.moveFromEntryPct !== null
       ? `${row.moveFromEntryPct >= 0 ? "+" : ""}${row.moveFromEntryPct.toFixed(2)}%`
-      : "—";
+      : UI_COPY.dataStatus.unavailable;
   const moveClass =
     row.moveFromEntryPct === null || row.moveFromEntryPct === 0
       ? "qa-value-neutral"

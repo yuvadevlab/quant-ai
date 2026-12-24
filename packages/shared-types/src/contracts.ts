@@ -8,6 +8,8 @@ import type {
   DataFreshness,
   MarketSession,
   PredictionStatus,
+  ReliabilityTier,
+  StrategyValidationStatus,
   TradeDirection,
 } from "./enums";
 
@@ -113,7 +115,38 @@ export interface WatchlistItemDto {
   readonly company: string;
   readonly price: number | null;
   readonly changePct: number | null;
-  readonly signal: string;
-  readonly coverageStatus: string;
+  readonly signal: string | null;
+  readonly coverageStatus: string | null;
   readonly freshness: DataFreshness;
+}
+
+/** News item returned by /api/v1/news. */
+export interface NewsFeedItemDto {
+  readonly id: string;
+  readonly sourceId: string;
+  readonly source: string;
+  readonly reliability: ReliabilityTier;
+  readonly title: string;
+  readonly url: string;
+  readonly summary: string | null;
+  readonly publishedAt: string | null;
+  readonly ingestedAt: string;
+  readonly symbols: readonly string[];
+  readonly sectors: readonly string[];
+}
+
+/** News response with feed freshness and the time the snapshot was assembled. */
+export interface NewsFeedResponse {
+  readonly freshness: DataFreshness;
+  readonly checkedAt: string;
+  readonly items: readonly NewsFeedItemDto[];
+}
+
+/** Strategy metadata returned by /api/v1/strategies. */
+export interface StrategyCatalogItemDto {
+  readonly slug: string;
+  readonly name: string;
+  readonly horizon: CallHorizon;
+  readonly description: string;
+  readonly validationStatus: StrategyValidationStatus;
 }

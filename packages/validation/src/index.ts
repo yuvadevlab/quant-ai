@@ -119,6 +119,20 @@ export const updatePredictionLtpSchema = z.object({
   setAsEntry: z.boolean().default(false),
 });
 
+/** Schema for adding a symbol to the authenticated user's research watchlist. */
+export const createWatchlistItemSchema = z.object({
+  symbol: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .min(1)
+    .max(32)
+    .regex(/^[A-Z0-9&._-]+$/),
+  company: z.string().trim().min(1).max(120),
+});
+
+export type CreateWatchlistItemInput = z.infer<typeof createWatchlistItemSchema>;
+
 export type CreateConfigVersionInput = z.infer<typeof createConfigVersionSchema>;
 export type RollbackConfigInput = z.infer<typeof rollbackConfigSchema>;
 export type PublishPredictionInput = z.infer<typeof publishPredictionSchema>;

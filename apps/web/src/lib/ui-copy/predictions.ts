@@ -13,7 +13,8 @@ export const PREDICTIONS_UI_COPY = {
     scanningButton: "Scanning...",
     refreshButton: "Refresh Prices",
     refreshingButton: "Refreshing...",
-    errorLoad: "Unable to load predictions.",
+    errorLoad:
+      "The Predictions API could not load your data. Check the QuantAI API connection and retry.",
     errorScan: "Unable to run market scan.",
     scanSummaryPrefix: "Scan complete:",
     scanningStatus: "Scanning NIFTY, BANKNIFTY, and SENSEX index options...",
@@ -66,7 +67,7 @@ export const PREDICTIONS_UI_COPY = {
       description:
         "Enter the exact option premium shown on your market terminal to replace the Black-76 estimate or track live movement.",
       inputLabel: "Exact Option LTP (₹)",
-      inputPlaceholder: "e.g. 85.45",
+      inputPlaceholder: "e.g. 85.45…",
       setAsEntryLabel: "Use as suggested entry and recalculate SL (-25%) and targets (+50% / +80%)",
       submitLabel: "Save Exact LTP",
       savingLabel: "Saving...",
@@ -84,6 +85,13 @@ export const PREDICTIONS_UI_COPY = {
       "Target",
       "Status",
     ],
+    toolbar: {
+      searchPlaceholder: "Search contract or strategy…",
+      searchLabel: "Search predictions",
+      clearSearch: "Clear search",
+      filterByIndex: "Filter by index",
+      allIndices: "All indices",
+    },
     emptyTitle: "No Published Predictions Yet",
     emptyDescription:
       "Every qualified call will appear permanently here with its suggested entry, live movement, stop-loss, targets, and immutable outcome log.",
@@ -110,5 +118,31 @@ export const PREDICTIONS_UI_COPY = {
     emptyTitle: "Waiting for Closed Predictions",
     emptyDescription:
       "Real win ratio, accuracy, and drawdown statistics appear automatically once live calls trigger and close. Zero artificial numbers are shown.",
+  },
+  tradingCalls: {
+    eyebrow: "Curated opportunities",
+    title: "Trading calls",
+    subtitle:
+      "A transparent view of published setups with entry triggers, stop levels, and invalidation conditions.",
+    filters: {
+      all: "All",
+      intraday: "Intraday",
+      swing: "Swing",
+      ariaLabel: "Filter calls by horizon",
+    },
+    headers: ["Instrument", "Strategy", "Entry", "Stop-loss", "Target", "Status"],
+    loadingTitle: "Loading trading calls…",
+    loadingDescription: "Checking the QuantAI API for published calls.",
+    error: "Trading calls could not be loaded. Check the QuantAI API connection and retry.",
+    retry: "Retry",
+    emptyTitle: "No trading calls published",
+    emptyDescription:
+      "Published opportunities appear here automatically from the scanner. Open Prediction Tracker to run a scan.",
+    howToReadLabel: "How to read a call",
+    howToReadDescription:
+      "Every setup states an entry trigger, stop-loss, and target. Open a row to review its lifecycle.",
+    riskLabel: "Risk reminder",
+    riskDescription:
+      "Not investment advice. Signal-quality scores describe deterministic ruleset alignment, not probability of profit.",
   },
 } as const;

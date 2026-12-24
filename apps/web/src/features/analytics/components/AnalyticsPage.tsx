@@ -5,101 +5,44 @@
  * @description Live analytics & accuracy view backed by GET /api/v1/performance/summary.
  */
 
-import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ApiRoute,
-  AppRoute,
-  DEFAULT_SERVICE_URLS,
-  DataFreshness,
-  PredictionStatus,
-  QuantBadgeVariant,
-  RealtimeEventType,
-  ValueTone,
-  type PerformanceSummaryResponse,
-} from "@quant-ai/shared-types";
+import { AppRoute, DataFreshness, QuantBadgeVariant, ValueTone } from "@quant-ai/shared-types";
 import {
   QuantBadge,
+  QuantButton,
   QuantCard,
   QuantCardGrid,
   QuantEmptyState,
+  QuantNotice,
   QuantPageHeader,
   QuantTable,
   TableCell,
   TableRow,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
-import { formatHybridContract } from "@/features/predictions/format-action";
+import { PageGuideButton } from "@/features/shared";
 import {
+  formatHybridContract,
   formatPredictionStatus,
   getPredictionStatusVariant,
-} from "@/features/predictions/format-status";
+} from "@/features/predictions";
 import { ANALYTICS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
-import { useRealtimeEvent } from "@/lib/use-realtime-events";
-
-interface OpenPredictionRow {
-  readonly id: string;
-  readonly symbol: string;
-  readonly name: string;
-  readonly status: string;
-  readonly suggestedEntry: number;
-  readonly currentPrice: number | null;
-  readonly moveFromEntryPct: number | null;
-}
+import { useAnalyticsData } from "./use-analytics-data";
 
 function formatPrice(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
 export function AnalyticsPage() {
   const copy = UI_COPY.analytics;
   const router = useRouter();
-  const [summary, setSummary] = useState<PerformanceSummaryResponse | null>(null);
-  const [openRows, setOpenRows] = useState<readonly OpenPredictionRow[]>([]);
-
-  const loadSummary = useCallback(() => {
-    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(
-      /\/+$/,
-      "",
-    );
-
-    fetch(`${apiBase}${ApiRoute.PERFORMANCE_SUMMARY}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: PerformanceSummaryResponse | null) => {
-        if (data) setSummary(data);
-      })
-      .catch(() => {
-        // Keep honest empty placeholders if API is unreachable
-      });
-
-    fetch(`${apiBase}${ApiRoute.PREDICTIONS}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: OpenPredictionRow[] | null) => {
-        if (Array.isArray(data)) {
-          setOpenRows(
-            data.filter(
-              (r) =>
-                r.status === PredictionStatus.PUBLISHED || r.status === PredictionStatus.TRIGGERED,
-            ),
-          );
-        }
-      })
-      .catch(() => {
-        // Ignore transient fetch errors
-      });
-  }, []);
-
-  useEffect(() => {
-    loadSummary();
-  }, [loadSummary]);
-
-  useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadSummary);
+  const { summary, openRows, loading, loadError, reload } = useAnalyticsData();
 
   const opp = summary?.opportunityMetrics;
   const trade = summary?.tradeMetrics;
   const hasClosed = (trade?.closedTrades ?? 0) > 0;
+  const unavailableValue = loading ? UI_COPY.liveStatus.loadingValue : copy.emptyValue;
 
   return (
     <>
@@ -109,23 +52,36 @@ export function AnalyticsPage() {
         action={<PageGuideButton guide={ANALYTICS_GUIDE} />}
       />
 
+      {loadError ? (
+        <QuantNotice
+          message={UI_COPY.liveStatus.requestFailed}
+          role="alert"
+          severity="error"
+          trailing={
+            <QuantButton variant="outline" onClick={() => void reload()}>
+              {UI_COPY.liveStatus.retryConnection}
+            </QuantButton>
+          }
+        />
+      ) : null}
+
       <section>
         <h2 className="qa-section-title">{copy.opportunityHeading}</h2>
         <QuantCardGrid>
           <QuantCard
             label={copy.cards.totalPublished}
-            value={opp ? String(opp.totalPublished) : copy.emptyValue}
+            value={opp ? String(opp.totalPublished) : unavailableValue}
           />
           <QuantCard
             label={copy.cards.triggered}
-            value={opp ? String(opp.triggered) : copy.emptyValue}
+            value={opp ? String(opp.triggered) : unavailableValue}
           />
           <QuantCard
             label={copy.cards.missedEntryRate}
             value={
               opp?.missedEntryRate !== null && opp?.missedEntryRate !== undefined
                 ? `${(opp.missedEntryRate * 100).toFixed(1)}%`
-                : copy.emptyValue
+                : unavailableValue
             }
           />
         </QuantCardGrid>
@@ -139,19 +95,19 @@ export function AnalyticsPage() {
             value={
               trade?.winRate !== null && trade?.winRate !== undefined
                 ? `${(trade.winRate * 100).toFixed(1)}%`
-                : copy.emptyValue
+                : unavailableValue
             }
           />
           <QuantCard
             label={copy.cards.closedTrades}
-            value={trade ? String(trade.closedTrades) : copy.emptyValue}
+            value={trade ? String(trade.closedTrades) : unavailableValue}
           />
           <QuantCard
             label={copy.cards.avgR}
             value={
               trade?.avgR !== null && trade?.avgR !== undefined
                 ? `${trade.avgR >= 0 ? "+" : ""}${trade.avgR.toFixed(2)}R`
-                : copy.emptyValue
+                : unavailableValue
             }
             valueTone={
               trade?.avgR === null || trade?.avgR === undefined
@@ -168,7 +124,7 @@ export function AnalyticsPage() {
             value={
               trade?.profitFactor !== null && trade?.profitFactor !== undefined
                 ? trade.profitFactor.toFixed(2)
-                : copy.emptyValue
+                : unavailableValue
             }
           />
           <QuantCard
@@ -198,7 +154,7 @@ export function AnalyticsPage() {
               const moveText =
                 row.moveFromEntryPct !== null
                   ? `${row.moveFromEntryPct >= 0 ? "+" : ""}${row.moveFromEntryPct.toFixed(2)}%`
-                  : copy.emptyValue;
+                  : unavailableValue;
               const moveClass =
                 row.moveFromEntryPct === null || row.moveFromEntryPct === 0
                   ? "qa-value-neutral"
@@ -234,7 +190,7 @@ export function AnalyticsPage() {
         </section>
       ) : null}
 
-      {!hasClosed ? (
+      {!loading && !loadError && !hasClosed ? (
         <QuantEmptyState
           title={copy.emptyTitle}
           description={copy.emptyDescription}

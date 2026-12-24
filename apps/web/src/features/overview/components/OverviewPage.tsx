@@ -5,89 +5,59 @@
  * @description Live Analysis dashboard combining benchmark indices, chart, active option calls, and performance snapshot.
  */
 
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import {
-  ApiRoute,
   AppRoute,
   CORE_INDICES,
-  DEFAULT_SERVICE_URLS,
   DataFreshness,
   QuantBadgeVariant,
-  RealtimeEventType,
   VIX_REGIME_THRESHOLDS,
   ValueTone,
-  type PerformanceSummaryResponse,
 } from "@quant-ai/shared-types";
 import {
   QuantBadge,
+  QuantButton,
   QuantCard,
   QuantCardGrid,
   QuantInsightCard,
   QuantNotice,
   QuantPageHeader,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { LIVE_ANALYSIS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
-import { useRealtimeEvent } from "@/lib/use-realtime-events";
 import { IndexChartCard } from "./IndexChartCard";
-import {
-  OverviewActiveCalls,
-  OverviewAttentionStrip,
-  type ActivePredictionCard,
-} from "./OverviewActiveCalls";
+import { OverviewActiveCalls, OverviewAttentionStrip } from "./OverviewActiveCalls";
 import { OverviewBreadthCard } from "./OverviewBreadthCard";
-
-function getApiBase(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_SERVICE_URLS.API).replace(/\/+$/, "");
-}
+import { useOverviewData } from "./use-overview-data";
 
 function formatNum(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
 export function OverviewPage() {
   const copy = UI_COPY.liveAnalysis;
   const live = useLiveStatus();
-  const [calls, setCalls] = useState<readonly ActivePredictionCard[]>([]);
-  const [summary, setSummary] = useState<PerformanceSummaryResponse | null>(null);
+  const { calls, summary, loading, callsLoadError, loadError, reload } = useOverviewData();
+  const unavailableValue = loading ? UI_COPY.liveStatus.loadingValue : copy.emptyValue;
 
-  const loadDashboardData = useCallback(async () => {
-    const apiBase = getApiBase();
-    const [predsRes, perfRes] = await Promise.allSettled([
-      fetch(`${apiBase}${ApiRoute.PREDICTIONS}`),
-      fetch(`${apiBase}${ApiRoute.PERFORMANCE_SUMMARY}`),
-    ]);
-    if (predsRes.status === "fulfilled" && predsRes.value.ok) {
-      const list = (await predsRes.value.json()) as ActivePredictionCard[];
-      setCalls(list.slice(0, 3));
-    }
-    if (perfRes.status === "fulfilled" && perfRes.value.ok) {
-      setSummary((await perfRes.value.json()) as PerformanceSummaryResponse);
-    }
-  }, []);
-
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      void loadDashboardData();
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [loadDashboardData]);
-
-  useRealtimeEvent(RealtimeEventType.PREDICTIONS_UPDATED, loadDashboardData);
-
-  const statusBadge = !live.apiReachable
-    ? UI_COPY.liveStatus.apiOffline
-    : live.freshness === DataFreshness.UNAVAILABLE
-      ? UI_COPY.liveStatus.providerNotConnected
-      : UI_COPY.freshness[live.freshness];
-
-  const showNotice =
-    live.loading || !live.apiReachable || live.freshness === DataFreshness.UNAVAILABLE;
+  const statusBadge = live.loading
+    ? UI_COPY.liveStatus.checking
+    : !live.apiReachable
+      ? UI_COPY.liveStatus.apiOffline
+      : live.freshness === DataFreshness.UNAVAILABLE
+        ? UI_COPY.liveStatus.providerNotConnected
+        : UI_COPY.freshness[live.freshness];
+  const statusVariant = live.loading
+    ? QuantBadgeVariant.DEFAULT
+    : !live.apiReachable
+      ? QuantBadgeVariant.DANGER
+      : live.freshness === DataFreshness.LIVE
+        ? QuantBadgeVariant.ACCENT
+        : QuantBadgeVariant.WARNING;
 
   const vixValue = live.indices.find((i) => i.symbol === "INDIAVIX")?.lastPrice;
   const vixRegime =
@@ -110,12 +80,18 @@ export function OverviewPage() {
         action={<PageGuideButton guide={LIVE_ANALYSIS_GUIDE} />}
       />
 
-      <OverviewAttentionStrip calls={calls} />
+      {!callsLoadError ? <OverviewAttentionStrip calls={calls} /> : null}
 
-      {showNotice ? (
+      {loadError ? (
         <QuantNotice
-          message={copy.providerNotice}
-          trailing={<QuantBadge variant={QuantBadgeVariant.ACCENT}>{statusBadge}</QuantBadge>}
+          message={UI_COPY.liveStatus.requestFailed}
+          role="alert"
+          severity="error"
+          trailing={
+            <QuantButton variant="outline" onClick={() => void reload()}>
+              {UI_COPY.liveStatus.retryConnection}
+            </QuantButton>
+          }
         />
       ) : null}
 
@@ -132,7 +108,7 @@ export function OverviewPage() {
             const value =
               liveIndex?.lastPrice !== null && liveIndex?.lastPrice !== undefined
                 ? formatNum(liveIndex.lastPrice)
-                : copy.emptyValue;
+                : unavailableValue;
             const meta =
               liveIndex?.changePct !== null && liveIndex?.changePct !== undefined
                 ? `${liveIndex.changePct >= 0 ? "+" : ""}${liveIndex.changePct.toFixed(2)}%`
@@ -178,7 +154,7 @@ export function OverviewPage() {
         />
       </div>
 
-      <OverviewActiveCalls calls={calls} />
+      {!callsLoadError ? <OverviewActiveCalls calls={calls} /> : null}
 
       <div className="qa-grid-2">
         <OverviewBreadthCard />
@@ -187,7 +163,7 @@ export function OverviewPage() {
           <QuantCard>
             <div className="qa-card-top">
               <span className="qa-card-label">Market quotes</span>
-              <QuantBadge variant={QuantBadgeVariant.ACCENT}>{statusBadge}</QuantBadge>
+              <QuantBadge variant={statusVariant}>{statusBadge}</QuantBadge>
             </div>
             <div className="qa-card-top">
               <span className="qa-card-label">Volatility regime</span>
@@ -196,7 +172,7 @@ export function OverviewPage() {
             <div className="qa-card-top">
               <span className="qa-card-label">Open calls tracked</span>
               <span className="qa-card-meta">
-                {summary ? String(summary.opportunityMetrics.totalPublished) : copy.emptyValue}
+                {summary ? String(summary.opportunityMetrics.totalPublished) : unavailableValue}
               </span>
             </div>
           </QuantCard>
@@ -213,18 +189,18 @@ export function OverviewPage() {
         <QuantCardGrid>
           <QuantCard
             label={UI_COPY.analytics.cards.totalPublished}
-            value={summary ? String(summary.opportunityMetrics.totalPublished) : copy.emptyValue}
+            value={summary ? String(summary.opportunityMetrics.totalPublished) : unavailableValue}
           />
           <QuantCard
             label={UI_COPY.analytics.cards.triggered}
-            value={summary ? String(summary.opportunityMetrics.triggered) : copy.emptyValue}
+            value={summary ? String(summary.opportunityMetrics.triggered) : unavailableValue}
           />
           <QuantCard
             label={UI_COPY.analytics.cards.winRate}
             value={
               summary?.tradeMetrics.winRate !== null && summary?.tradeMetrics.winRate !== undefined
                 ? `${(summary.tradeMetrics.winRate * 100).toFixed(1)}%`
-                : copy.emptyValue
+                : unavailableValue
             }
           />
           <QuantCard
@@ -232,7 +208,7 @@ export function OverviewPage() {
             value={
               summary?.tradeMetrics.avgR !== null && summary?.tradeMetrics.avgR !== undefined
                 ? `${summary.tradeMetrics.avgR >= 0 ? "+" : ""}${summary.tradeMetrics.avgR.toFixed(2)}R`
-                : copy.emptyValue
+                : unavailableValue
             }
             valueTone={
               summary?.tradeMetrics.avgR === null || summary?.tradeMetrics.avgR === undefined

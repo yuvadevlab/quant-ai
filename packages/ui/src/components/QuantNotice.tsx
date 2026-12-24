@@ -6,14 +6,18 @@
 import type { ReactNode } from "react";
 import { Alert } from "@yuva-devlab/ui";
 
+/** Props for an accessible inline service, data, or form status message. */
 export interface QuantNoticeProps {
   message: string;
   trailing?: ReactNode;
+  role?: "alert" | "status";
+  severity?: "info" | "warning" | "error";
 }
 
-export function QuantNotice({ message, trailing }: QuantNoticeProps) {
+/** Renders a DevLab alert with QuantAI severity colors. */
+export function QuantNotice({ message, trailing, role, severity = "info" }: QuantNoticeProps) {
   return (
-    <Alert className="qa-notice" role="status">
+    <Alert className={`qa-notice qa-notice-${severity}`} role={role ?? "status"}>
       <span>{message}</span>
       {trailing}
     </Alert>

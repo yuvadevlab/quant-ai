@@ -12,9 +12,10 @@ export interface PageGuideContent {
 }
 
 export const GUIDE_CHROME_COPY = {
-  buttonLabel: "Guide",
+  buttonLabel: "Page guide",
   closeLabel: "Close guide",
+  detailPrefix: "For deeper detail:",
   examplePrefix: "Example:",
   footer:
-    "Educational reference only. QuantAI is for personal market research and paper-tracking — not financial advice.",
+    "Educational reference only—not investment advice or an instruction to trade. Examples are illustrative; verify current data and contract details.",
 } as const;

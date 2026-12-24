@@ -9,7 +9,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Moon, Settings, Sun } from "lucide-react";
-import { AppRoute, DataFreshness, PublicRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
+import { AppRoute, PublicRoute } from "@quant-ai/shared-types";
 import {
   Avatar,
   AvatarFallback,
@@ -27,6 +27,8 @@ import {
   type MarketSessionSnapshot,
 } from "./market-session";
 import { buildMobileNavItems, buildNavGroups, buildNavItems } from "./shell-nav-config";
+import { SystemStatusNotices } from "./SystemStatusNotices";
+import { getLiveStatusDisplay } from "./live-status-display";
 
 const SIDEBAR_STORAGE_KEY = "quantai-sidebar-collapsed";
 const PUBLIC_ROUTE_SET = new Set<string>(Object.values(PublicRoute));
@@ -107,13 +109,7 @@ function AuthenticatedQuantShell({
   const profileSub = user?.email ?? UI_COPY.profile.sidebarSub;
   const isProfileActive = pathname === AppRoute.PROFILE;
 
-  const statusLabel = live.loading
-    ? UI_COPY.freshness[DataFreshness.UNAVAILABLE]
-    : !live.apiReachable
-      ? UI_COPY.liveStatus.apiOffline
-      : live.freshness === DataFreshness.UNAVAILABLE
-        ? UI_COPY.liveStatus.providerNotConnected
-        : UI_COPY.freshness[live.freshness];
+  const statusDisplay = getLiveStatusDisplay(live);
 
   return (
     <QuantShell
@@ -229,13 +225,18 @@ function AuthenticatedQuantShell({
                 );
               })()
             : null}
-          <QuantBadge variant={QuantBadgeVariant.ACCENT}>
-            {UI_COPY.liveAnalysis.freshnessLabel}: {statusLabel}
+          <QuantBadge variant={statusDisplay.variant}>
+            {UI_COPY.liveAnalysis.freshnessLabel}: {statusDisplay.label}
           </QuantBadge>
         </div>
       }
       footerText={UI_COPY.footer.disclaimer}
     >
+      <SystemStatusNotices
+        loading={live.loading}
+        apiReachable={live.apiReachable}
+        freshness={live.freshness}
+      />
       {children}
     </QuantShell>
   );

@@ -64,7 +64,7 @@ export const MODULES_UI_COPY = {
         unavailableMetric: "—",
         expiryLabel: "Expiry",
         disclaimer:
-          "Theoretical Black-76 values are explicitly marked ESTIMATED. Bid/Ask, Volume, OI, and OI Change stay blank (—) until an exchange-licensed option-chain feed is connected.",
+          "Theoretical Black-76 values are explicitly marked ESTIMATED. Bid/Ask, Volume, OI, and OI Change remain blank (—) until an exchange-licensed option-chain feed is connected.",
         unavailableSpot: "Waiting for delayed benchmark index quotes to compute the chain.",
         headers: [
           "CE Gamma",
@@ -154,13 +154,16 @@ export const MODULES_UI_COPY = {
       title: "AI Research Assistant",
       subtitle:
         "Evidence synthesis and market explanations routed through DevLab AI Studio Gateway.",
-      gatewayReadyBadge: "Gateway Connected",
+      gatewayReadyBadge: "Gateway Configured",
       gatewayUnconfiguredBadge: "Setup Needed",
-      gatewayOfflineBadge: "API Offline",
+      gatewayStatusUnavailableBadge: "Status Unavailable",
+      gatewayStatusUnavailableNotice:
+        "QuantAI could not check the AI service configuration. Check the QuantAI API and try again.",
       gatewayUnconfiguredNotice:
-        "The AI assistant is not connected yet. You can explore example prompts below in the meantime.",
-      gatewayOfflineNotice:
-        "QuantAI API is not reachable right now. Start the API to stream responses from DevLab AI Studio Gateway.",
+        "The AI service is not configured on the QuantAI API. Ask your administrator to configure the DevLab AI Studio Gateway.",
+      streamErrorFallback:
+        "The AI service could not complete this request. Check the DevLab AI Studio Gateway connection and retry; contact your administrator if the issue continues.",
+      retryLabel: "Retry AI request",
       starterPrompts: [
         "Summarize today's NIFTY 50 trend and key support/resistance levels.",
         "Explain Delta, Gamma, Theta, and Vega for an ATM NIFTY weekly call.",

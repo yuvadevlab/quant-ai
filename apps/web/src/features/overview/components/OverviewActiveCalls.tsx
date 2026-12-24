@@ -9,15 +9,14 @@ import Link from "next/link";
 import { AppRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
 import { QuantBadge, QuantCard, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
-import { formatHybridContract, formatOptionAction } from "@/features/predictions/format-action";
-import {
-  formatPredictionStatus,
-  getPredictionStatusVariant,
-} from "@/features/predictions/format-status";
 import {
   evaluatePositionReminder,
+  formatHybridContract,
+  formatOptionAction,
+  formatPredictionStatus,
+  getPredictionStatusVariant,
   ReminderSeverity,
-} from "@/features/predictions/position-insights";
+} from "@/features/predictions";
 
 export interface ActivePredictionCard {
   readonly id: string;
@@ -35,7 +34,7 @@ export interface ActivePredictionCard {
 }
 
 function formatNum(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return UI_COPY.dataStatus.unavailable;
   return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 

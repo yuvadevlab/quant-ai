@@ -7,13 +7,13 @@ import { PublicRoute } from "@quant-ai/shared-types";
 
 export const SEO_SITE_CONFIG = {
   NAME: "QuantAI",
-  TAGLINE: "Indian Market Intelligence & Options Research",
+  TAGLINE: "Transparent Indian Market Research",
   BASE_URL: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://quant.yuvadevlab.com").replace(
     /\/+$/,
     "",
   ),
   DESCRIPTION:
-    "Calm, transparent Indian market research workstation for NIFTY 50, BANKNIFTY, and SENSEX with interactive charts, immutable predictions ledger, Black-76 Options Lab, and Strategy Lab backtesting.",
+    "A personal Indian market research workstation for delayed benchmark context, modeled Black-76 options, public news, and prediction tracking—with freshness and assumptions clearly shown. For general information and education, not investment advice.",
   KEYWORDS: [
     "NIFTY 50 analysis",
     "BANKNIFTY options research",

@@ -22,6 +22,7 @@ export interface QuantGuideItem {
   readonly term: string;
   readonly tag?: string;
   readonly explanation: string;
+  readonly detail?: string;
   readonly example?: string;
 }
 
@@ -51,6 +52,7 @@ export interface QuantInfoDialogProps {
   onClose: () => void;
   title: string;
   description: string;
+  detailPrefix: string;
   examplePrefix: string;
   closeLabel: string;
   footer: string;
@@ -62,6 +64,7 @@ export function QuantInfoDialog({
   onClose,
   title,
   description,
+  detailPrefix,
   examplePrefix,
   footer,
   items,
@@ -89,6 +92,11 @@ export function QuantInfoDialog({
                 {item.tag ? <span className="qa-guide-tag">{item.tag}</span> : null}
               </div>
               <Text className="qa-guide-text">{item.explanation}</Text>
+              {item.detail ? (
+                <Text className="qa-guide-detail">
+                  <strong>{detailPrefix}</strong> {item.detail}
+                </Text>
+              ) : null}
               {item.example ? (
                 <Text className="qa-guide-example">
                   <strong>{examplePrefix}</strong> {item.example}

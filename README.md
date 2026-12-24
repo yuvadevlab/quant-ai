@@ -21,6 +21,8 @@ QuantAI is a personal quantitative research workstation for Indian index derivat
 
 ## Documentation & Governance
 
+- [Dual-lens feature and application-flow catalog](docs/features/README.md)
+- [System architecture](docs/architecture.md)
 - [`docs/architecture/TRADINGVIEW_INTEGRATION.md`](docs/architecture/TRADINGVIEW_INTEGRATION.md)
 - [`docs/architecture/MARKET_DATA_ARCHITECTURE.md`](docs/architecture/MARKET_DATA_ARCHITECTURE.md)
 - [`docs/architecture/MARKET_DATA_RESEARCH.md`](docs/architecture/MARKET_DATA_RESEARCH.md)

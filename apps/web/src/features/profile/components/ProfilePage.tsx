@@ -26,7 +26,7 @@ import {
   QuantPageHeader,
   Text,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { PROFILE_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { ThemeMode, useAuth, useTheme } from "@/providers";
