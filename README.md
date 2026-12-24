@@ -1,6 +1,8 @@
 # QuantAI — Indian Index Options & Quantitative Research Workstation
 
-Quantitative research, theoretical option pricing (Black-76), and prediction tracking workstation for Indian index derivatives (`NIFTY`, `BANKNIFTY`, `FINNIFTY`, `SENSEX`).
+## About
+
+QuantAI is a personal quantitative research workstation for Indian index derivatives (`NIFTY`, `BANKNIFTY`, `FINNIFTY`, `SENSEX`). It provides theoretical Black-76 option pricing, Greeks, market-data research, and prediction tracking. It does not connect to broker accounts or execute trades.
 
 ---
 
@@ -17,12 +19,14 @@ Quantitative research, theoretical option pricing (Black-76), and prediction tra
 
 ---
 
-## Documentation
+## Documentation & Governance
 
 - [`docs/architecture/TRADINGVIEW_INTEGRATION.md`](docs/architecture/TRADINGVIEW_INTEGRATION.md)
 - [`docs/architecture/MARKET_DATA_ARCHITECTURE.md`](docs/architecture/MARKET_DATA_ARCHITECTURE.md)
 - [`docs/architecture/MARKET_DATA_RESEARCH.md`](docs/architecture/MARKET_DATA_RESEARCH.md)
 - [`docs/architecture/MARKET_DATA_FRESHNESS.md`](docs/architecture/MARKET_DATA_FRESHNESS.md)
+- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
+- [Repository engineering rules](AGENTS.md)
 
 ---
 
