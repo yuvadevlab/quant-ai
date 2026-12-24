@@ -3,7 +3,7 @@
  * @description Trading calls route entry.
  */
 
-import { TradingCallsPage } from "@/features/trading-calls/components/TradingCallsPage";
+import { TradingCallsPage } from "@/features/trading-calls";
 
 export default function TradingCallsRoutePage() {
   return <TradingCallsPage />;

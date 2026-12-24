@@ -4,7 +4,7 @@
  */
 
 import type { Metadata } from "next";
-import { ArchitecturePage } from "@/features/marketing/components/ArchitecturePage";
+import { ArchitecturePage } from "@/features/marketing";
 import { SEO_SITE_CONFIG } from "@/lib/seo.constants";
 
 export const metadata: Metadata = {

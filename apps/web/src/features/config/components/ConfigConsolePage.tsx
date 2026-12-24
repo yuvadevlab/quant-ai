@@ -9,7 +9,7 @@ import {
   QuantBadgeVariant,
 } from "@quant-ai/shared-types";
 import { QuantBadge, QuantCard, QuantCodeBlock, QuantPageHeader } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { CONFIG_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { SourcesPanel } from "./SourcesPanel";

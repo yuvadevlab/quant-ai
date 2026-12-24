@@ -17,8 +17,8 @@ import {
   QuantPageHeader,
   Text,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
-import { IndexChartCard } from "@/features/overview/components/IndexChartCard";
+import { PageGuideButton } from "@/features/shared";
+import { IndexChartCard } from "@/features/overview";
 import { PREDICTION_DETAIL_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatHybridContract } from "../format-action";

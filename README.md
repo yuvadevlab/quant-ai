@@ -19,6 +19,8 @@ Quantitative research, theoretical option pricing (Black-76), and prediction tra
 
 ## Documentation
 
+- [Dual-lens feature and application-flow catalog](docs/features/README.md)
+- [System architecture](docs/architecture.md)
 - [`docs/architecture/TRADINGVIEW_INTEGRATION.md`](docs/architecture/TRADINGVIEW_INTEGRATION.md)
 - [`docs/architecture/MARKET_DATA_ARCHITECTURE.md`](docs/architecture/MARKET_DATA_ARCHITECTURE.md)
 - [`docs/architecture/MARKET_DATA_RESEARCH.md`](docs/architecture/MARKET_DATA_RESEARCH.md)

@@ -27,11 +27,11 @@ import {
   TableCell,
   TableRow,
 } from "@quant-ai/ui";
-import { formatHybridContract } from "@/features/predictions/format-action";
 import {
+  formatHybridContract,
   formatPredictionStatus,
   getPredictionStatusVariant,
-} from "@/features/predictions/format-status";
+} from "@/features/predictions";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
 import { UI_COPY } from "@/lib/ui-copy";
 

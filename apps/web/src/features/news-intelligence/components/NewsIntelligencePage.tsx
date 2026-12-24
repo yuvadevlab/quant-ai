@@ -29,7 +29,7 @@ import {
 import { useRealtimeEvent } from "@/lib/use-realtime-events";
 import { UI_COPY } from "@/lib/ui-copy";
 import { NEWS_GUIDE } from "@/lib/page-guides";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 
 const COPY = UI_COPY.news;
 

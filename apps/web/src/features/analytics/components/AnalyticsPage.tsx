@@ -19,12 +19,12 @@ import {
   TableCell,
   TableRow,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
-import { formatHybridContract } from "@/features/predictions/format-action";
+import { PageGuideButton } from "@/features/shared";
 import {
+  formatHybridContract,
   formatPredictionStatus,
   getPredictionStatusVariant,
-} from "@/features/predictions/format-status";
+} from "@/features/predictions";
 import { ANALYTICS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useAnalyticsData } from "./use-analytics-data";

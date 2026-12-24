@@ -26,7 +26,7 @@ import {
   QuantTablePageContainer,
   Text,
 } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { PREDICTIONS_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useRealtimeEvent } from "@/lib/use-realtime-events";

@@ -4,7 +4,7 @@
  */
 
 import { QuantPageHeader } from "@quant-ai/ui";
-import { PageGuideButton } from "@/features/shared/PageGuideButton";
+import { PageGuideButton } from "@/features/shared";
 import { STRATEGY_LAB_GUIDE } from "@/lib/page-guides";
 import { UI_COPY } from "@/lib/ui-copy";
 import { StrategyCatalog } from "./StrategyCatalog";

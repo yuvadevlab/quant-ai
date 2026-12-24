@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { APP_BRAND_ID, formatThemeAttr } from "@quant-ai/shared-types";
 import "@quant-ai/ui/styles.css";
-import { QuantAppShell } from "@/features/shell/QuantAppShell";
+import { QuantAppShell } from "@/features/shell";
 import { UI_COPY } from "@/lib/ui-copy";
 import { AuthProvider, ThemeMode, ThemeProvider } from "@/providers";
 
