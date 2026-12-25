@@ -3,6 +3,8 @@
  * @description Default local service URLs and outbound HTTP timeout settings.
  */
 
+import rootPkg from "../../../package.json";
+
 /** Default local service base URLs used when environment overrides are unset. */
 export const DEFAULT_SERVICE_URLS = {
   WEB: "http://localhost:3003",
@@ -31,7 +33,7 @@ export const AI_STUDIO_CONFIG = {
   APP_KEY_ENV: "AI_STUDIO_APP_KEY",
   GATEWAY_URL_ENV: "AI_STUDIO_GATEWAY_URL",
   PROFILE_SLUG_ENV: "AI_STUDIO_PROFILE_SLUG",
-  DEFAULT_APP_SLUG: "quant-ai",
+  DEFAULT_APP_SLUG: rootPkg.name,
   DEFAULT_PROFILE_SLUG: "quant-research-assistant",
 } as const;
 

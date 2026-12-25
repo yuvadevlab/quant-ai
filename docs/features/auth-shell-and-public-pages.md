@@ -7,7 +7,7 @@ Covers Portal identity integration, the shared workstation shell, profile prefer
 ### Portal sign-in and workspace entry
 
 - **Entry:** The public homepage links to the workspace at `/dashboard`. The workspace shell can render before a token is present.
-- **Portal handoff:** `AuthProvider.signInWithPortal()` redirects to Portal `/login` with `app=quantai` and a return URL. Logout clears the known local token/user entries and requests a fresh Portal login with `prompt=login`.
+- **Portal handoff:** `AuthProvider.signInWithPortal()` redirects to Portal `/login` with `app=quant-ai` and a return URL. Logout clears the known local token/user entries and requests a fresh Portal login with `prompt=login`.
 - **Session display:** The sidebar uses the current token-derived name/email when available and otherwise shows the account fallback. Theme and sidebar-collapse preferences are local browser preferences.
 - **Important current behavior:** No `/login` route is defined, and the workspace shell does not itself invoke `signInWithPortal()` or gate every route. This is the current integration surface, not a promise of a forced-login flow.
 
@@ -35,7 +35,7 @@ These routes use the public `MarketingShell`, shared theme control, and the `Qua
 ## Technical perspective
 
 - **Web files:** `apps/web/src/app/layout.tsx`, `features/shell/QuantAppShell.tsx`, `providers/auth/AuthProvider.tsx`, `features/profile/components/ProfilePage.tsx`, `features/marketing/components/*`.
-- **Shared identity:** `@yuva-devlab/auth-client`, Portal web/API URLs, app id `quantai`, and token keys in `apps/web/src/lib/app-constants.ts`.
+- **Shared identity:** `@yuva-devlab/auth-client`, Portal web/API URLs, app id `quant-ai`, and token keys in `apps/web/src/lib/app-constants.ts`.
 - **Identity endpoints:** `GET /api/v1/auth/sso-url` describes the Portal endpoints; `GET /api/v1/auth/me` extracts a bearer identity response. These endpoints are exposed by the API; the current web pages do not directly call them.
 - **Preferences:** `GET/PATCH /api/v1/profile/preferences`. Profile API requests use the bearer token and resolve a local user before reading/writing preferences.
 - **Public metadata:** `apps/web/src/app/page.tsx` reads `SEO_SITE_CONFIG`; FAQ structured data is emitted by `LandingPage`.
@@ -58,7 +58,7 @@ sequenceDiagram
   User->>Web: Open workspace route
   Web-->>Browser: Workspace shell (token is not a route gate)
   opt User invokes Portal sign-in
-    Browser->>Portal: Redirect with app=quantai and return URL
+    Browser->>Portal: Redirect with app=quant-ai and return URL
     Portal-->>Browser: Return to configured URL with Portal session state
   end
   opt Profile save with bearer token

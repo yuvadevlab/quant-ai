@@ -5,10 +5,10 @@
 
 @layer dl-tokens {
   :root,
-  [data-brand="quantai"],
-  [data-theme="quantai"],
-  [data-theme="quantai-light"],
-  [data-theme="quantai-dark"] {
+  [data-brand="quant-ai"],
+  [data-theme="quant-ai"],
+  [data-theme="quant-ai-light"],
+  [data-theme="quant-ai-dark"] {
     /* ── Typography Scale ─────────────────────────────────────────────────── */
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;

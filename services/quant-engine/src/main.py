@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import os
 from typing import Optional
 
@@ -23,7 +25,8 @@ from scanner import (
 )
 from structure import OhlcBar, detect_fvgs, detect_structure_events
 
-APP_ID = os.getenv("DEVLAB_APP_ID", "quantai")
+ROOT_PACKAGE_JSON = Path(__file__).resolve().parents[3] / "package.json"
+APP_ID = json.loads(ROOT_PACKAGE_JSON.read_text())["name"]
 PORTAL_API_URL = os.getenv("DEVLAB_PORTAL_API_URL", "http://localhost:4000")
 
 set_devlab_auth(DevLabAuth(portal_url=PORTAL_API_URL, required_app_id=APP_ID))
@@ -110,7 +113,7 @@ def health(deep: bool = Query(default=False)) -> HealthResponse:
     checks = {"numpy": "ok" if deep else "skipped"}
     return HealthResponse(
         status="ok",
-        service="quant-ai-engine",
+        service=f"{APP_ID}-engine",
         port=int(os.getenv("QUANT_ENGINE_PORT", "8003")),
         checks=checks,
     )
@@ -140,7 +143,11 @@ def delayed_indices() -> dict[str, object]:
 @app.get("/market/latest-prices")
 def latest_prices(symbols: str | None = Query(default=None)) -> dict[str, object]:
     """Returns latest cached close prices for watchlist symbols."""
-    parsed = [s.strip().upper() for s in symbols.split(",") if s.strip()] if symbols else None
+    parsed = (
+        [s.strip().upper() for s in symbols.split(",") if s.strip()]
+        if symbols
+        else None
+    )
     prices = get_latest_prices(parsed)
     return {"freshness": "DELAYED" if prices else "UNAVAILABLE", "prices": prices}
 
@@ -185,7 +192,9 @@ def compute_scan(payload: ScanRequest) -> dict[str, object]:
 
 
 @app.post("/compute/estimate-option-prices")
-def compute_estimate_option_prices(payload: EstimateOptionPricesRequest) -> dict[str, object]:
+def compute_estimate_option_prices(
+    payload: EstimateOptionPricesRequest,
+) -> dict[str, object]:
     """Re-prices active option contracts using delayed index spot, INDIA VIX, and remaining DTE."""
     estimates = estimate_option_prices(
         [{"symbol": c.symbol, "expiry": c.expiry} for c in payload.contracts]
@@ -262,9 +271,7 @@ def compute_option_chain_summary(
 @app.post("/compute/backtest", dependencies=_auth_guard)
 def compute_backtest(payload: BacktestRequest) -> dict:
     bars = [
-        BacktestBar(
-            ts=b.ts, open=b.open, high=b.high, low=b.low, close=b.close
-        )
+        BacktestBar(ts=b.ts, open=b.open, high=b.high, low=b.low, close=b.close)
         for b in payload.bars
     ]
     signals = [TradeSignal(**s.model_dump()) for s in payload.signals]
