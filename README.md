@@ -38,7 +38,7 @@ QuantAI is a personal quantitative research workstation for Indian index derivat
 
 - Node.js `>=24.16.0`, `pnpm@12.5.1`, Python 3.12+
 - [Infisical CLI](https://infisical.com/docs/cli/overview) (`brew install infisical/get-cli/infisical && infisical login`) — repo is pre-linked via `.infisical.json`
-- PostgreSQL database (`quantai`)
+- PostgreSQL database (`quant-ai`)
 
 ```bash
 # 1. Install dependencies (auto-generates Prisma client via postinstall)

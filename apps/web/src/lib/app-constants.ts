@@ -3,7 +3,9 @@
  * @description Centralized app identity, DevLab Portal SSO URLs, and auth storage keys.
  */
 
-export const APP_ID = "quantai";
+import { APP_ID } from "@quant-ai/shared-types";
+
+export { APP_ID };
 
 export const DEVLAB_PORTAL_WEB_URL =
   process.env.NEXT_PUBLIC_DEVLAB_PORTAL_WEB_URL ?? "http://localhost:3000";

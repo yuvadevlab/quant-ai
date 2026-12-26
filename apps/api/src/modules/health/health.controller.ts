@@ -8,6 +8,7 @@ import { Controller, Get, HttpCode, HttpStatus, Query } from "@nestjs/common";
 import {
   DEFAULT_HTTP_TIMEOUTS,
   DEFAULT_SERVICE_URLS,
+  APP_ID,
   QuantEngineRoute,
 } from "@quant-ai/shared-types";
 import { PrismaService } from "../../common/prisma.service";
@@ -42,7 +43,7 @@ export class HealthController {
     const degraded = engineStatus === "unreachable" || dbStatus === "unreachable";
     return {
       status: degraded ? "degraded" : "ok",
-      service: "quant-ai-api",
+      service: `${APP_ID}-api`,
       port: Number(process.env.API_PORT ?? process.env.PORT ?? 4003),
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),

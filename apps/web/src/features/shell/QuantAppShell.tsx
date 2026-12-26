@@ -30,7 +30,7 @@ import { buildMobileNavItems, buildNavGroups, buildNavItems } from "./shell-nav-
 import { SystemStatusNotices } from "./SystemStatusNotices";
 import { getLiveStatusDisplay } from "./live-status-display";
 
-const SIDEBAR_STORAGE_KEY = "quantai-sidebar-collapsed";
+const SIDEBAR_STORAGE_KEY = "quant-ai-sidebar-collapsed";
 const PUBLIC_ROUTE_SET = new Set<string>(Object.values(PublicRoute));
 
 export interface QuantAppShellProps {

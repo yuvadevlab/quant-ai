@@ -2,7 +2,7 @@
  * @file packages/ui/src/styles.css
  * @description Master stylesheet for @quant-ai/ui.
  * Architecture: W3C Cascade Layers (dl-reset -> dl-tokens -> dl-components -> dl-layout -> dl-utilities -> dl-app).
- * Consumes @yuva-devlab/ui preset and @yuva-devlab/tokens (quantai theme).
+ * Consumes @yuva-devlab/ui preset and @yuva-devlab/tokens (quant-ai theme).
  */
 
 @layer dl-reset, dl-tokens, dl-components, dl-layout, dl-utilities, dl-app;

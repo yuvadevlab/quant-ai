@@ -3,6 +3,11 @@
  * @description Centralized API routes, web routes, query keys, headers, and storage keys.
  */
 
+import rootPkg from "../../../package.json";
+
+/** Canonical application ID sourced from the repository root package name. */
+export const APP_ID = rootPkg.name;
+
 /** Canonical frontend route paths matching the QuantAI workspace structure. */
 export enum AppRoute {
   HOME = "/dashboard",
@@ -107,7 +112,7 @@ export enum DomAttribute {
 }
 
 /** Canonical application brand identifier for CSS data attributes. */
-export const APP_BRAND_ID = "quantai";
+export const APP_BRAND_ID = APP_ID;
 
 /** Formats the root `data-theme` attribute value for a given mode. */
 export function formatThemeAttr(mode: string): string {
@@ -115,11 +120,14 @@ export function formatThemeAttr(mode: string): string {
 }
 
 /** Centralized browser storage keys. */
-export enum StorageKey {
-  THEME = "quantai-theme",
-  AUTH_TOKEN = "devlab_access_token",
-  PREFERENCES = "quantai-preferences",
-}
+export const StorageKey = {
+  THEME: `${APP_ID}-theme`,
+  AUTH_TOKEN: "devlab_access_token",
+  PREFERENCES: `${APP_ID}-preferences`,
+} as const;
+
+/** Union of canonical browser storage key values. */
+export type StorageKey = (typeof StorageKey)[keyof typeof StorageKey];
 
 /** Canonical TanStack Query cache key prefixes. */
 export enum QueryCacheKey {

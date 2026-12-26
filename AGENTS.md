@@ -15,7 +15,7 @@
 
 - Authentication: `devlab-portal` RS256 JWKS SSO (`@yuva-devlab/auth-client`, `@yuva-devlab/auth-server`, `devlab-auth` Python).
 - AI Inference: `devlab-ai-studio` Gateway (`:8002`) ONLY. Never introduce local `LlmProvider`/`LlmModel` tables or independent provider key management.
-- Design System: `@yuva-devlab/tokens` (`quantai` theme), `@yuva-devlab/ui`, `@yuva-devlab/agent-ui` with pure platform CSS (`@layer dl-*`).
+- Design System: `@yuva-devlab/tokens` (`quant-ai` theme), `@yuva-devlab/ui`, `@yuva-devlab/agent-ui` with pure platform CSS (`@layer dl-*`).
 
 ## 4. Non-Negotiable Code Rules
 

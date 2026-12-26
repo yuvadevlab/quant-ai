@@ -13,7 +13,7 @@ Prerequisites:
 - Node.js `>=24.16.0`
 - `pnpm@12.5.1`
 - Python 3.12+
-- PostgreSQL, with a local database named `quantai`
+- PostgreSQL, with a local database named `quant-ai`
 - Infisical CLI for the shared development secrets workflow
 
 ```bash
