@@ -1,15 +1,26 @@
 """Numerical verification tests for QuantAI compute engine."""
 
-from backtest import BacktestBar, SignalSide, TradeMode, TradeSignal, run_backtest
-from indicators import atr_rma, ema
-from option_chain import StrikeRow, summarize_option_chain
-from options_math import (
+from quant_engine.domain.backtest import (
+    BacktestBar,
+    SignalSide,
+    TradeMode,
+    TradeSignal,
+    run_backtest,
+)
+from quant_engine.domain.indicators import atr_rma, ema
+from quant_engine.domain.option_chain import StrikeRow, summarize_option_chain
+from quant_engine.domain.options_math import (
     OptionSide,
     black76_greeks,
     black76_price,
     solve_implied_volatility,
 )
-from structure import OhlcBar, detect_fvgs, detect_structure_events, detect_swings
+from quant_engine.domain.structure import (
+    OhlcBar,
+    detect_fvgs,
+    detect_structure_events,
+    detect_swings,
+)
 
 
 def test_ema_causal_monotonic():
@@ -32,9 +43,7 @@ def test_atr_positive():
 
 def test_black76_iv_roundtrip():
     price = black76_price(24000.0, 24000.0, 7 / 365, 0.065, 0.14, OptionSide.CALL)
-    iv = solve_implied_volatility(
-        price, 24000.0, 24000.0, 7 / 365, 0.065, OptionSide.CALL
-    )
+    iv = solve_implied_volatility(price, 24000.0, 24000.0, 7 / 365, 0.065, OptionSide.CALL)
     assert iv is not None
     assert abs(iv - 0.14) < 1e-4
 
@@ -49,10 +58,7 @@ def test_black76_put_call_delta_relation():
 
 
 def test_swings_confirm_with_lag_no_lookahead():
-    bars = [
-        OhlcBar(f"t{i}", 10, h, 8, 9)
-        for i, h in enumerate([10, 11, 15, 11, 10, 9, 8])
-    ]
+    bars = [OhlcBar(f"t{i}", 10, h, 8, 9) for i, h in enumerate([10, 11, 15, 11, 10, 9, 8])]
     pivots = detect_swings(bars, width=2)
     highs = [p for p in pivots if p["kind"] == "H"]
     assert len(highs) == 1

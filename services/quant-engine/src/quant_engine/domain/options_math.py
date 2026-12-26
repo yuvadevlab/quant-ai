@@ -1,12 +1,9 @@
-"""Canonical Black-76 option pricing, Greeks, and implied volatility solver.
-
-"""
+"""Canonical Black-76 option pricing, Greeks, and implied volatility solver."""
 
 from __future__ import annotations
 
 import math
 from enum import Enum
-from typing import Optional
 
 from scipy.optimize import brentq
 from scipy.stats import norm
@@ -30,9 +27,7 @@ def black76_price(
     """Compute theoretical Black-76 option price."""
     if time_to_expiry_years <= 0 or sigma <= 0 or forward <= 0 or strike <= 0:
         intrinsic = (
-            max(0.0, forward - strike)
-            if side == OptionSide.CALL
-            else max(0.0, strike - forward)
+            max(0.0, forward - strike) if side == OptionSide.CALL else max(0.0, strike - forward)
         )
         return intrinsic * math.exp(-risk_free_rate * max(time_to_expiry_years, 0.0))
 
@@ -77,10 +72,7 @@ def black76_greeks(
 
     gamma = discount * pdf_d1 / (forward * sigma * sqrt_t)
     vega = discount * forward * pdf_d1 * sqrt_t * 0.01
-    theta_annual = (
-        -discount * forward * pdf_d1 * sigma / (2.0 * sqrt_t)
-        + risk_free_rate * price
-    )
+    theta_annual = -discount * forward * pdf_d1 * sigma / (2.0 * sqrt_t) + risk_free_rate * price
     return {
         "price": round(float(price), 4),
         "delta": round(float(delta), 6),
@@ -99,16 +91,14 @@ def solve_implied_volatility(
     side: OptionSide,
     low: float = 0.005,
     high: float = 5.0,
-) -> Optional[float]:
+) -> float | None:
     """Solve Black-76 implied volatility via Brent's method; returns None if infeasible."""
     if market_price <= 0 or time_to_expiry_years <= 0 or forward <= 0 or strike <= 0:
         return None
 
     def objective(sigma: float) -> float:
         return (
-            black76_price(
-                forward, strike, time_to_expiry_years, risk_free_rate, sigma, side
-            )
+            black76_price(forward, strike, time_to_expiry_years, risk_free_rate, sigma, side)
             - market_price
         )
 

@@ -2,7 +2,8 @@
 name = "quant-ai-engine"
 version = "2.0.0"
 description = "QuantAI quantitative computation engine (indicators, market structure, Black-76 options, backtesting)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
+readme = "README.md"
 authors = [{ name = "Yuva DevLab", email = "yuva.devlab@gmail.com" }]
 dependencies = [
   "devlab-auth[fastapi]>=0.4.0",
@@ -10,15 +11,40 @@ dependencies = [
   "uvicorn[standard]>=0.32.0",
   "pydantic>=2.9.0",
   "numpy>=2.1.0",
+  "pandas>=2.2.0",
   "scipy>=1.14.0",
   "yfinance>=0.2.50",
 ]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.3.0",
   "httpx>=0.27.0",
+  "ruff>=0.11.0",
+  "mypy>=1.15.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quant_engine*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+ignore = ["B008", "UP042"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = ["src"]
+ignore_missing_imports = true
