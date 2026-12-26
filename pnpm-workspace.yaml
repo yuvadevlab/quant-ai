@@ -15,3 +15,4 @@ minimumReleaseAgeExclude:
   - "@yuva-devlab/agent-ui@4.0.0 || 5.0.0"
   - "@yuva-devlab/tokens@2.4.0 || 2.5.0"
   - "@yuva-devlab/ui@6.0.0 || 7.0.0"
+  - "@yuva-devlab/auth-client@1.8.0"
