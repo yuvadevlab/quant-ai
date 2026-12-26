@@ -44,21 +44,24 @@ QuantAI is a personal quantitative research workstation for Indian index derivat
 # 1. Install dependencies (auto-generates Prisma client via postinstall)
 pnpm install
 
-# Prepare the Python engine environment (once per checkout)
+# 2. Prepare the Python engine environment (once per checkout)
 uv sync --project services/quant-engine --extra dev
 
-# 2. Authenticate with Infisical (one-time per machine)
+# 3. Authenticate with Infisical (one-time per machine)
 infisical login
 
-# 3. Start services with live dev secrets from Infisical
-pnpm dev:api:infisical     # QuantAI API (:4003)
-pnpm dev:web:infisical     # QuantAI Web (:3003)
-pnpm dev:engine:infisical  # Python Quant Engine (:8003)
+# 4. Start all services with live dev secrets from Infisical
+pnpm dev:infisical
 
-# Or run using local .env files copied from .env.example:
+# Or start all services using local .env files copied from .env.example:
 pnpm dev
 
-# 4. Run quality checks
+# Start a single service when needed:
+pnpm dev:api:infisical
+pnpm dev:web:infisical
+pnpm dev:engine:infisical
+
+# 5. Run quality checks
 pnpm lint
 pnpm --filter @quant-ai/web typecheck
 pnpm --filter @quant-ai/api build

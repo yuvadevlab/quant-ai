@@ -20,6 +20,8 @@ Prerequisites:
 git clone https://github.com/yuvadevlab/quant-ai.git
 cd quant-ai
 pnpm install
+python3 -m venv services/quant-engine/.venv
+services/quant-engine/.venv/bin/pip install -e services/quant-engine
 infisical login
 ```
 
