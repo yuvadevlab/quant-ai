@@ -1,6 +1,4 @@
-"""Causal indicator primitives (zero look-ahead) for QuantAI.
-
-"""
+"""Causal indicator primitives (zero look-ahead) for QuantAI."""
 
 from __future__ import annotations
 

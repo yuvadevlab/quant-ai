@@ -46,9 +46,7 @@ def detect_swings(bars: list[OhlcBar], width: int = 2) -> list[dict]:
         confirmed_idx = i + width
 
         if bar.high == max(w.high for w in window):
-            label = (
-                "H" if last_high is None else ("HH" if bar.high > last_high else "LH")
-            )
+            label = "H" if last_high is None else ("HH" if bar.high > last_high else "LH")
             last_high = bar.high
             pivots.append(
                 {
@@ -63,9 +61,7 @@ def detect_swings(bars: list[OhlcBar], width: int = 2) -> list[dict]:
             )
 
         if bar.low == min(w.low for w in window):
-            label = (
-                "L" if last_low is None else ("HL" if bar.low > last_low else "LL")
-            )
+            label = "L" if last_low is None else ("HL" if bar.low > last_low else "LL")
             last_low = bar.low
             pivots.append(
                 {

@@ -13,8 +13,12 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from option_chain import StrikeRow, summarize_option_chain
-from options_math import OptionSide, black76_greeks, solve_implied_volatility
+from quant_engine.domain.option_chain import StrikeRow, summarize_option_chain
+from quant_engine.domain.options_math import (
+    OptionSide,
+    black76_greeks,
+    solve_implied_volatility,
+)
 
 logger = logging.getLogger(__name__)
 

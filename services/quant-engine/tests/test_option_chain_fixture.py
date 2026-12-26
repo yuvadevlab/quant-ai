@@ -3,16 +3,15 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import pytest
 
+from quant_engine.infrastructure.fixtures.option_chain_fixture import (
+    JsonFixtureOptionChainLoader,
+)
+
 ENGINE_DIR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ENGINE_DIR / "src"))
-
-from option_chain_fixture import JsonFixtureOptionChainLoader  # noqa: E402
-
 SAMPLE_FIXTURE = ENGINE_DIR / "fixtures" / "sample_nifty_options_chain.json"
 
 

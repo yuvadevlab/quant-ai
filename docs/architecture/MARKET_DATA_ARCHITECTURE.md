@@ -14,10 +14,11 @@ QuantAI routes benchmark index snapshots through a provider-independent engine w
 
 ## Python Compute & Fixture Boundary (`services/quant-engine/`)
 
-- `delayed_quotes.py`: delayed Yahoo Finance benchmark index snapshots & OHLC history (`^NSEI`, `^NSEBANK`, `^BSESN`, `^INDIAVIX`).
-- `options_math.py`: deterministic Black-76 pricing, Greeks (`delta`, `gamma`, `theta`, `vega`), and Brent IV solver.
-- `option_chain.py`: `summarize_option_chain()` computing PCR (OI/volume), Max Pain, ATM straddle, and expected move.
-- `option_chain_fixture.py`: pluggable `OptionChainSource` protocol + `JsonFixtureOptionChainLoader` for local educational fixtures (`SAMPLE_FIXTURE`, `is_live_market_data: false`).
+- `src/quant_engine/api/`: FastAPI routers and request/response schemas.
+- `src/quant_engine/application/`: scanner and market-data use cases.
+- `src/quant_engine/domain/`: deterministic indicators, Black-76 pricing/Greeks, option-chain summaries, market structure, and backtesting.
+- `src/quant_engine/infrastructure/market_data/`: delayed Yahoo Finance quotes and history (`^NSEI`, `^NSEBANK`, `^BSESN`, `^INDIAVIX`).
+- `src/quant_engine/infrastructure/fixtures/`: pluggable `OptionChainSource` protocol + `JsonFixtureOptionChainLoader` for local educational fixtures (`SAMPLE_FIXTURE`, `is_live_market_data: false`).
 
 ## Current Connected Providers
 

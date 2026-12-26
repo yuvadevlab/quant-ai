@@ -78,9 +78,7 @@ class TradeSignal:
     max_hold_bars: int = 20
 
 
-def round_trip_cost_fraction(
-    schedule: CostSchedule, notional_inr: float = 100_000.0
-) -> float:
+def round_trip_cost_fraction(schedule: CostSchedule, notional_inr: float = 100_000.0) -> float:
     """Compute full round-trip transaction cost + slippage as a fraction of notional."""
     if notional_inr <= 0:
         raise ValueError("notional_inr must be positive")
@@ -204,11 +202,7 @@ def run_backtest(
     losses = [abs(t["net_r"]) for t in trades if t["net_r"] < 0]
     win_rate = round((len(wins) / closed) * 100.0, 2) if closed > 0 else None
     avg_r = round(sum(t["net_r"] for t in trades) / closed, 4) if closed > 0 else None
-    profit_factor = (
-        round(sum(wins) / sum(losses), 4)
-        if losses and sum(losses) > 0
-        else None
-    )
+    profit_factor = round(sum(wins) / sum(losses), 4) if losses and sum(losses) > 0 else None
 
     return {
         "cost_schedule_version": schedule.version,

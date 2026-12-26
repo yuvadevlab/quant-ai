@@ -63,14 +63,16 @@ NestJS applies the `/api/v1` prefix. Health is also exposed at `/health`.
 
 The API calls the internal engine using `QUANT_ENGINE_URL` (default `http://localhost:8003`). The engine uses Pydantic request validation and the DevLab app-access dependency on the protected compute routes.
 
-| Engine route                                                                    | Purpose                                              |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `GET /health`                                                                   | Engine health                                        |
-| `GET /market/delayed-indices`, `/market/latest-prices`, `/market/index-history` | Delayed benchmark and cached history                 |
-| `POST /compute/scan`, `/compute/estimate-option-prices`                         | Setup scan and theoretical option repricing          |
-| `POST /compute/ema`, `/compute/atr`, `/compute/structure`                       | Deterministic indicators and market structure        |
-| `POST /compute/options/greeks`, `/compute/options/chain-summary`                | Black-76 Greeks, IV solving, and chain summaries     |
-| `POST /compute/backtest`                                                        | Scenario backtesting from submitted bars and signals |
+The Python service is organized under `services/quant-engine/src/quant_engine/`: `api/` owns HTTP schemas and routers, `application/` coordinates use cases, `domain/` contains deterministic calculations and market concepts, and `infrastructure/` contains Yahoo Finance and fixture adapters. `app.py` composes these layers; `src/main.py` preserves the existing Uvicorn entrypoint.
+
+| Engine route                                                                    | Purpose                                                    |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `GET /health`, `/api/v1/health`                                                 | Shallow health by default; `?deep=true` probes market data |
+| `GET /market/delayed-indices`, `/market/latest-prices`, `/market/index-history` | Delayed benchmark and cached history                       |
+| `POST /compute/scan`, `/compute/estimate-option-prices`                         | Setup scan and theoretical option repricing                |
+| `POST /compute/ema`, `/compute/atr`, `/compute/structure`                       | Deterministic indicators and market structure              |
+| `POST /compute/options/greeks`, `/compute/options/chain-summary`                | Black-76 Greeks, IV solving, and chain summaries           |
+| `POST /compute/backtest`                                                        | Scenario backtesting from submitted bars and signals       |
 
 ## Data lifecycle and integrity boundaries
 

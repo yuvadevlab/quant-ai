@@ -16,9 +16,7 @@ class StrikeRow:
     pe_ltp: float | None = None
 
 
-def summarize_option_chain(
-    spot: float, rows: list[StrikeRow]
-) -> dict[str, float | None]:
+def summarize_option_chain(spot: float, rows: list[StrikeRow]) -> dict[str, float | None]:
     """Compute PCR (OI & volume), Max Pain strike, ATM straddle, and expected move %."""
     if not rows or spot <= 0:
         return {
