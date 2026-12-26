@@ -14,7 +14,7 @@
   "dependencies": {
     "@quant-ai/shared-types": "workspace:*",
     "@quant-ai/ui": "workspace:*",
-    "@yuva-devlab/auth-client": "^1.7.0",
+    "@yuva-devlab/auth-client": "^1.8.0",
     "lightweight-charts": "^5.4.0",
     "lucide-react": "^0.511.0",
     "next": "^15.5.0",
