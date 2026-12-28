@@ -34,6 +34,7 @@ export const PREDICTIONS_UI_COPY = {
       strategyLabel: "Strategy",
       freshnessLabel: "Pricing Basis",
       expiryLabel: "Expiry",
+      generatedAtLabel: "Generated at (IST)",
       breakevenLabel: "Breakeven (at Expiry)",
       dteLabel: "Days to Expiry",
       setupScoreLabel: "Setup Score",

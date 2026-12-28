@@ -4,7 +4,8 @@
  */
 
 import { QuantBadgeVariant } from "@quant-ai/shared-types";
-import { QuantBadge, type QuantColumn } from "@quant-ai/ui";
+import { Box, QuantBadge, Text, type QuantColumn } from "@quant-ai/ui";
+import { formatPredictionGeneratedAt } from "@/features/predictions/format-generated-at";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatHybridContract, formatOptionAction } from "../format-action";
 import { formatPredictionStatus, getPredictionStatusVariant } from "../format-status";
@@ -32,29 +33,35 @@ export function buildPredictionColumns(
         const contract = formatHybridContract(row.symbol, row.name);
         const reminder = evaluatePositionReminder(row);
         const setupScore = computeSetupScore(row);
-        const reminderClass =
+        const reminderBadgeVariant =
           reminder?.severity === ReminderSeverity.CRITICAL
-            ? "qa-reminder-critical"
+            ? QuantBadgeVariant.DANGER
             : reminder?.severity === ReminderSeverity.WARNING
-              ? "qa-reminder-warning"
+              ? QuantBadgeVariant.WARNING
               : reminder?.severity === ReminderSeverity.POSITIVE
-                ? "qa-reminder-positive"
-                : "qa-reminder-info";
+                ? QuantBadgeVariant.SUCCESS
+                : QuantBadgeVariant.INFO;
         return (
-          <div className="qa-contract-cell">
-            <span className="qa-contract-primary">{contract.primary}</span>
+          <Box className="qa-contract-cell">
+            <Text as="span" className="qa-contract-primary">
+              {contract.primary}
+            </Text>
             {contract.subtext ? (
-              <span className="qa-contract-sub">
+              <Text as="span" variant="caption" color="muted" className="qa-contract-sub">
                 {contract.subtext} · Score {setupScore.score}/100
-              </span>
+              </Text>
             ) : null}
+            <Text as="span" variant="caption" color="muted" className="qa-contract-sub">
+              {UI_COPY.predictions.detail.generatedAtLabel}:{" "}
+              {formatPredictionGeneratedAt(row.publishedAt)}
+            </Text>
             {reminder ? (
-              <span className={`qa-reminder-pill ${reminderClass}`}>
+              <QuantBadge variant={reminderBadgeVariant}>
                 {reminder.badge}
                 {reminder.countdown ? ` · ${reminder.countdown}` : ""}
-              </span>
+              </QuantBadge>
             ) : null}
-          </div>
+          </Box>
         );
       },
     },
@@ -90,7 +97,11 @@ export function buildPredictionColumns(
             : row.moveFromEntryPct > 0
               ? "qa-value-positive"
               : "qa-value-negative";
-        return <span className={moveClass}>{moveText}</span>;
+        return (
+          <Text as="span" className={moveClass}>
+            {moveText}
+          </Text>
+        );
       },
     },
     {

@@ -8,15 +8,26 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { ApiRoute, AppRoute, DEFAULT_SERVICE_URLS, ValueTone } from "@quant-ai/shared-types";
 import {
+  ApiRoute,
+  AppRoute,
+  DEFAULT_SERVICE_URLS,
+  QuantBadgeVariant,
+  ValueTone,
+} from "@quant-ai/shared-types";
+import {
+  Alert,
+  Box,
   Heading,
+  QuantBadge,
   QuantButton,
   QuantCard,
   QuantCardGrid,
   QuantPageHeader,
+  Stack,
   Text,
 } from "@quant-ai/ui";
+import { formatPredictionGeneratedAt } from "@/features/predictions/format-generated-at";
 import { PageGuideButton } from "@/features/shared";
 import { IndexChartCard } from "@/features/overview";
 import { PREDICTION_DETAIL_GUIDE } from "@/lib/page-guides";
@@ -113,17 +124,25 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
         : reminder?.severity === ReminderSeverity.POSITIVE
           ? "qa-reminder-positive"
           : "qa-reminder-info";
+  const reminderBadgeVariant =
+    reminder?.severity === ReminderSeverity.CRITICAL
+      ? QuantBadgeVariant.DANGER
+      : reminder?.severity === ReminderSeverity.WARNING
+        ? QuantBadgeVariant.WARNING
+        : reminder?.severity === ReminderSeverity.POSITIVE
+          ? QuantBadgeVariant.SUCCESS
+          : QuantBadgeVariant.INFO;
 
   return (
     <>
-      <div className="qa-row-actions">
+      <Box className="qa-row-actions">
         <QuantButton variant="outline" size="sm" asChild>
           <Link href={AppRoute.PREDICTIONS}>
             <ArrowLeft size={14} aria-hidden="true" />
-            <span>{copy.backToPredictions}</span>
+            <Text as="span">{copy.backToPredictions}</Text>
           </Link>
         </QuantButton>
-      </div>
+      </Box>
 
       {loading ? (
         <Text variant="body-sm" color="muted">
@@ -142,15 +161,22 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             subtitle={`${item.strategyName} · v${item.strategyVersion} · ${item.confidenceMethodology}`}
             action={<PageGuideButton guide={PREDICTION_DETAIL_GUIDE} />}
           />
+          <Text variant="body-sm" color="muted">
+            {copy.detail.generatedAtLabel}: {formatPredictionGeneratedAt(item.publishedAt)}
+          </Text>
 
           {reminder ? (
-            <div className={`qa-reminder-banner ${reminderClass}`} role="status">
-              <div className="qa-reminder-banner-main">
-                <span className={`qa-reminder-pill ${reminderClass}`}>{reminder.badge}</span>
-                <span>{reminder.message}</span>
-              </div>
-              {reminder.countdown ? <strong>{reminder.countdown}</strong> : null}
-            </div>
+            <Alert className={`qa-reminder-banner ${reminderClass}`} role="status">
+              <Box className="qa-reminder-banner-main">
+                <QuantBadge variant={reminderBadgeVariant}>{reminder.badge}</QuantBadge>
+                <Text as="span">{reminder.message}</Text>
+              </Box>
+              {reminder.countdown ? (
+                <Text as="strong" weight="semibold">
+                  {reminder.countdown}
+                </Text>
+              ) : null}
+            </Alert>
           ) : null}
 
           <PredictionStatusBadges
@@ -217,7 +243,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
 
           <IndexChartCard defaultSymbol={meta.index} lockSymbol />
 
-          <section className="qa-stack">
+          <Stack className="qa-stack">
             <QuantCard>
               <Heading as="h2" size="h4" className="qa-account-name">
                 {copy.detail.reasoningHeading}
@@ -231,7 +257,7 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
               </Heading>
               <Text className="qa-guide-text">{item.invalidationConditions}</Text>
             </QuantCard>
-          </section>
+          </Stack>
 
           <PredictionResources resources={item.resources} />
         </>
