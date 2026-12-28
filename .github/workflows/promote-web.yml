@@ -1,0 +1,21 @@
+name: 🚀 Promote QuantAI Web → Prod
+run-name: "🚀 Promote QuantAI Web → Prod"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-web-quant-ai
+  cancel-in-progress: false
+
+jobs:
+  promote-prod:
+    uses: yuvadevlab/.github/.github/workflows/reusable-promote-vercel.yml@main
+    with:
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_lKe2cIPVARHuGdtG3rG1uiJ9CZ30"
+      node-version: "24"
+    secrets: inherit
