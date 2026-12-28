@@ -1,0 +1,36 @@
+name: 🐍 Deploy QuantAI Compute Engine
+run-name: "🐍 Deploy Quant Engine [Staging] — ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "services/quant-engine/**"
+      - "Dockerfile.engine"
+      - ".github/workflows/deploy-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-engine-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-staging:
+    uses: yuvadevlab/.github/.github/workflows/reusable-deploy-cloudrun.yml@main
+    with:
+      service-name: quant-ai-engine-staging
+      image-name: quant-ai-engine
+      dockerfile: Dockerfile.engine
+      port: 8003
+      memory: "1Gi"
+      concurrency: 40
+      infisical-project-slug: quant-ai-pu4a
+      infisical-env-slug: staging
+      infisical-secret-path: /engine
+      env-var-keys: "QUANT_ENGINE_PORT,DEVLAB_PORTAL_API_URL"
+    secrets: inherit

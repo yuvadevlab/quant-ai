@@ -13,6 +13,10 @@ export const DEVLAB_PORTAL_WEB_URL =
 export const DEVLAB_PORTAL_API_URL =
   process.env.NEXT_PUBLIC_DEVLAB_PORTAL_API_URL ?? "http://localhost:4000";
 
+export const QUANTAI_TIMINGS = {
+  STATUS_POLL_INTERVAL_MS: Number(process.env.NEXT_PUBLIC_QUANTAI_STATUS_POLL_MS) || 60_000,
+} as const;
+
 export enum AuthQueryKey {
   APP = "app",
   REDIRECT = "redirect",

@@ -20,7 +20,8 @@ import {
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useLiveStatus } from "@/lib/use-live-status";
-import { ThemeMode, useAuth, useTheme } from "@/providers";
+import { LiveDataProvider, ThemeMode, useAuth, useTheme } from "@/providers";
+import { LiveStatusControls } from "./LiveStatusControls";
 import {
   getMarketSessionSnapshot,
   MarketSessionStatus,
@@ -55,10 +56,14 @@ export function QuantAppShell({ children }: QuantAppShellProps) {
   if (PUBLIC_ROUTE_SET.has(pathname)) {
     return <>{children}</>;
   }
-  return <AuthenticatedQuantShell pathname={pathname}>{children}</AuthenticatedQuantShell>;
+  return (
+    <LiveDataProvider>
+      <AuthenticatedQuantShellInner pathname={pathname}>{children}</AuthenticatedQuantShellInner>
+    </LiveDataProvider>
+  );
 }
 
-function AuthenticatedQuantShell({
+function AuthenticatedQuantShellInner({
   pathname,
   children,
 }: {
@@ -225,6 +230,7 @@ function AuthenticatedQuantShell({
                 );
               })()
             : null}
+          <LiveStatusControls />
           <QuantBadge variant={statusDisplay.variant}>
             {UI_COPY.liveAnalysis.freshnessLabel}: {statusDisplay.label}
           </QuantBadge>

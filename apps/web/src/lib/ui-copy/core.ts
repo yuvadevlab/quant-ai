@@ -23,6 +23,12 @@ export const CORE_UI_COPY = {
     sessionClosed: "Market Closed",
     expiryLabel: "Exp:",
     expiryToday: "Today",
+    liveOnLabel: "Live On",
+    liveOffLabel: "Live Off",
+    liveToggleAria: "Toggle live market and event stream",
+    refreshLabel: "Refresh",
+    refreshingLabel: "Refreshing",
+    refreshAria: "Refresh live status",
   },
   nav: [
     {
