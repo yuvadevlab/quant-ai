@@ -34,23 +34,23 @@ export function ResearchCoverageCard({ item }: ResearchCoverageCardProps) {
       <div className="qa-research-details">
         <div>
           <span className="qa-card-label">{COPY.coverageLabel}</span>
-          <strong>{item?.coverageStatus ?? COPY.coverageUnavailable}</strong>
+          <Text as="strong">{item?.coverageStatus ?? COPY.coverageUnavailable}</Text>
         </div>
         <div>
           <span className="qa-card-label">{COPY.priceLabel}</span>
-          <strong>{formatPrice(item?.price ?? null)}</strong>
+          <Text as="strong">{formatPrice(item?.price ?? null)}</Text>
         </div>
         <div>
           <span className="qa-card-label">{COPY.changeLabel}</span>
-          <strong>
+          <Text as="strong">
             {item?.changePct === null || item?.changePct === undefined
               ? COPY.unavailable
               : `${item.changePct >= 0 ? "+" : ""}${item.changePct.toFixed(2)}%`}
-          </strong>
+          </Text>
         </div>
         <div>
           <span className="qa-card-label">{COPY.signalLabel}</span>
-          <strong>{item?.signal ?? COPY.unavailable}</strong>
+          <Text as="strong">{item?.signal ?? COPY.unavailable}</Text>
         </div>
       </div>
       <Text variant="body-sm" color="muted">

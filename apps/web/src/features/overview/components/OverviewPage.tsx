@@ -16,6 +16,7 @@ import {
   ValueTone,
 } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantBadge,
   QuantButton,
   QuantCard,
@@ -97,7 +98,9 @@ export function OverviewPage() {
 
       <section>
         <div className="qa-account-head">
-          <h2 className="qa-section-title">{copy.indicesHeading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.indicesHeading}
+          </Heading>
           {vixRegime ? (
             <QuantBadge variant={QuantBadgeVariant.ACCENT}>{vixRegime}</QuantBadge>
           ) : null}
@@ -159,7 +162,9 @@ export function OverviewPage() {
       <div className="qa-grid-2">
         <OverviewBreadthCard />
         <section className="qa-stack">
-          <h2 className="qa-section-title">{copy.freshnessLabel}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.freshnessLabel}
+          </Heading>
           <QuantCard>
             <div className="qa-card-top">
               <span className="qa-card-label">Market quotes</span>
@@ -181,7 +186,9 @@ export function OverviewPage() {
 
       <section className="qa-stack">
         <div className="qa-account-head">
-          <h2 className="qa-section-title">{copy.performanceHeading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.performanceHeading}
+          </Heading>
           <Link href={AppRoute.ANALYTICS} className="qa-link-subtle">
             {copy.viewAnalytics}
           </Link>

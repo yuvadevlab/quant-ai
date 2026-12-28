@@ -13,6 +13,7 @@ import {
   TRADINGVIEW_EXTERNAL_CHART,
 } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantBadge,
   QuantButton,
   QuantCard,
@@ -61,7 +62,9 @@ export function EstimatedOptionChain() {
     <section className="qa-stack">
       <div className="qa-account-head">
         <div className="qa-row-actions">
-          <h2 className="qa-section-title">{copy.heading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.heading}
+          </Heading>
           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
             {UI_COPY.freshness[DataFreshness.ESTIMATED]}
           </QuantBadge>
@@ -98,26 +101,26 @@ export function EstimatedOptionChain() {
           <div className="qa-row-actions">
             <span>
               {copy.spotLabel}:{" "}
-              <strong>
+              <Text as="strong">
                 {spot !== null
                   ? spot.toLocaleString("en-IN", { maximumFractionDigits: 2 })
                   : copy.unavailableMetric}
-              </strong>
+              </Text>
             </span>
             <span>
-              {copy.ivLabel}: <strong>{vix.toFixed(2)}%</strong>
+              {copy.ivLabel}: <Text as="strong">{vix.toFixed(2)}%</Text>
             </span>
             <span>
-              {copy.atmLabel}: <strong>{atmStrike ?? copy.unavailableMetric}</strong>
+              {copy.atmLabel}: <Text as="strong">{atmStrike ?? copy.unavailableMetric}</Text>
             </span>
             <span>
-              {copy.pcrLabel}: <strong>{copy.unavailableMetric}</strong>
+              {copy.pcrLabel}: <Text as="strong">{copy.unavailableMetric}</Text>
             </span>
             <span>
-              {copy.maxPainLabel}: <strong>{copy.unavailableMetric}</strong>
+              {copy.maxPainLabel}: <Text as="strong">{copy.unavailableMetric}</Text>
             </span>
             <span>
-              {copy.sourceLabel}: <strong>{copy.sourceValue}</strong>
+              {copy.sourceLabel}: <Text as="strong">{copy.sourceValue}</Text>
             </span>
           </div>
           <div className="qa-oc-legend" aria-label="Option moneyness legend">
@@ -164,7 +167,7 @@ export function EstimatedOptionChain() {
                         ₹{row.call.price.toFixed(2)}
                       </TableCell>
                       <TableCell className={row.isAtm ? "qa-oc-atm-cell" : "qa-oc-strike-cell"}>
-                        <strong>{row.strike}</strong>{" "}
+                        <Text as="strong">{row.strike}</Text>{" "}
                         {row.isAtm ? (
                           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
                             {copy.atmLabel}

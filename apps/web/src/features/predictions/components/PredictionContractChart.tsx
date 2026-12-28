@@ -16,7 +16,7 @@ import {
   type UTCTimestamp,
 } from "lightweight-charts";
 import { MARKET_SESSION_CONFIG, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { QuantBadge, QuantCard, Text } from "@quant-ai/ui";
+import { Heading, QuantBadge, QuantCard, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { ThemeMode, useTheme } from "@/providers";
 
@@ -203,9 +203,9 @@ export function PredictionContractChart(props: PredictionContractChartProps) {
     <section className="qa-stack">
       <div className="qa-account-head">
         <div className="qa-row-actions">
-          <h2 className="qa-section-title">
+          <Heading as="h2" className="qa-section-title">
             {props.title} · {copy.contractChartHeading}
-          </h2>
+          </Heading>
           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
             ₹{latestPrice.toLocaleString("en-IN", { maximumFractionDigits: 2 })} · {props.freshness}
           </QuantBadge>

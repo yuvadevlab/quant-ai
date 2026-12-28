@@ -5,6 +5,7 @@
 
 import { ValueTone } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantCard,
   QuantCardGrid,
   QuantEmptyState,
@@ -49,7 +50,9 @@ export function StrategyLabResults({ result }: StrategyLabResultsProps) {
   if (!result) {
     return (
       <div className="qa-stack">
-        <h2 className="qa-section-title">{copy.metricsHeading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.metricsHeading}
+        </Heading>
         <QuantEmptyState
           title="No backtest run yet"
           description="Configure execution mode, notional value, and OHLCV bars on the left, then run the study to inspect metrics and trade-by-trade R outcomes."
@@ -60,7 +63,9 @@ export function StrategyLabResults({ result }: StrategyLabResultsProps) {
 
   return (
     <div className="qa-stack">
-      <h2 className="qa-section-title">{copy.metricsHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.metricsHeading}
+      </Heading>
       <QuantCardGrid>
         <QuantCard label={copy.metricCostVersion} value={result.cost_schedule_version} />
         <QuantCard label={copy.metricCostPct} value={`${result.round_trip_cost_pct.toFixed(4)}%`} />
@@ -112,7 +117,9 @@ export function StrategyLabResults({ result }: StrategyLabResultsProps) {
         />
       </QuantCardGrid>
 
-      <h2 className="qa-section-title">{copy.tradesHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.tradesHeading}
+      </Heading>
       <QuantTable headers={copy.tableHeaders}>
         {result.trades.map((trade) => (
           <TableRow key={`${trade.entry_ts}-${trade.exit_ts}`}>

@@ -6,7 +6,15 @@
  */
 
 import { CallHorizon, CurrencyCode, InstrumentFocus } from "@quant-ai/shared-types";
-import { QuantButton, QuantCard, QuantField, QuantInput, QuantSelect, Text } from "@quant-ai/ui";
+import {
+  Heading,
+  QuantButton,
+  QuantCard,
+  QuantField,
+  QuantInput,
+  QuantSelect,
+  Text,
+} from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { ExchangeOption, type StoredPreferences } from "../profile.types";
 
@@ -27,7 +35,9 @@ export function ProfilePreferencesCard({
 
   return (
     <section className="qa-stack">
-      <h2 className="qa-section-title">{copy.preferencesHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.preferencesHeading}
+      </Heading>
       <QuantCard>
         <div className="qa-form-grid">
           <QuantField id="pref-currency" label={copy.currencyLabel}>

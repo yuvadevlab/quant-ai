@@ -15,6 +15,7 @@ import {
   RealtimeEventType,
 } from "@quant-ai/shared-types";
 import {
+  Heading,
   Progress,
   QuantBadge,
   QuantButton,
@@ -145,7 +146,9 @@ export function SourcesPanel() {
   return (
     <section className="qa-stack">
       <div className="qa-account-head">
-        <h2 className="qa-section-title">{copy.heading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.heading}
+        </Heading>
         <QuantButton onClick={handleRunCrawl} disabled={isRunning}>
           {isRunning ? copy.crawlingButton : copy.crawlButton}
         </QuantButton>
@@ -179,16 +182,16 @@ export function SourcesPanel() {
 
           <div className="qa-progress-stats">
             <span>
-              {copy.statTotal} <strong>{latestJob.discoveredCount}</strong>
+              {copy.statTotal} <Text as="strong">{latestJob.discoveredCount}</Text>
             </span>
             <span>
-              {copy.statCompleted} <strong>{latestJob.completedCount}</strong>
+              {copy.statCompleted} <Text as="strong">{latestJob.completedCount}</Text>
             </span>
             <span>
-              {copy.statSkipped} <strong>{latestJob.skippedCount}</strong>
+              {copy.statSkipped} <Text as="strong">{latestJob.skippedCount}</Text>
             </span>
             <span>
-              {copy.statFailed} <strong>{latestJob.failedCount}</strong>
+              {copy.statFailed} <Text as="strong">{latestJob.failedCount}</Text>
             </span>
           </div>
         </QuantCard>

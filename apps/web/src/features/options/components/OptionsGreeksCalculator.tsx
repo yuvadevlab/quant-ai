@@ -8,12 +8,14 @@
 import { useState, type SyntheticEvent } from "react";
 import { ApiRoute, DEFAULT_SERVICE_URLS, OptionSide } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantButton,
   QuantCard,
   QuantCardGrid,
   QuantField,
   QuantInput,
   QuantSelect,
+  Text,
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useAuth } from "@/providers";
@@ -119,7 +121,9 @@ export function OptionsGreeksCalculator() {
 
   return (
     <section className="qa-stack">
-      <h2 className="qa-section-title">{copy.heading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.heading}
+      </Heading>
       <QuantCard>
         <form onSubmit={handleSubmit} className="qa-stack">
           <div className="qa-form-grid">
@@ -195,9 +199,9 @@ export function OptionsGreeksCalculator() {
               {loading ? copy.loadingLabel : copy.submitLabel}
             </QuantButton>
             {error ? (
-              <p className="qa-error" role="alert">
+              <Text className="qa-error" role="alert">
                 {error}
-              </p>
+              </Text>
             ) : null}
           </div>
         </form>
@@ -205,7 +209,9 @@ export function OptionsGreeksCalculator() {
 
       {result ? (
         <section className="qa-stack">
-          <h2 className="qa-section-title">{copy.resultsHeading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.resultsHeading}
+          </Heading>
           <QuantCardGrid>
             <QuantCard label={copy.metricPrice} value={result.price.toFixed(2)} />
             <QuantCard label={copy.metricIv} value={`${(result.iv * 100).toFixed(2)}%`} />

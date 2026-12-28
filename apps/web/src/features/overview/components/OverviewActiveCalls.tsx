@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { AppRoute, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { QuantBadge, QuantCard, Text } from "@quant-ai/ui";
+import { Heading, QuantBadge, QuantCard, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import {
   evaluatePositionReminder,
@@ -62,7 +62,9 @@ export function OverviewAttentionStrip({
 
   return (
     <section className="qa-stack">
-      <h2 className="qa-section-title">{copy.attentionHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.attentionHeading}
+      </Heading>
       {urgentAlerts.map(({ call, reminder }) => {
         const contract = formatHybridContract(call.symbol, call.name);
         const cls =
@@ -74,10 +76,10 @@ export function OverviewAttentionStrip({
             <div className={`qa-reminder-banner ${cls}`}>
               <div className="qa-reminder-banner-main">
                 <span className={`qa-reminder-pill ${cls}`}>{reminder.badge}</span>
-                <strong>{contract.primary}</strong>
+                <Text as="strong">{contract.primary}</Text>
                 <span>{reminder.message}</span>
               </div>
-              {reminder.countdown ? <strong>{reminder.countdown}</strong> : null}
+              {reminder.countdown ? <Text as="strong">{reminder.countdown}</Text> : null}
             </div>
           </Link>
         );
@@ -96,7 +98,9 @@ export function OverviewActiveCalls({
   return (
     <section className="qa-stack">
       <div className="qa-account-head">
-        <h2 className="qa-section-title">{copy.activeCallsHeading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.activeCallsHeading}
+        </Heading>
         <Link href={AppRoute.PREDICTIONS} className="qa-link-subtle">
           {copy.viewAllCalls}
         </Link>
