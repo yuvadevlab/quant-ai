@@ -84,6 +84,12 @@ export const PREDICTIONS_GUIDE: PageGuideContent = {
         "Always verify the contract's displayed date against the exchange contract specification; expiry schedules may change.",
     },
     {
+      term: "Generated at (IST)",
+      tag: "Prediction Timing",
+      explanation:
+        "Shows when the call was published to the prediction tracker in India Standard Time. It is separate from the timestamp and freshness of the market data used for pricing.",
+    },
+    {
       term: "BUY CALL (CE) vs BUY PUT (PE)",
       tag: "Side Badge",
       explanation:

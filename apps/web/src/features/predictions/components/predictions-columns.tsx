@@ -5,6 +5,7 @@
 
 import { QuantBadgeVariant } from "@quant-ai/shared-types";
 import { QuantBadge, type QuantColumn } from "@quant-ai/ui";
+import { formatPredictionGeneratedAt } from "@/features/predictions/format-generated-at";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatHybridContract, formatOptionAction } from "../format-action";
 import { formatPredictionStatus, getPredictionStatusVariant } from "../format-status";
@@ -48,6 +49,10 @@ export function buildPredictionColumns(
                 {contract.subtext} · Score {setupScore.score}/100
               </span>
             ) : null}
+            <time className="qa-contract-sub" dateTime={row.publishedAt}>
+              {UI_COPY.predictions.detail.generatedAtLabel}:{" "}
+              {formatPredictionGeneratedAt(row.publishedAt)}
+            </time>
             {reminder ? (
               <span className={`qa-reminder-pill ${reminderClass}`}>
                 {reminder.badge}

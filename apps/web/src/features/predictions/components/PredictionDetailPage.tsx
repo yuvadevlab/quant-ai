@@ -17,6 +17,7 @@ import {
   QuantPageHeader,
   Text,
 } from "@quant-ai/ui";
+import { formatPredictionGeneratedAt } from "@/features/predictions/format-generated-at";
 import { PageGuideButton } from "@/features/shared";
 import { IndexChartCard } from "@/features/overview";
 import { PREDICTION_DETAIL_GUIDE } from "@/lib/page-guides";
@@ -142,6 +143,11 @@ export function PredictionDetailPage({ id }: { readonly id: string }) {
             subtitle={`${item.strategyName} · v${item.strategyVersion} · ${item.confidenceMethodology}`}
             action={<PageGuideButton guide={PREDICTION_DETAIL_GUIDE} />}
           />
+          <Text variant="body-sm" color="muted">
+            <time dateTime={item.publishedAt}>
+              {copy.detail.generatedAtLabel}: {formatPredictionGeneratedAt(item.publishedAt)}
+            </time>
+          </Text>
 
           {reminder ? (
             <div className={`qa-reminder-banner ${reminderClass}`} role="status">
