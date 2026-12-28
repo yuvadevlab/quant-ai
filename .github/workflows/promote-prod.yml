@@ -1,4 +1,4 @@
-name: 🚀 Promote QuantAI to Production
+name: 🚀 Promote QuantAI → Prod
 run-name: "🚀 Promote QuantAI (${{ inputs.target }}) → Prod"
 
 on:

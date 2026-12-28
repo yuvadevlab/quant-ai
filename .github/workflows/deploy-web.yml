@@ -1,5 +1,5 @@
-name: ▲ Deploy QuantAI Web to Vercel
-run-name: "▲ Deploy QuantAI Web [Staging → Prod] — ${{ github.sha }}"
+name: ▲ Deploy QuantAI Web
+run-name: "▲ Deploy QuantAI Web [Staging] — ${{ github.sha }}"
 
 on:
   push:
