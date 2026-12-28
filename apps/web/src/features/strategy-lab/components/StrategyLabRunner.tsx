@@ -13,12 +13,14 @@ import {
   TradeExecutionMode,
 } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantButton,
   QuantCard,
   QuantField,
   QuantInput,
   QuantSelect,
   QuantTextarea,
+  Text,
 } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { useAuth } from "@/providers";
@@ -105,7 +107,9 @@ export function StrategyLabRunner() {
   return (
     <section className="qa-split-4-8">
       <div className="qa-stack">
-        <h2 className="qa-section-title">{copy.heading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.heading}
+        </Heading>
         <QuantCard>
           <form onSubmit={handleSubmit} className="qa-stack">
             <div className="qa-form-grid">
@@ -144,9 +148,9 @@ export function StrategyLabRunner() {
                 {loading ? copy.loadingLabel : copy.submitLabel}
               </QuantButton>
               {error ? (
-                <p className="qa-error" role="alert">
+                <Text className="qa-error" role="alert">
                   {error}
-                </p>
+                </Text>
               ) : null}
             </div>
           </form>

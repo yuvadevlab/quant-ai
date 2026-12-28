@@ -4,7 +4,7 @@
  */
 
 import { QuantBadgeVariant } from "@quant-ai/shared-types";
-import { QuantBadge } from "@quant-ai/ui";
+import { QuantBadge, Text } from "@quant-ai/ui";
 import type { EstimatedChainRow } from "../estimated-chain.util";
 
 export interface OptionChainMobileListProps {
@@ -28,11 +28,13 @@ export function OptionChainMobileList({
           className={row.isAtm ? "qa-oc-mobile-card qa-oc-mobile-card-atm" : "qa-oc-mobile-card"}
         >
           <div className="qa-oc-mobile-side">
-            <small>{callLabel}</small>
-            <strong className="qa-value-positive">₹{row.call.price.toFixed(2)}</strong>
-            <small>
+            <Text as="small">{callLabel}</Text>
+            <Text as="strong" className="qa-value-positive">
+              ₹{row.call.price.toFixed(2)}
+            </Text>
+            <Text as="small">
               Δ {row.call.delta.toFixed(2)} · IV {row.call.iv.toFixed(1)}%
-            </small>
+            </Text>
           </div>
           <div className="qa-oc-mobile-strike">
             {row.strike}
@@ -41,11 +43,13 @@ export function OptionChainMobileList({
             ) : null}
           </div>
           <div className="qa-oc-mobile-side qa-oc-mobile-side-put">
-            <small>{putLabel}</small>
-            <strong className="qa-value-positive">₹{row.put.price.toFixed(2)}</strong>
-            <small>
+            <Text as="small">{putLabel}</Text>
+            <Text as="strong" className="qa-value-positive">
+              ₹{row.put.price.toFixed(2)}
+            </Text>
+            <Text as="small">
               Δ {row.put.delta.toFixed(2)} · IV {row.put.iv.toFixed(1)}%
-            </small>
+            </Text>
           </div>
         </div>
       ))}

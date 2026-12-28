@@ -4,7 +4,7 @@
  */
 
 import { ValueTone } from "@quant-ai/shared-types";
-import { QuantCard, QuantEmptyState, QuantMeterBar } from "@quant-ai/ui";
+import { Heading, QuantCard, QuantEmptyState, QuantMeterBar, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export interface SectorBreadthItem {
@@ -34,7 +34,9 @@ export function OverviewBreadthCard({
   if (!hasBreadth && sectors.length === 0) {
     return (
       <section className="qa-stack">
-        <h2 className="qa-section-title">{copy.breadthHeading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.breadthHeading}
+        </Heading>
         <QuantEmptyState
           title={copy.breadthEmptyTitle}
           description={copy.breadthEmptyDescription}
@@ -49,20 +51,22 @@ export function OverviewBreadthCard({
 
   return (
     <section className="qa-stack">
-      <h2 className="qa-section-title">{copy.breadthHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.breadthHeading}
+      </Heading>
       <QuantCard>
         {hasBreadth ? (
           <div className="qa-breadth-row">
             <div className="qa-breadth-side">
               <span>Adv</span>
-              <strong>{advancers}</strong>
+              <Text as="strong">{advancers}</Text>
             </div>
             <div className="qa-breadth-bar" aria-hidden="true">
               <span className="qa-breadth-bar-adv" style={{ width: `${advPct.toFixed(1)}%` }} />
             </div>
             <div className="qa-breadth-side">
               <span>Dec</span>
-              <strong>{decliners}</strong>
+              <Text as="strong">{decliners}</Text>
             </div>
           </div>
         ) : null}

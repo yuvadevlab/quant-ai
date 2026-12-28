@@ -122,7 +122,9 @@ export function ProfilePage() {
       <div className="qa-split-7-5">
         <div className="qa-stack">
           <section className="qa-stack">
-            <h2 className="qa-section-title">{copy.accountHeading}</h2>
+            <Heading as="h2" className="qa-section-title">
+              {copy.accountHeading}
+            </Heading>
             <QuantCard>
               <div className="qa-account-head">
                 <div className="qa-account-identity">
@@ -153,7 +155,9 @@ export function ProfilePage() {
           </section>
 
           <section className="qa-stack">
-            <h2 className="qa-section-title">{copy.appearanceHeading}</h2>
+            <Heading as="h2" className="qa-section-title">
+              {copy.appearanceHeading}
+            </Heading>
             <QuantCard>
               <div className="qa-account-titles">
                 <Heading as="h3" size="h4" className="qa-account-name">

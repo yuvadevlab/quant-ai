@@ -191,7 +191,9 @@ export function NewsIntelligencePage() {
                   >
                     {item.title}
                   </a>
-                  <p className="qa-news-story-summary">{item.summary ?? COPY.summaryUnavailable}</p>
+                  <Text className="qa-news-story-summary">
+                    {item.summary ?? COPY.summaryUnavailable}
+                  </Text>
                   <div className="qa-news-story-footer">
                     <span>
                       {COPY.sourceLabel}: {item.source}

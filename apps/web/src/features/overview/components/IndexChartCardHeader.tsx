@@ -7,7 +7,7 @@
 
 import { ExternalLink } from "lucide-react";
 import { ChartViewMode, QuantBadgeVariant } from "@quant-ai/shared-types";
-import { QuantBadge, QuantButton } from "@quant-ai/ui";
+import { Heading, QuantBadge, QuantButton } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 import { formatChartNum } from "./index-chart.geometry";
 
@@ -44,9 +44,9 @@ export function IndexChartCardHeader({
   return (
     <div className="qa-account-head">
       <div className="qa-row-actions">
-        <h2 className="qa-section-title">
+        <Heading as="h2" className="qa-section-title">
           {lockSymbol ? `${activeIndexName} · ${copy.chartHeading}` : copy.chartHeading}
-        </h2>
+        </Heading>
         {lockSymbol ? (
           <QuantBadge variant={QuantBadgeVariant.ACCENT}>
             {symbol}

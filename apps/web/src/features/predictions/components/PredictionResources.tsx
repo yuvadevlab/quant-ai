@@ -5,7 +5,7 @@
  * @description Linked evidence news and regulatory updates section for a prediction detail page.
  */
 
-import { QuantCard, Text } from "@quant-ai/ui";
+import { Heading, QuantCard, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
 
 export interface PredictionResourceItem {
@@ -25,7 +25,9 @@ export function PredictionResources({
 
   return (
     <section className="qa-stack">
-      <h2 className="qa-section-title">{copy.resourcesHeading}</h2>
+      <Heading as="h2" className="qa-section-title">
+        {copy.resourcesHeading}
+      </Heading>
       {resources.length > 0 ? (
         <div className="qa-grid-2">
           {resources.map((res) => (

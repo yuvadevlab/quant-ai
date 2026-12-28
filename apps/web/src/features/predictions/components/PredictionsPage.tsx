@@ -243,8 +243,8 @@ export function PredictionsPage() {
         onRowClick={(row) => router.push(`${AppRoute.PREDICTIONS}/${row.id}`)}
         emptyState={
           <div className="qa-table-empty">
-            <p className="qa-table-empty-title">{copy.emptyTitle}</p>
-            <p className="qa-table-empty-desc">{copy.emptyDescription}</p>
+            <Text className="qa-table-empty-title">{copy.emptyTitle}</Text>
+            <Text className="qa-table-empty-desc">{copy.emptyDescription}</Text>
             <QuantBadge variant={QuantBadgeVariant.ACCENT}>
               {UI_COPY.freshness[DataFreshness.UNAVAILABLE]}
             </QuantBadge>

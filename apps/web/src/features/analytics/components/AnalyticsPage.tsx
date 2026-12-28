@@ -8,6 +8,7 @@
 import { useRouter } from "next/navigation";
 import { AppRoute, DataFreshness, QuantBadgeVariant, ValueTone } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantBadge,
   QuantButton,
   QuantCard,
@@ -66,7 +67,9 @@ export function AnalyticsPage() {
       ) : null}
 
       <section>
-        <h2 className="qa-section-title">{copy.opportunityHeading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.opportunityHeading}
+        </Heading>
         <QuantCardGrid>
           <QuantCard
             label={copy.cards.totalPublished}
@@ -88,7 +91,9 @@ export function AnalyticsPage() {
       </section>
 
       <section>
-        <h2 className="qa-section-title">{copy.tradeHeading}</h2>
+        <Heading as="h2" className="qa-section-title">
+          {copy.tradeHeading}
+        </Heading>
         <QuantCardGrid>
           <QuantCard
             label={copy.cards.winRate}
@@ -147,7 +152,9 @@ export function AnalyticsPage() {
 
       {openRows.length > 0 ? (
         <section className="qa-stack">
-          <h2 className="qa-section-title">{copy.openPositionsHeading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {copy.openPositionsHeading}
+          </Heading>
           <QuantTable headers={copy.openPositionsHeaders}>
             {openRows.map((row) => {
               const contract = formatHybridContract(row.symbol, row.name);

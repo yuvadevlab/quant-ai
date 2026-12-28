@@ -156,10 +156,10 @@ export function IndexChartCard({
             <div className="qa-chart-meta">
               <div className="qa-row-actions">
                 <span>
-                  {copy.chartHighLabel} <strong>{formatChartNum(geometry.max)}</strong>
+                  {copy.chartHighLabel} <Text as="strong">{formatChartNum(geometry.max)}</Text>
                 </span>
                 <span>
-                  {copy.chartLowLabel} <strong>{formatChartNum(geometry.min)}</strong>
+                  {copy.chartLowLabel} <Text as="strong">{formatChartNum(geometry.min)}</Text>
                 </span>
                 <span>
                   {geometry.startDate} → {geometry.endDate}

@@ -14,6 +14,7 @@ import {
   type StrategyCatalogItemDto,
 } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantBadge,
   QuantButton,
   QuantCard,
@@ -64,7 +65,9 @@ export function StrategyCatalog() {
     <section className="qa-stack">
       <div className="qa-account-head">
         <div>
-          <h2 className="qa-section-title">{COPY.heading}</h2>
+          <Heading as="h2" className="qa-section-title">
+            {COPY.heading}
+          </Heading>
           <Text variant="body-sm" color="muted">
             {COPY.subtitle}
           </Text>

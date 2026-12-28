@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useState, type SyntheticEvent } from "
 import { Plus } from "lucide-react";
 import { ApiRoute, DEFAULT_SERVICE_URLS, type WatchlistItemDto } from "@quant-ai/shared-types";
 import {
+  Heading,
   QuantBadge,
   QuantButton,
   QuantCard,
@@ -199,7 +200,9 @@ export function StockResearchPage() {
           </QuantCard>
 
           <div className="qa-account-head">
-            <h2 className="qa-section-title">{COPY.listHeading}</h2>
+            <Heading as="h2" className="qa-section-title">
+              {COPY.listHeading}
+            </Heading>
             <QuantBadge>{items.length}</QuantBadge>
           </div>
           <QuantInput
