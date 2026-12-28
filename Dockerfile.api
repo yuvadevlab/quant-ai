@@ -19,7 +19,7 @@ COPY packages/validation/package.json ./packages/validation/
 COPY apps/api/package.json ./apps/api/
 COPY apps/web/package.json ./apps/web/
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 FROM base AS builder
 RUN apk add --no-cache libc6-compat openssl
