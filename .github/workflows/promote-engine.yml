@@ -1,0 +1,34 @@
+name: 🚀 Promote QuantAI Engine → Prod
+run-name: "🚀 Promote QuantAI Engine → Prod (${{ inputs.image_tag }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag/SHA to promote (default: latest verified staging build)"
+        required: false
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: promote-prod-quant-ai-engine
+  cancel-in-progress: false
+
+jobs:
+  promote-prod:
+    uses: yuvadevlab/.github/.github/workflows/reusable-promote-cloudrun.yml@main
+    with:
+      service-name: quant-ai-engine
+      image-tag: ${{ inputs.image_tag || 'latest' }}
+      port: 8003
+      memory: "1Gi"
+      concurrency: 40
+      max-instances: 2
+      infisical-project-slug: quant-ai-pu4a
+      infisical-secret-path: /engine
+      env-var-keys: "QUANT_ENGINE_PORT,DEVLAB_PORTAL_API_URL"
+    secrets: inherit
