@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "pnpm --filter @quant-ai/web... build",
+  "installCommand": "pnpm install",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../../packages ../../package.json ../../pnpm-lock.yaml 2>/dev/null && exit 0 || exit 1",
+  "git": {
+    "deploymentEnabled": {
+      "**": false
+    }
+  }
+}

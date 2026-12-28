@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+# ==============================================================================
+# QuantAI Python Compute Engine — Production Container (Cloud Run us-east1)
+# ==============================================================================
+
+FROM python:3.12-slim AS runner
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PORT=8003
+ENV QUANT_ENGINE_PORT=8003
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY services/quant-engine/pyproject.toml ./pyproject.toml
+COPY services/quant-engine/README.md ./README.md
+COPY services/quant-engine/src ./src
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir .
+
+RUN groupadd --system --gid 1001 quant && \
+    useradd --system --uid 1001 --gid quant quant && \
+    chown -R quant:quant /app
+
+USER quant
+
+EXPOSE 8003
+
+CMD ["sh", "-c", "uvicorn quant_engine.app:app --host 0.0.0.0 --port ${PORT:-8003}"]
