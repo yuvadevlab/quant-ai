@@ -1,5 +1,5 @@
-name: 🐍 Deploy QuantAI Compute Engine
-run-name: "🐍 Deploy Quant Engine [Staging] — ${{ github.sha }}"
+name: 🚢 Deploy QuantAI Engine
+run-name: "🚢 Deploy QuantAI Engine [Staging] — ${{ github.sha }}"
 
 on:
   push:
