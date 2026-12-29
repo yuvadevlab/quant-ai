@@ -1,4 +1,4 @@
-@layer dl-components {
+@layer dl-app {
   .qa-mkt-home-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(19rem, 0.92fr);
@@ -188,7 +188,7 @@
     margin: 0;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .qa-mkt-home-hero {
       grid-template-columns: 1fr;
     }
@@ -207,7 +207,7 @@
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 639px) {
     .qa-mkt-home-trust-grid,
     .qa-mkt-home-step-grid,
     .qa-mkt-home-feature-grid,

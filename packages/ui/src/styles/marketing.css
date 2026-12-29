@@ -1,4 +1,4 @@
-@layer dl-components {
+@layer dl-app {
   @keyframes qa-mkt-rise {
     from {
       opacity: 0;
@@ -328,7 +328,7 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .qa-mkt-grid,
     .qa-mkt-step-grid {
       grid-template-columns: 1fr;

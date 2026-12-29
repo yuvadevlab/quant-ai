@@ -87,6 +87,7 @@
   .qa-table td.qa-oc-atm-cell {
     background: color-mix(in oklch, var(--primary) 12%, transparent);
     font-weight: 600;
+    text-wrap: nowrap;
   }
 
   .qa-table td.qa-oc-strike-cell {
