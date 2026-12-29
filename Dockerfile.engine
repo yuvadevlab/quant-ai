@@ -15,6 +15,7 @@ ENV QUANT_ENGINE_PORT=8003
 RUN apt-get update && apt-get install -y --no-install-recommends curl && \
     rm -rf /var/lib/apt/lists/*
 
+COPY package.json ./package.json
 COPY services/quant-engine/pyproject.toml ./pyproject.toml
 COPY services/quant-engine/README.md ./README.md
 COPY services/quant-engine/src ./src
