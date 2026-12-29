@@ -32,9 +32,9 @@
   },
   "dependencies": {
     "@quant-ai/shared-types": "workspace:*",
-    "@yuva-devlab/agent-ui": "^6.0.1",
-    "@yuva-devlab/tokens": "^3.0.0",
-    "@yuva-devlab/ui": "^8.0.0",
+    "@yuva-devlab/agent-ui": "^7.0.0",
+    "@yuva-devlab/tokens": "^3.1.0",
+    "@yuva-devlab/ui": "^9.0.0",
     "lucide-react": "^0.511.0"
   },
   "devDependencies": {
