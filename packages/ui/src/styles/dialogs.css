@@ -91,7 +91,7 @@
     line-height: 1.45;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .qa-page-header-end {
       width: 100%;
       justify-content: flex-start;

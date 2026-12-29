@@ -225,7 +225,7 @@
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1023px) {
     .qa-panel-split,
     .qa-split-4-8,
     .qa-split-7-5 {
@@ -233,7 +233,7 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .qa-grid,
     .qa-grid-3,
     .qa-grid-2 {
