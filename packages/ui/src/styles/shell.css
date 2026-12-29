@@ -657,7 +657,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .qa-chart-stats-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -761,7 +761,7 @@
     color: var(--muted-foreground);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .qa-shell {
       grid-template-columns: 1fr;
       height: auto;
