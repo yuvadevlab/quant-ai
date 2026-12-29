@@ -2,7 +2,7 @@
 
 /**
  * @file apps/web/src/features/marketing/components/MarketingShell.tsx
- * @description Public SEO header with fin-ai proportioned height, active nav highlight, theme toggle, and SEBI disclaimer footer.
+ * @description Public SEO header with active nav highlight, theme toggle, and disclaimer footer.
  */
 
 import type { ReactNode } from "react";
@@ -12,6 +12,7 @@ import { Moon, Sun } from "lucide-react";
 import { AppRoute, PublicRoute } from "@quant-ai/shared-types";
 import { QuantButton, QuantLegalFooter, QuantLogo, Text } from "@quant-ai/ui";
 import { UI_COPY } from "@/lib/ui-copy";
+import { REQUEST_ACCESS_COPY } from "@/lib/ui-copy/legal";
 import { ThemeMode, useTheme } from "@/providers";
 
 export function MarketingShell({ children }: { readonly children: ReactNode }) {
@@ -31,7 +32,7 @@ export function MarketingShell({ children }: { readonly children: ReactNode }) {
             </Text>
           </Link>
 
-          <nav className="qa-mkt-nav" aria-label="Public navigation">
+          <nav className="qa-mkt-nav" aria-label={UI_COPY.brand.name}>
             {copy.nav.map((item) => {
               const isActive = pathname === item.route;
               return (
@@ -50,6 +51,11 @@ export function MarketingShell({ children }: { readonly children: ReactNode }) {
           </nav>
 
           <div className="qa-mkt-actions">
+            <QuantButton variant="ghost" size="sm" asChild>
+              <a href={REQUEST_ACCESS_COPY.URL} target="_blank" rel="noopener noreferrer">
+                {REQUEST_ACCESS_COPY.LABEL}
+              </a>
+            </QuantButton>
             <QuantButton
               variant="outline"
               size="icon"

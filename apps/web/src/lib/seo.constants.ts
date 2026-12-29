@@ -30,5 +30,7 @@ export const SEO_SITE_CONFIG = {
     PublicRoute.OPTIONS_GUIDE,
     PublicRoute.ARCHITECTURE,
     PublicRoute.ABOUT,
+    "/privacy-policy",
+    "/terms-of-service",
   ] as const,
 } as const;
