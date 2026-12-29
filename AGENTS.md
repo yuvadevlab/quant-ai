@@ -7,9 +7,9 @@
 
 ## 2. Canonical Ports
 
-- Web (`apps/web`): `:3003`
-- API (`apps/api`): `:4003`
-- Quant Engine (`services/quant-engine`): `:8003`
+- Web (`apps/web`): `:3004`
+- API (`apps/api`): `:4004`
+- Quant Engine (`services/quant-engine`): `:8004`
 
 ## 3. Ecosystem Reuse
 

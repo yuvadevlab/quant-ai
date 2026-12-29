@@ -48,9 +48,9 @@ sequenceDiagram
   autonumber
   actor User
   participant Browser
-  participant Web as QuantAI Web (:3003)
+  participant Web as QuantAI Web (:3004)
   participant Portal as DevLab Portal
-  participant API as QuantAI API (:4003)
+  participant API as QuantAI API (:4004)
   participant DB as PostgreSQL
 
   User->>Web: Open public page

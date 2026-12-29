@@ -6,8 +6,8 @@
 import { Injectable } from "@nestjs/common";
 import { APP_ID } from "@quant-ai/shared-types";
 
-const DEFAULT_PORTAL_WEB_URL = "http://localhost:3000";
-const DEFAULT_PORTAL_API_URL = "http://localhost:4000";
+const DEFAULT_PORTAL_WEB_URL = "http://localhost:3001";
+const DEFAULT_PORTAL_API_URL = "http://localhost:4001";
 
 @Injectable()
 export class AuthService {

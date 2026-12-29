@@ -122,19 +122,19 @@ export const MARKETING_PAGES_COPY = {
       "Next.js presents the research workflow, NestJS coordinates data and persistence, and the Python engine owns deterministic quantitative computation.",
     items: [
       {
-        tag: "Web · :3003",
+        tag: "Web · :3004",
         title: "Research workstation",
         description:
           "Next.js App Router pages use @quant-ai/ui and shared DevLab UI/token primitives. Public pages avoid workstation polling; workspace pages expose service and freshness states.",
       },
       {
-        tag: "API · :4003",
+        tag: "API · :4004",
         title: "Domain and persistence boundary",
         description:
           "NestJS maps browser requests to market data, PostgreSQL records, public-source crawling, and compute services; SSE notifies clients about crawl and prediction changes.",
       },
       {
-        tag: "Engine · :8003",
+        tag: "Engine · :8004",
         title: "Deterministic quantitative compute",
         description:
           "FastAPI routes implement indicators, structure detection, Black-76 pricing/Greeks, chain summaries, setup scans, and request-scoped backtests.",

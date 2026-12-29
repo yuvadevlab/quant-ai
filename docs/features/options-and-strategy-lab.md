@@ -55,7 +55,7 @@ sequenceDiagram
   actor User
   participant Web as QuantAI Web
   participant API as QuantAI API
-  participant Engine as Quant Engine (:8003)
+  participant Engine as Quant Engine (:8004)
 
   User->>Web: Submit option assumptions
   Web->>API: POST /api/v1/options/greeks
