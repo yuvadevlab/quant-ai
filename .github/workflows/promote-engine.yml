@@ -24,7 +24,7 @@ jobs:
     with:
       service-name: quant-ai-engine
       image-tag: ${{ inputs.image_tag || 'latest' }}
-      port: 8003
+      port: 8004
       memory: "1Gi"
       concurrency: 40
       max-instances: 2

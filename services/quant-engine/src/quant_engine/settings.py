@@ -38,6 +38,6 @@ class EngineSettings:
 
         return cls(
             app_id=app_id,
-            portal_api_url=os.getenv("DEVLAB_PORTAL_API_URL", "http://localhost:4000"),
+            portal_api_url=os.getenv("DEVLAB_PORTAL_API_URL", "http://localhost:4001"),
             port=port,
         )

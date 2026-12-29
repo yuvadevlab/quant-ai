@@ -7,9 +7,9 @@ import rootPkg from "../../../package.json";
 
 /** Default local service base URLs used when environment overrides are unset. */
 export const DEFAULT_SERVICE_URLS = {
-  WEB: "http://localhost:3003",
-  API: "http://localhost:4003",
-  QUANT_ENGINE: "http://localhost:8003",
+  WEB: "http://localhost:3004",
+  API: "http://localhost:4004",
+  QUANT_ENGINE: "http://localhost:8004",
   AI_STUDIO_GATEWAY: "http://localhost:8002",
 } as const;
 

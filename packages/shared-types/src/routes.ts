@@ -71,7 +71,7 @@ export enum ApiRoute {
   MCP = "/api/v1/mcp",
 }
 
-/** Internal route paths exposed by services/quant-engine (:8003). */
+/** Internal route paths exposed by services/quant-engine (:8004). */
 export enum QuantEngineRoute {
   HEALTH = "/health",
   EMA = "/compute/ema",

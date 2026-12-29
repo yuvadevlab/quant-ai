@@ -46,7 +46,7 @@ jobs:
       service-name: quant-ai-api-staging
       image-name: quant-ai-api
       dockerfile: Dockerfile.api
-      port: 4003
+      port: 4004
       infisical-project-slug: quant-ai-pu4a
       infisical-env-slug: staging
       infisical-secret-path: /api

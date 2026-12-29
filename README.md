@@ -10,11 +10,11 @@ QuantAI is a personal quantitative research workstation for Indian index derivat
 
 | Surface                                    | Port    | Stack                                                                     |
 | ------------------------------------------ | ------- | ------------------------------------------------------------------------- |
-| **Web Workstation (`apps/web`)**           | `:3003` | Next.js 15, `@quant-ai/ui`, `@yuva-devlab/ui@6.0.0`, `lightweight-charts` |
-| **QuantAI API (`apps/api`)**               | `:4003` | NestJS 11, Prisma 6, PostgreSQL, SSE realtime events                      |
-| **Quant Engine (`services/quant-engine`)** | `:8003` | Python FastAPI, Black-76 pricing & Greeks                                 |
+| **Web Workstation (`apps/web`)**           | `:3004` | Next.js 15, `@quant-ai/ui`, `@yuva-devlab/ui@6.0.0`, `lightweight-charts` |
+| **QuantAI API (`apps/api`)**               | `:4004` | NestJS 11, Prisma 6, PostgreSQL, SSE realtime events                      |
+| **Quant Engine (`services/quant-engine`)** | `:8004` | Python FastAPI, Black-76 pricing & Greeks                                 |
 
-- **Authentication:** `devlab-portal` RS256 JWKS SSO (`:3000` / `:4000`)
+- **Authentication:** `devlab-portal` RS256 JWKS SSO (`:3001` / `:4001`)
 - **AI Research Assistant:** Routed through `devlab-ai-studio` Gateway (`:8002`, app slug `quant-ai`) with PostgreSQL conversation persistence (`ai_research_threads`, `ai_research_messages`)
 
 ---

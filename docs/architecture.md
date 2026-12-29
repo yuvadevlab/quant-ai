@@ -16,11 +16,11 @@ QuantAI is a personal Indian-market research workstation. It combines delayed pu
 ```mermaid
 flowchart LR
   Browser[Browser]
-  Web[QuantAI Web<br/>Next.js :3003]
-  Portal[DevLab Portal<br/>SSO :3000 / :4000]
-  API[QuantAI API<br/>NestJS :4003]
+  Web[QuantAI Web<br/>Next.js :3004]
+  Portal[DevLab Portal<br/>SSO :3001 / :4001]
+  API[QuantAI API<br/>NestJS :4004]
   DB[(PostgreSQL)]
-  Engine[Quant Engine<br/>FastAPI :8003]
+  Engine[Quant Engine<br/>FastAPI :8004]
   Gateway[DevLab AI Studio Gateway<br/>:8002]
   Public[Public market and news sources]
 
@@ -61,7 +61,7 @@ NestJS applies the `/api/v1` prefix. Health is also exposed at `/health`.
 
 ## Quant engine boundary
 
-The API calls the internal engine using `QUANT_ENGINE_URL` (default `http://localhost:8003`). The engine uses Pydantic request validation and the DevLab app-access dependency on the protected compute routes.
+The API calls the internal engine using `QUANT_ENGINE_URL` (default `http://localhost:8004`). The engine uses Pydantic request validation and the DevLab app-access dependency on the protected compute routes.
 
 The Python service is organized under `services/quant-engine/src/quant_engine/`: `api/` owns HTTP schemas and routers, `application/` coordinates use cases, `domain/` contains deterministic calculations and market concepts, and `infrastructure/` contains Yahoo Finance and fixture adapters. `app.py` composes these layers; `src/main.py` preserves the existing Uvicorn entrypoint.
 

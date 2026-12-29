@@ -24,7 +24,7 @@ jobs:
     with:
       service-name: quant-ai-api
       image-tag: ${{ inputs.image_tag || 'latest' }}
-      port: 4003
+      port: 4004
       max-instances: 2
       infisical-project-slug: quant-ai-pu4a
       infisical-secret-path: /api

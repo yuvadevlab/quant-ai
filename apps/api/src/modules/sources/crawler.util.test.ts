@@ -17,7 +17,7 @@ import {
 test("isSafeExternalHttpsUrl allows public HTTPS and blocks private/loopback/HTTP", () => {
   assert.equal(isSafeExternalHttpsUrl("https://www.rbi.org.in/pressreleases_rss.xml"), true);
   assert.equal(isSafeExternalHttpsUrl("http://www.rbi.org.in/pressreleases_rss.xml"), false);
-  assert.equal(isSafeExternalHttpsUrl("https://localhost:4000/secret"), false);
+  assert.equal(isSafeExternalHttpsUrl("https://localhost:4001/secret"), false);
   assert.equal(isSafeExternalHttpsUrl("https://127.0.0.1/admin"), false);
   assert.equal(isSafeExternalHttpsUrl("https://169.254.169.254/latest/meta-data"), false);
   assert.equal(isSafeExternalHttpsUrl("https://10.0.0.5/internal"), false);

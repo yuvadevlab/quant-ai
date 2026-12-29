@@ -1,6 +1,6 @@
 /**
  * @file apps/api/src/main.ts
- * @description Bootstrap entry point for QuantAI NestJS 11 API (:4003).
+ * @description Bootstrap entry point for QuantAI NestJS 11 API (:4004).
  */
 
 import "reflect-metadata";
@@ -12,7 +12,7 @@ import { HttpExceptionFilter } from "./common/http-exception.filter";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
-  const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? "http://localhost:3003")
+  const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? "http://localhost:3004")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
