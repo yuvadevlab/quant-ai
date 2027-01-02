@@ -87,8 +87,12 @@ def scan_market_setups(
             continue
 
         intraday_df = intraday_data.get(instrument.symbol)
-        use_intraday = intraday_df is not None and len(intraday_df) >= 30
-        signal_df = intraday_df if use_intraday else daily_df
+        if intraday_df is not None and len(intraday_df) >= 30:
+            use_intraday = True
+            signal_df = intraday_df
+        else:
+            use_intraday = False
+            signal_df = daily_df
 
         closes = [float(value) for value in signal_df["Close"].tolist()]
         highs = [float(value) for value in signal_df["High"].tolist()]
