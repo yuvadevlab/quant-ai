@@ -43,3 +43,32 @@ def atr_rma(
     for i in range(1, n):
         out[i] = alpha * tr[i] + (1.0 - alpha) * out[i - 1]
     return [round(float(v), 6) for v in out]
+
+
+def rsi_rma(values: list[float], period: int = 14) -> list[float]:
+    """Wilder's RMA-smoothed Relative Strength Index computed strictly causally."""
+    n = len(values)
+    if n == 0:
+        return []
+    if period <= 0:
+        raise ValueError("period must be positive")
+    if n == 1:
+        return [50.0]
+
+    alpha = 1.0 / period
+    avg_gain = 0.0
+    avg_loss = 0.0
+    out: list[float] = [50.0]
+    for i in range(1, n):
+        delta = float(values[i]) - float(values[i - 1])
+        gain = max(delta, 0.0)
+        loss = max(-delta, 0.0)
+        avg_gain = alpha * gain + (1.0 - alpha) * avg_gain
+        avg_loss = alpha * loss + (1.0 - alpha) * avg_loss
+        if avg_loss == 0.0:
+            rsi = 100.0 if avg_gain > 0.0 else 50.0
+        else:
+            rs = avg_gain / avg_loss
+            rsi = 100.0 - (100.0 / (1.0 + rs))
+        out.append(round(rsi, 4))
+    return out

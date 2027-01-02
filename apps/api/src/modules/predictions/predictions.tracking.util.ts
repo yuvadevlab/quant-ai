@@ -4,6 +4,7 @@
  */
 
 import {
+  CallHorizon,
   PredictionEventType,
   PredictionStatus,
   TradeDirection,
@@ -21,6 +22,24 @@ export interface TrackingEvalInput {
   readonly maxAdversePct: number | null;
   readonly nextPrice: number;
   readonly triggerMinMovePct?: number;
+  readonly horizon?: CallHorizon;
+  readonly publishedAt?: Date;
+  readonly now?: Date;
+}
+
+const IST_OFFSET_MS = 330 * 60 * 1000;
+
+function isIntradaySessionExpired(publishedAt: Date, now: Date): boolean {
+  const pubIst = new Date(publishedAt.getTime() + IST_OFFSET_MS);
+  const nowIst = new Date(now.getTime() + IST_OFFSET_MS);
+  const pubDay = pubIst.toISOString().slice(0, 10);
+  const nowDay = nowIst.toISOString().slice(0, 10);
+  if (nowDay > pubDay) return true;
+  if (nowDay === pubDay) {
+    const minutes = nowIst.getUTCHours() * 60 + nowIst.getUTCMinutes();
+    return minutes >= 15 * 60 + 20;
+  }
+  return false;
 }
 
 export interface TrackingEvalResult {
@@ -59,13 +78,32 @@ export function evaluatePriceTracking(input: TrackingEvalInput): TrackingEvalRes
   let statusEvent: PredictionEventType | null = null;
   const minMove = input.triggerMinMovePct ?? 0;
 
-  if (input.status === PredictionStatus.PUBLISHED || input.status === PredictionStatus.TRIGGERED) {
+  const isActive =
+    input.status === PredictionStatus.PUBLISHED || input.status === PredictionStatus.TRIGGERED;
+  // Trailing breakeven lock: once a setup reaches +20% favorable move, raise effective stop to +2% above entry.
+  const trailingBreakevenActive = maxFavorablePct >= 20;
+  const effectiveStop = trailingBreakevenActive
+    ? isLong
+      ? Math.max(sl, entry * 1.02)
+      : Math.min(sl, entry * 0.98)
+    : sl;
+
+  if (isActive) {
     if ((isLong && ltp >= target1) || (!isLong && ltp <= target1)) {
       nextStatus = PredictionStatus.TARGET_HIT;
       statusEvent = PredictionEventType.TARGET_HIT;
-    } else if ((isLong && ltp <= sl) || (!isLong && ltp >= sl)) {
-      nextStatus = PredictionStatus.STOP_HIT;
-      statusEvent = PredictionEventType.STOP_HIT;
+    } else if ((isLong && ltp <= effectiveStop) || (!isLong && ltp >= effectiveStop)) {
+      nextStatus = trailingBreakevenActive ? PredictionStatus.EXPIRED : PredictionStatus.STOP_HIT;
+      statusEvent = trailingBreakevenActive
+        ? PredictionEventType.EXPIRED
+        : PredictionEventType.STOP_HIT;
+    } else if (
+      input.horizon === CallHorizon.INTRADAY &&
+      input.publishedAt &&
+      isIntradaySessionExpired(input.publishedAt, input.now ?? new Date())
+    ) {
+      nextStatus = PredictionStatus.EXPIRED;
+      statusEvent = PredictionEventType.EXPIRED;
     } else if (
       input.status === PredictionStatus.PUBLISHED &&
       Math.abs(moveFromEntryPct) >= minMove
@@ -79,13 +117,17 @@ export function evaluatePriceTracking(input: TrackingEvalInput): TrackingEvalRes
   const pnl = isLong ? ltp - entry : entry - ltp;
   const netR = Number((pnl / risk).toFixed(4));
   const isClosed =
-    nextStatus === PredictionStatus.TARGET_HIT || nextStatus === PredictionStatus.STOP_HIT;
+    nextStatus === PredictionStatus.TARGET_HIT ||
+    nextStatus === PredictionStatus.STOP_HIT ||
+    nextStatus === PredictionStatus.EXPIRED;
   const outcome =
     nextStatus === PredictionStatus.TARGET_HIT
       ? TradeOutcome.TARGET_HIT
       : nextStatus === PredictionStatus.STOP_HIT
         ? TradeOutcome.STOP_HIT
-        : TradeOutcome.OPEN;
+        : nextStatus === PredictionStatus.EXPIRED
+          ? TradeOutcome.TIME_EXIT
+          : TradeOutcome.OPEN;
 
   return {
     ltp,
