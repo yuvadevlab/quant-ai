@@ -71,9 +71,7 @@ def scan_market_setups(
     setups: list[dict[str, Any]] = []
 
     # Determine the freshest session date across all daily feeds so stale indices are skipped.
-    session_dates = [
-        d for df in daily_data.values() if (d := _latest_bar_date(df)) is not None
-    ]
+    session_dates = [d for df in daily_data.values() if (d := _latest_bar_date(df)) is not None]
     freshest_date = max(session_dates) if session_dates else None
 
     for instrument in INDEX_OPTIONS_WATCHLIST:
@@ -176,7 +174,9 @@ def scan_market_setups(
         ]
         events = detect_structure_events(bars, width=2).get("events", [])[-3:]
         structure_tag = events[-1]["type"] if events else "TREND_ALIGNED"
-        confidence = "HIGH" if (htf_aligned and events and spread_pct >= min_spread_pct * 2) else "MEDIUM"
+        confidence = (
+            "HIGH" if (htf_aligned and events and spread_pct >= min_spread_pct * 2) else "MEDIUM"
+        )
         tf_label = "15m" if use_intraday else "1d"
 
         setups.append(
