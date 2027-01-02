@@ -16,7 +16,12 @@ from quant_engine.infrastructure.market_data.index_history import (
 from quant_engine.infrastructure.market_data.index_quotes import (
     get_latest_prices as _get_latest_prices,
 )
-from quant_engine.infrastructure.market_data.index_quotes import load_index_data as _load_index_data
+from quant_engine.infrastructure.market_data.index_quotes import (
+    load_index_data as _load_index_data,
+)
+from quant_engine.infrastructure.market_data.index_quotes import (
+    load_intraday_index_data as _load_intraday_index_data,
+)
 
 
 def fetch_delayed_indices() -> tuple[str, list[dict[str, Any]]]:
@@ -29,6 +34,10 @@ def get_latest_prices(symbols: list[str] | None = None) -> dict[str, float]:
 
 def load_index_data() -> tuple[dict[str, Any], float]:
     return _load_index_data()
+
+
+def load_intraday_index_data() -> dict[str, Any]:
+    return _load_intraday_index_data()
 
 
 def get_index_history(

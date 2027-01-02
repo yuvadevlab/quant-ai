@@ -13,8 +13,10 @@ from quant_engine.domain.market_catalog import INDEX_OPTIONS_WATCHLIST
 from quant_engine.infrastructure.market_data.yahoo_symbols import TICKERS_BY_SYMBOL, VIX_TICKER
 
 _SCAN_CACHE_TTL = 600.0
+_INTRADAY_CACHE_TTL = 180.0
 _SCAN_COOLDOWN = 600.0
 _scan_cache: dict[str, Any] = {"ts": 0.0, "cooldown_until": 0.0, "quotes": {}, "vix": 14.0}
+_intraday_cache: dict[str, Any] = {"ts": 0.0, "cooldown_until": 0.0, "quotes": {}}
 _logger = logging.getLogger(__name__)
 
 
@@ -83,3 +85,47 @@ def get_latest_prices(symbols: list[str] | None = None) -> dict[str, float]:
         if df is not None and not df.empty:
             out[sym] = round(float(df["Close"].iloc[-1]), 2)
     return out
+
+
+def load_intraday_index_data() -> dict[str, pd.DataFrame]:
+    """Download and cache 15-minute intraday index bars for intraday signal generation."""
+    now = time.time()
+    cached_quotes: dict[str, pd.DataFrame] = _intraday_cache["quotes"]
+    if cached_quotes and (now - float(_intraday_cache["ts"])) < _INTRADAY_CACHE_TTL:
+        return cached_quotes
+    if now < float(_intraday_cache["cooldown_until"]):
+        return cached_quotes
+
+    tickers = [TICKERS_BY_SYMBOL[instrument.symbol] for instrument in INDEX_OPTIONS_WATCHLIST]
+    try:
+        frame = yf.download(
+            tickers=tickers,
+            period="5d",
+            interval="15m",
+            group_by="ticker",
+            auto_adjust=False,
+            progress=False,
+            threads=False,
+        )
+        if frame is None or frame.empty:
+            raise ValueError("Empty yfinance intraday frame")
+
+        parsed: dict[str, pd.DataFrame] = {}
+        for instrument in INDEX_OPTIONS_WATCHLIST:
+            ticker = TICKERS_BY_SYMBOL[instrument.symbol]
+            if isinstance(
+                frame.columns, pd.MultiIndex
+            ) and ticker in frame.columns.get_level_values(0):
+                sub = frame[ticker].dropna(subset=["Open", "High", "Low", "Close"])
+                if len(sub) >= 30:
+                    parsed[instrument.symbol] = sub
+
+        if parsed:
+            _intraday_cache["ts"] = now
+            _intraday_cache["cooldown_until"] = 0.0
+            _intraday_cache["quotes"] = parsed
+        return parsed
+    except Exception:
+        _logger.exception("Yahoo Finance intraday fetch failed; returning cached data")
+        _intraday_cache["cooldown_until"] = now + _SCAN_COOLDOWN
+        return cached_quotes

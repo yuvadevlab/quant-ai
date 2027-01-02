@@ -57,6 +57,9 @@ export async function refreshActivePredictionPrices(
       maxAdversePct: pred.maxAdversePct !== null ? Number(pred.maxAdversePct) : null,
       nextPrice: est.price,
       triggerMinMovePct: 0.5,
+      horizon: pred.horizon,
+      publishedAt: pred.publishedAt,
+      now,
     });
     await prisma.prediction.update({
       where: { id: pred.id },
@@ -113,9 +116,9 @@ export async function applyExactLtpUpdate(
   const isLong = pred.direction === TradeDirection.LONG;
 
   if (input.setAsEntry) {
-    const sl = Number((isLong ? ltp * 0.75 : ltp * 1.25).toFixed(2));
-    const t1 = Number((isLong ? ltp * 1.5 : ltp * 0.5).toFixed(2));
-    const t2 = Number((isLong ? ltp * 1.8 : ltp * 0.2).toFixed(2));
+    const sl = Number((isLong ? ltp * 0.8 : ltp * 1.2).toFixed(2));
+    const t1 = Number((isLong ? ltp * 1.3 : ltp * 0.7).toFixed(2));
+    const t2 = Number((isLong ? ltp * 1.55 : ltp * 0.45).toFixed(2));
     const payload = {
       ltp,
       setAsEntry: true,

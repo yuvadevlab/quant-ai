@@ -216,7 +216,7 @@ export class PredictionsRepository {
           riskReward: setup.riskReward,
           invalidationConditions: `Close beyond stop-loss ${setup.stopLoss} invalidates the setup.`,
           reasoning: setup.reasoning,
-          confidenceMethodology: `EMA_ATR_STRUCTURE (${setup.confidence})`,
+          confidenceMethodology: `EMA_RSI_ATR_STRUCTURE (${setup.confidence})`,
           events: {
             create: {
               eventType: PredictionEventType.PUBLISHED,
