@@ -53,6 +53,9 @@ const config: UserConfig = {
         "settings",
 
         // Systems & Presentation
+        "api",
+        "web",
+        "engine",
         "layout",
         "tokens",
         "ui",
